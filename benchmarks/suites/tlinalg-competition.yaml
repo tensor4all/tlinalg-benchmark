@@ -106,13 +106,6 @@ workloads:
 # One entry per engine name the harness emits. A result page explains every
 # column from this, so a reader needs no context beyond the page.
 engines_doc:
-  faer-1lane:
-    provider: tlinalg
-    summary: >-
-      Scaling row, not measured in this suite: the faer-backed provider on one
-      sequential lane. The same-library baseline is on the `tlinalg-scaling`
-      page.
-    identity: tlinalg-rs (this repository's pinned revision)
   faer-pool:
     provider: tlinalg
     summary: >-
