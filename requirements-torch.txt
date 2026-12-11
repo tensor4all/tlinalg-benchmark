@@ -3,6 +3,17 @@
 # PyTorch wheels; install with `pip install -r requirements-torch.txt` on the
 # measurement host. On Linux x86_64, the CPU wheel index bundles Intel MKL
 # without CUDA runtime wheels.
+#
+# The pin carries the `+cpu` local version and names the CPU index alone, so the
+# recorded "CPU wheel, bundled MKL" identity is a fact rather than a resolution
+# outcome: `torch==2.15.0` is also satisfied by the CUDA-enabled wheel on PyPI
+# (PEP 440 matches a local version against a specifier without one, and a
+# resolver reading both indexes can pick either), and the recorded
+# `libtorch_cpu` SHA-256 and git commit would only make a wrong wheel visible
+# after the fact. Verified with
+# `pip install --dry-run --index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu`:
+# the CPU index also serves torch's whole dependency set
+# (filelock, fsspec, Jinja2, MarkupSafe, mpmath, networkx, setuptools, sympy,
+# typing_extensions), so no extra index is needed.
 --index-url https://download.pytorch.org/whl/cpu
---extra-index-url https://pypi.org/simple
-torch==2.15.0
+torch==2.15.0+cpu

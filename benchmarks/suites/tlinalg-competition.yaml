@@ -98,6 +98,7 @@ workloads:
     matrices and a rerun is reproducible.
   known_blind_spots:
     - "The batched regime stops at n=64. The verify census covers n=4, 8 and 16 only: the harness recomputes every case with its residual checks, and one pass at n=32 or 64 costs far more than the shape adds, so those timed cells are measured without a same-grid census. Each run records the narrowed grid in `verification.grid`."
+    - "The `torch` row's timed region is the whole `torch.linalg.*` call, output-tensor allocation included: PyTorch takes no caller-supplied output buffer, so the prepared-buffer boundary of `docs/timing-policy.md` (which every `tlbench` row keeps) is not reachable for this arm. A `torch`-against-`tlbench` ratio therefore carries one allocation per call and is a statement about the API call, not about a kernel-only region."
     - "Only the kernel entry points are measured. Tensor construction, dtype dispatch, session entry and pool checkout are tenferro's and are out of scope."
     - "The 2026-10-17 trim narrowed the suite to the batched small regime plus three single-shape canaries (factor at 128, decompose at 512, rectangular at 4096x256, each at batch 1). The medium, large and tall grids are no longer measured here: faer-benchmark measures that geometry directly with the same backends these rows wrap, so a cost that appears only at those sizes has to be read from that campaign's page."
     - "The thread axis is 8T only: 1T and 4T are not measured in this suite, so a scaling curve cannot be read off this page. The same-library one-lane-versus-pool question is the `tlinalg-scaling` page's (also at 8T)."
@@ -169,8 +170,13 @@ engines_doc:
     caveat: >-
       `full_piv_lu`, `full_piv_lu_solve`, and `rank_revealing_qr` have no
       PyTorch API and are recorded as declared `skipped`; internal workspace
-      families (`householder_factor`, `householder_apply`; and non-comparable
-      `qr_factor` / `upgrade`) are not comparable and stay out of this arm.
+      families (`householder_factor`, `householder_apply`) are not comparable and
+      stay out of this arm. The timed region is the whole `torch.linalg.*` call,
+      output-tensor allocation included, because PyTorch's API takes no
+      caller-supplied output buffer: `docs/timing-policy.md` has inputs *and
+      output buffers* prepared before the clock starts for `tlbench`, so this row
+      is not the same measurement boundary as a `tlbench` row and a ratio against
+      one carries that allocation.
 
 # Sampling, after the 2026-10-17 trim: the suite exists to publish the *batched* small-matrix
 # question and to catch porting mistakes, not to re-measure geometry the faer campaign already
@@ -187,9 +193,9 @@ runs:
     cpu_sets: {zen5-cpu: ["4-11"]}
     dtypes: [f64, c64]
     engines: [faer-pool, lapack-openblas, lapack-mkl, torch]
-    # The torch arm excludes internal workspace families (`householder_factor`, `householder_apply`;
-    # `qr_factor` and `upgrade` are not in this suite). `full_piv_lu`, `full_piv_lu_solve`, and
-    # `rank_revealing_qr` stay in the arm's declared grid and are recorded as declared `skipped`.
+    # The torch arm excludes the internal workspace families (`householder_factor`,
+    # `householder_apply`). `full_piv_lu`, `full_piv_lu_solve`, and `rank_revealing_qr` stay in
+    # the arm's declared grid and are recorded as declared `skipped`.
     collector_families:
       torch:
         - lu_factor

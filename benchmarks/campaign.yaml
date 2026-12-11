@@ -108,7 +108,9 @@ vendor_env:
   - GOMP_CPU_AFFINITY
   - RAYON_NUM_THREADS
 
-# The columns tlbench's CSV carries, as the report and the comparison read them.
+# The columns the harness's CSV carries, as the report and the comparison read them. Timing v2
+# (declared below) means the chronological samples and the two observed thread budgets the evidence
+# checks are part of the contract, not just the aggregate.
 csv_columns:
   - regime
   - family
@@ -122,6 +124,9 @@ csv_columns:
   - per_item_us
   - status
   - note
+  - samples_ms
+  - pool_threads
+  - vendor_threads
 
 # Strings the generated index and report headers print.
 report:
