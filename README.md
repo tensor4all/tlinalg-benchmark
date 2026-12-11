@@ -30,12 +30,20 @@ against; building it in place makes the recorded commit describe both.
 # One binary links one vendor library, so an arm is a run of its own.
 python3 scripts/record_run.py zen5-cpu tlinalg-competition --vendor openblas
 python3 scripts/record_run.py zen5-cpu tlinalg-competition --vendor mkl
+
+# record the external PyTorch collector arm (install `requirements-torch.txt` first):
+python3 scripts/benchmark_torch.py provider-json --out target/torch-provider.json
+python3 scripts/record_run.py zen5-cpu tlinalg-competition --collector torch \
+    --external-provider-json target/torch-provider.json
 ```
 
 The comparison is between the two providers of the interface — the faer-backed
-`tlinalg` and the LAPACK/BLAS-backed `tlinalg-blas` — with the vendor library
-named and its own thread budget set and read back, because a row labelled `1T` is
-only a single-thread measurement if the vendor library also ran on one thread.
+`tlinalg` and the LAPACK/BLAS-backed `tlinalg-blas` — plus the external PyTorch
+CPU arm (`torch`, `scripts/benchmark_torch.py`, pinned in `requirements-torch.txt`),
+which parallelises over the batch like `tlinalg-pool` and unlike `lapack-*`.
+The vendor library is named and its own thread budget is set and read back, because
+a row labelled `1T` is only a single-thread measurement if the vendor library also
+ran on one thread.
 OpenBLAS and Intel MKL are the two vendor arms; each is its own build and its own
 run, because a single dynamic MKL and a static OpenBLAS cannot share a process,
 and each page therefore carries its own faer rows and its own vendor identity.

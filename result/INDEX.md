@@ -20,8 +20,10 @@ rather than being implied by the other arm's page.
 |---|---|---|---|---|---|---|---|---|
 | `tlinalg-competition` | `zen5-cpu` | `openblas` | `53d1f0d9f443` | - | 2026-10-31 | partial | current | [result/zen5-cpu/tlinalg-competition/53d1f0d9f443-openblas-timing-v2.md](zen5-cpu/tlinalg-competition/53d1f0d9f443-openblas-timing-v2.md) |
 | `tlinalg-competition` | `zen5-cpu` | `mkl` | `53d1f0d9f443` | - | 2026-10-31 | partial | current | [result/zen5-cpu/tlinalg-competition/53d1f0d9f443-mkl-timing-v2.md](zen5-cpu/tlinalg-competition/53d1f0d9f443-mkl-timing-v2.md) |
+| `tlinalg-competition` | `zen5-cpu` (optional) | `torch` | - | - | - | - | missing | - |
 | `tlinalg-competition` | `zen2-cpu` (optional) | `openblas` | - | - | - | - | missing | - |
 | `tlinalg-competition` | `zen2-cpu` (optional) | `mkl` | - | - | - | - | missing | - |
+| `tlinalg-competition` | `zen2-cpu` (optional) | `torch` | - | - | - | - | missing | - |
 | `tlinalg-scaling` | `zen5-cpu` | - | `53d1f0d9f443` | - | 2026-10-31 | partial | current | [result/zen5-cpu/tlinalg-scaling/53d1f0d9f443-timing-v2.md](zen5-cpu/tlinalg-scaling/53d1f0d9f443-timing-v2.md) |
 | `tlinalg-scaling` | `zen2-cpu` (optional) | - | - | - | - | - | missing | - |
 

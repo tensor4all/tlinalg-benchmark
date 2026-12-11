@@ -17,7 +17,9 @@ description: >-
   The comparison is between different libraries, and its hypothesis is the axis
   of parallelism: `tlinalg-pool` parallelises *across the batch* (one item per
   lane), while `lapack-openblas` and `lapack-mkl` parallelise *inside one call*
-  (a serial batch loop, with the vendor's threads inside the factorization).
+  (a serial batch loop, with the vendor's threads inside the factorization). The
+  `torch` arm (`torch.linalg.*` via `scripts/benchmark_torch.py`) also
+  parallelises *over the batch*, like `tlinalg-pool`, and unlike `lapack-*`.
   Every row on this page is therefore a competition row; the same-library
   one-lane-versus-pool question is on the `tlinalg-scaling` page.
 # Only paths whose change can alter a measured result. Deliberately not
@@ -84,12 +86,12 @@ workloads:
     factored; the batch extent is a separate axis and is never collapsed.
 
     This page's rows are a competition: `tlinalg-pool` at the row's thread
-    budget against `lapack-openblas` or `lapack-mkl` at the same budget. The
-    axis of parallelism is the point: `tlinalg` parallelises *across the batch*
-    (one item per lane), while LAPACK parallelises *inside one call* (a serial
-    batch loop, with the vendor's threads inside the factorization). Every row
-    here is a competition row; same-library scaling is on the
-    `tlinalg-scaling` page.
+    budget against `lapack-openblas`, `lapack-mkl`, or `torch` at the same
+    budget. The axis of parallelism is the point: `tlinalg` and `torch`
+    parallelise *over the batch* (like `tlinalg-pool`, and unlike `lapack-*`),
+    while LAPACK parallelises *inside one call* (a serial batch loop, with the
+    vendor's threads inside the factorization). Every row here is a competition
+    row; same-library scaling is on the `tlinalg-scaling` page.
   source: >-
     The library's own kernel inventory (crates/tlinalg/src, crates/tlinalg-blas/src).
     Inputs are seeded from the case, so `verify` and `run` measure the same
@@ -150,6 +152,25 @@ engines_doc:
       MKL reports no dispatched-kernel name and no processor count, so its
       manifest records neither rather than inferring them. Its threading is
       vendor-owned, as for OpenBLAS.
+  torch:
+    provider: torch
+    summary: >-
+      Competition row (external Python collector, `scripts/benchmark_torch.py`).
+      PyTorch's `torch.linalg.*` CPU kernels are natively batched and this row
+      parallelises *over the batch* (`at::parallel_for` across batch items), like
+      `tlinalg-pool`, and unlike `lapack-*` (which serialises the batch loop and
+      threads inside one call). `torch.set_num_threads` and
+      `OMP_NUM_THREADS`/`MKL_NUM_THREADS` are pinned to the measured thread
+      budget.
+    identity: >-
+      the PyTorch wheel pinned in `requirements-torch.txt` and recorded via
+      `--external-provider-json` (`providers[torch]`), including its bundled
+      BLAS/LAPACK backend (Intel MKL on x86_64 wheels)
+    caveat: >-
+      `full_piv_lu`, `full_piv_lu_solve`, and `rank_revealing_qr` have no
+      PyTorch API and are recorded as declared `skipped`; internal workspace
+      families (`householder_factor`, `householder_apply`; and non-comparable
+      `qr_factor` / `upgrade`) are not comparable and stay out of this arm.
 
 # Sampling, after the 2026-10-17 trim: the suite exists to publish the *batched* small-matrix
 # question and to catch porting mistakes, not to re-measure geometry the faer campaign already
@@ -165,7 +186,30 @@ runs:
   - threads: [8]
     cpu_sets: {zen5-cpu: ["4-11"]}
     dtypes: [f64, c64]
-    engines: [faer-pool, lapack-openblas, lapack-mkl]
+    engines: [faer-pool, lapack-openblas, lapack-mkl, torch]
+    # The torch arm excludes internal workspace families (`householder_factor`, `householder_apply`;
+    # `qr_factor` and `upgrade` are not in this suite). `full_piv_lu`, `full_piv_lu_solve`, and
+    # `rank_revealing_qr` stay in the arm's declared grid and are recorded as declared `skipped`.
+    collector_families:
+      torch:
+        - lu_factor
+        - lu_solve_prepared
+        - lu_factor_solve
+        - solve
+        - lu
+        - cholesky
+        - triangular_solve
+        - svd_values
+        - qr
+        - rank_revealing_qr
+        - svd_thin
+        - eigh
+        - eigvalsh
+        - svd_full
+        - eig
+        - eigvals
+        - full_piv_lu
+        - full_piv_lu_solve
     populations:
       - regime: batch-small
         groups: [factor, decompose, heavy]
