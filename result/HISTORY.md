@@ -17,14 +17,14 @@ revisions it measured. The current pages are in [INDEX.md](INDEX.md).
 
 | suite | profile | vendor | revision | version | date | coverage | status | page |
 |---|---|---|---|---|---|---|---|---|
-| `tlinalg-competition` | `zen5-cpu` | `mkl` | `88a2ffeea4c5` | - | 2026-10-27 | full | 7 behind | [result/zen5-cpu/tlinalg-competition/88a2ffeea4c5-mkl-timing-v2.md](zen5-cpu/tlinalg-competition/88a2ffeea4c5-mkl-timing-v2.md) |
-| `tlinalg-competition` | `zen5-cpu` | `openblas` | `88a2ffeea4c5` | - | 2026-10-27 | full | 7 behind | [result/zen5-cpu/tlinalg-competition/88a2ffeea4c5-openblas-timing-v2.md](zen5-cpu/tlinalg-competition/88a2ffeea4c5-openblas-timing-v2.md) |
-| `tlinalg-scaling` | `zen5-cpu` | - | `88a2ffeea4c5` | - | 2026-10-27 | full | 7 behind | [result/zen5-cpu/tlinalg-scaling/88a2ffeea4c5-timing-v2.md](zen5-cpu/tlinalg-scaling/88a2ffeea4c5-timing-v2.md) |
+| `tlinalg-competition` | `zen5-cpu` | `mkl` | `88a2ffeea4c5` | - | 2026-10-27 | partial | 7 behind | [result/zen5-cpu/tlinalg-competition/88a2ffeea4c5-mkl-timing-v2.md](zen5-cpu/tlinalg-competition/88a2ffeea4c5-mkl-timing-v2.md) |
+| `tlinalg-competition` | `zen5-cpu` | `openblas` | `88a2ffeea4c5` | - | 2026-10-27 | partial | 7 behind | [result/zen5-cpu/tlinalg-competition/88a2ffeea4c5-openblas-timing-v2.md](zen5-cpu/tlinalg-competition/88a2ffeea4c5-openblas-timing-v2.md) |
+| `tlinalg-scaling` | `zen5-cpu` | - | `88a2ffeea4c5` | - | 2026-10-27 | partial | 7 behind | [result/zen5-cpu/tlinalg-scaling/88a2ffeea4c5-timing-v2.md](zen5-cpu/tlinalg-scaling/88a2ffeea4c5-timing-v2.md) |
 
 ### `4dcd35f080a6`: version -
 
 | suite | profile | vendor | revision | version | date | coverage | status | page |
 |---|---|---|---|---|---|---|---|---|
-| `tlinalg-competition` | `zen5-cpu` | `mkl` | `4dcd35f080a6` | - | 2026-10-20 | full | stale | [result/zen5-cpu/tlinalg-competition/4dcd35f080a6-mkl-timing-v2.md](zen5-cpu/tlinalg-competition/4dcd35f080a6-mkl-timing-v2.md) |
-| `tlinalg-competition` | `zen5-cpu` | `openblas` | `4dcd35f080a6` | - | 2026-10-20 | full | stale | [result/zen5-cpu/tlinalg-competition/4dcd35f080a6-openblas-timing-v2.md](zen5-cpu/tlinalg-competition/4dcd35f080a6-openblas-timing-v2.md) |
-| `tlinalg-scaling` | `zen5-cpu` | - | `4dcd35f080a6` | - | 2026-10-20 | full | stale | [result/zen5-cpu/tlinalg-scaling/4dcd35f080a6-timing-v2.md](zen5-cpu/tlinalg-scaling/4dcd35f080a6-timing-v2.md) |
+| `tlinalg-competition` | `zen5-cpu` | `mkl` | `4dcd35f080a6` | - | 2026-10-20 | partial | stale | [result/zen5-cpu/tlinalg-competition/4dcd35f080a6-mkl-timing-v2.md](zen5-cpu/tlinalg-competition/4dcd35f080a6-mkl-timing-v2.md) |
+| `tlinalg-competition` | `zen5-cpu` | `openblas` | `4dcd35f080a6` | - | 2026-10-20 | partial | stale | [result/zen5-cpu/tlinalg-competition/4dcd35f080a6-openblas-timing-v2.md](zen5-cpu/tlinalg-competition/4dcd35f080a6-openblas-timing-v2.md) |
+| `tlinalg-scaling` | `zen5-cpu` | - | `4dcd35f080a6` | - | 2026-10-20 | partial | stale | [result/zen5-cpu/tlinalg-scaling/4dcd35f080a6-timing-v2.md](zen5-cpu/tlinalg-scaling/4dcd35f080a6-timing-v2.md) |
