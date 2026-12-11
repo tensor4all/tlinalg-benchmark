@@ -102,6 +102,8 @@ csv_columns:
 
 # Strings the generated index and report headers print.
 report:
+  # The verdict sentence takes its subject from the row label, so it names the measured arm
+  # (`tlinalg-pool` / `tlinalg-1lane`), never the harness's "fork" placeholder.
   row_labels:
     faer-1lane: tlinalg-1lane
     faer-pool: tlinalg-pool
