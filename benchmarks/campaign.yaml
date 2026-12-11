@@ -43,16 +43,39 @@ result_dir: result
 
 # Engine name the harness emits -> provider. A vendor arm names its vendor twice:
 # once here, and once in the engine string itself, because the harness derives it
-# from the vendor library it linked.
+# from the vendor library it linked. The `torch` row is backed by an external
+# Python collector (`scripts/benchmark_torch.py`).
 engines:
   faer-1lane: tlinalg
   faer-pool: tlinalg
   lapack-openblas: openblas
   lapack-mkl: mkl
+  torch: torch
 
 # Providers that own the BLAS/LAPACK symbols; they are mutually exclusive in one
 # process, so they are the axis a run -- and a page -- is split on.
 vendor_providers: [openblas, mkl]
+
+# External baselines whose revision is collected outside the measured Rust checkout
+# (`--external-provider-json`).
+external_providers: [torch]
+
+# External-collector arms executed by a separate interpreter/command rather than
+# the measured `tlbench` binary. `OMP_NUM_THREADS` and `MKL_NUM_THREADS` are set
+# per thread budget after `vendor_env` scrubbing; `benchmark_torch.py` also pins
+# `torch.set_num_threads` to the same budget and verifies the readback.
+external_collectors:
+  torch:
+    command: ["{python}", "scripts/benchmark_torch.py"]
+    env:
+      OMP_NUM_THREADS: "{threads}"
+      MKL_NUM_THREADS: "{threads}"
+    skipped_families:
+      full_piv_lu: "PyTorch has no full-pivoting LU API"
+      full_piv_lu_solve: "PyTorch has no full-pivoting LU solve API"
+      rank_revealing_qr: "PyTorch has no column-pivoted rank-revealing QR API"
+    # Optional in result/INDEX.md until the measurement-host calibration (#17) is run.
+    optional: true
 
 page_name: "{library12}{version}{vendor}{dirty}{timing}"
 

@@ -1,0 +1,8 @@
+# Pinned PyTorch dependency for the torch external-collector arm (issue #17).
+# Kept separate from requirements.txt so CI index/preflight jobs do not download
+# PyTorch wheels; install with `pip install -r requirements-torch.txt` on the
+# measurement host. On Linux x86_64, the CPU wheel index bundles Intel MKL
+# without CUDA runtime wheels.
+--index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://pypi.org/simple
+torch==2.15.0
