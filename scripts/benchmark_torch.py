@@ -53,6 +53,8 @@ SUPPORTED_FAMILIES: tuple[str, ...] = (
 
 ALL_FAMILIES: tuple[str, ...] = SUPPORTED_FAMILIES + tuple(DECLARED_SKIP_FAMILIES)
 
+# A rectangular shape paired with one of these (see `declared_skip_reason`) is a
+# declared skip, not a runtime failure.
 SQUARE_ONLY_FAMILIES: frozenset[str] = frozenset({
     "cholesky",
     "lu_factor",
@@ -130,10 +132,22 @@ def parse_shape(text: str) -> tuple[int, int]:
     return m, n
 
 
-def applicable(family: str, m: int, n: int) -> bool:
-    if family in SQUARE_ONLY_FAMILIES:
-        return m == n
-    return family in ALL_FAMILIES
+def declared_skip_reason(family: str, m: int, n: int) -> str | None:
+    """Why this `(family, shape)` pair is not measured, or None when it is.
+
+    Every unmeasured case is a declared `skipped` row carrying this reason, so a
+    rectangular shape paired with a square-only family (a population a future
+    suite may declare) surfaces as a skip a reader can explain, not as a runtime
+    `RuntimeError`/MISMATCH from a `torch.linalg.*` route that cannot exist. The
+    family list itself is already validated by `_parse_grid_args`, so the shape
+    is the only axis left here.
+    """
+    reason = DECLARED_SKIP_FAMILIES.get(family)
+    if reason is not None:
+        return reason
+    if family in SQUARE_ONLY_FAMILIES and m != n:
+        return f"shape not applicable: {family} is square-only (got {m}x{n})"
+    return None
 
 
 def detect_blas_info(torch_mod) -> tuple[str, str]:
@@ -517,9 +531,7 @@ def cmd_verify(argv: list[str]) -> int:
         for family in families:
             for m, n in shapes:
                 for batch in batches:
-                    skip_reason = DECLARED_SKIP_FAMILIES.get(family)
-                    if skip_reason is None and not applicable(family, m, n):
-                        skip_reason = "shape not applicable"
+                    skip_reason = declared_skip_reason(family, m, n)
                     if skip_reason is not None:
                         print(f"SKIPPED {family} {dtype_label} {m}x{n}xb{batch}: {skip_reason}")
                         for row_name in rows_list:
@@ -589,9 +601,7 @@ def cmd_run(argv: list[str]) -> int:
         for family in families:
             for m, n in shapes:
                 for batch in batches:
-                    skip_reason = DECLARED_SKIP_FAMILIES.get(family)
-                    if skip_reason is None and not applicable(family, m, n):
-                        skip_reason = "shape not applicable"
+                    skip_reason = declared_skip_reason(family, m, n)
                     if skip_reason is not None:
                         for row_name in rows_list:
                             records.append({

@@ -1,5 +1,6 @@
 """Unit tests for `scripts/benchmark_torch.py` (functional/schema checks, no timing)."""
 import csv
+import importlib
 import json
 import os
 import pathlib
@@ -43,6 +44,32 @@ class BenchmarkTorchTest(unittest.TestCase):
         self.assertEqual(total_sq, ref["sum_sq"])
         self.assertEqual(max_abs, ref["max_abs"])
         self.assertEqual(weighted, ref["weighted"])
+        self.assertEqual(benchmark_torch.compute_diagnostics(values), ref)
+
+    def test_local_fallback_diagnostics_match_toolkit(self):
+        """The runner's own fallback body, not only the toolkit delegation."""
+        from campaign_toolkit import diagnostics as toolkit_diag
+
+        # Tiny synthetic case, no timing: the fallback is the code path that runs on a
+        # measurement host where the toolkit is not importable, so it is forced here by
+        # blocking the module (a None entry in `sys.modules` raises ImportError).
+        values = [0.5, -2.25, 1e-3, 7.0, -0.125, 0.0]
+        ref = toolkit_diag.diagnostics(values)
+        name = "campaign_toolkit.diagnostics"
+        had_module = name in sys.modules
+        saved = sys.modules.pop(name, None)
+        sys.modules[name] = None
+        try:
+            with self.assertRaises(ImportError):
+                importlib.import_module(name)
+            fallback = benchmark_torch.compute_diagnostics(values)
+        finally:
+            if had_module:
+                sys.modules[name] = saved
+            else:
+                del sys.modules[name]
+        self.assertEqual(fallback, ref)
+        # The toolkit path is still the one taken when the import works.
         self.assertEqual(benchmark_torch.compute_diagnostics(values), ref)
 
     def test_info_and_provider_json_record_torch_and_blas(self):
@@ -114,7 +141,9 @@ class BenchmarkTorchTest(unittest.TestCase):
                     self.assertIn(reason, row["note"])
                     self.assertEqual(row["sum"], "")
 
-            # Rectangular check: qr/svd_thin ok, rank_revealing_qr declared skipped.
+            # Rectangular check: qr/svd_thin ok, rank_revealing_qr declared skipped, and a
+            # square-only family on a rectangular shape a declared skip with its own note
+            # (never a MISMATCH or an exception).
             csv_rect = pathlib.Path(tmp) / "verify-rect.csv"
             res_rect = _run_cli([
                 "verify",
@@ -122,17 +151,21 @@ class BenchmarkTorchTest(unittest.TestCase):
                 "--n", "6x4",
                 "--batch", "2",
                 "--dtype", "f64",
-                "--family", "qr,svd_thin,rank_revealing_qr",
+                "--family", "qr,svd_thin,rank_revealing_qr,cholesky",
                 "--regime", "canary-rectangular",
                 "--rows", "torch",
                 "--csv", str(csv_rect),
             ], extra_env={"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"})
             self.assertEqual(res_rect.returncode, 0, res_rect.stdout + res_rect.stderr)
+            self.assertNotIn("MISMATCH", res_rect.stdout)
             with csv_rect.open(newline="") as handle:
                 rrows = {r["family"]: r for r in csv.DictReader(handle)}
             self.assertEqual(rrows["qr"]["status"], "ok")
             self.assertEqual(rrows["svd_thin"]["status"], "ok")
             self.assertEqual(rrows["rank_revealing_qr"]["status"], "skipped")
+            self.assertEqual(rrows["cholesky"]["status"], "skipped")
+            self.assertIn("cholesky is square-only", rrows["cholesky"]["note"])
+            self.assertEqual(rrows["cholesky"]["sum"], "")
 
     def test_run_emits_harness_csv_schema_and_declared_skips(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -170,6 +203,30 @@ class BenchmarkTorchTest(unittest.TestCase):
                 self.assertEqual(rows[fam]["status"], "skipped")
                 self.assertEqual(rows[fam]["samples_ms"], "")
                 self.assertIn(reason, rows[fam]["note"])
+
+            # A rectangular shape paired with a square-only family is a declared skip in the
+            # timing CSV too: no samples, no RuntimeError, and the note names the rule.
+            csv_rect = pathlib.Path(tmp) / "run0-canary-rectangular-1t.csv"
+            res_rect = _run_cli([
+                "run",
+                "--threads", "1",
+                "--n", "6x4",
+                "--batch", "2",
+                "--dtype", "f64",
+                "--family", "cholesky",
+                "--regime", "canary-rectangular",
+                "--rows", "torch",
+                "--reps", "2",
+                "--prime-ms", "1",
+                "--csv", str(csv_rect),
+            ], extra_env={"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"})
+            self.assertEqual(res_rect.returncode, 0, res_rect.stderr)
+            with csv_rect.open(newline="") as handle:
+                rrows = list(csv.DictReader(handle))
+            self.assertEqual(len(rrows), 1)
+            self.assertEqual(rrows[0]["status"], "skipped")
+            self.assertEqual(rrows[0]["samples_ms"], "")
+            self.assertIn("cholesky is square-only", rrows[0]["note"])
 
 
 if __name__ == "__main__":
