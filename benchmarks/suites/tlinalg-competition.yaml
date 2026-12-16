@@ -41,6 +41,10 @@ required_profiles:
   - zen5-cpu
 optional_profiles:
   - zen2-cpu
+  # The hosted runner of the weekly CI recording (#42): a coarse trend between the manual
+  # recordings, measured at its own budgets (see `profile_threads` below), never beside
+  # `zen5-cpu`'s rows.
+  - gha-linux-cpu
 
 # Family groups. A group is a set of families that are worth measuring on the
 # same shape grid; the runs below say which groups are measured per regime. The
@@ -190,6 +194,9 @@ engines_doc:
 # one-lane baseline belongs to the scaling suite.
 runs:
   - threads: [8]
+    # The hosted 4-vCPU runner cannot host the 8T row, so this profile declares its own budgets:
+    # its CPUs come from its `thread_rows`, and the dedicated hosts keep the 8T grid above.
+    profile_threads: {gha-linux-cpu: [1, 4]}
     cpu_sets: {zen5-cpu: ["4-11"]}
     dtypes: [f64, c64]
     engines: [faer-pool, lapack-openblas, lapack-mkl, torch]
