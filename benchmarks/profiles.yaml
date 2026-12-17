@@ -16,16 +16,29 @@ profiles:
   - zen2-cpu
   # The hosted runner of the weekly CI recording (#42), declared inline: only this campaign
   # measures it. Its rows are reference-quality indicators only and are never put beside
-  # `zen5-cpu`'s or any other dedicated-host profile's. The VM exposes no `cpufreq`, so no
-  # governor or boost state can be recorded: the recorder reads none and refuses nothing.
+  # `zen5-cpu`'s or any other dedicated-host profile's. Hosted runners offer no frequency
+  # control, but the VM may still expose sysfs power files under `/sys/devices/system/cpu/`
+  # (such as `intel_pstate/no_turbo`, `cpufreq/boost`, per-CPU `cpuN/cpufreq/boost`, or
+  # `cpu0/cpufreq/scaling_governor`). `scripts/record_run.py` (via `campaign_toolkit/hostinfo.py`
+  # and `campaign_toolkit/record_run.py`) records every readable file into `host.power` and
+  # refuses to measure whenever an exposed boost/turbo switch reports on (any online
+  # `cpuN/cpufreq/boost != '0'` when all online CPUs expose it, else `cpufreq/boost == '1'`,
+  # or `intel_pstate/no_turbo == '0'`; `scaling_governor` is recorded when present, not gated).
+  # When no boost switch is exposed, it neither refuses nor sets `host.power.boost_disabled`.
+  # Setting `FBENCH_ALLOW_BOOST=1` (as the weekly workflow does) warns and records the deviation
+  # explicitly in `host.power` (raw switch value(s) and `host.power.boost_disabled: false`)
+  # instead of failing; when no switch is exposed, the flag does not invent power evidence.
   - name: gha-linux-cpu
     role: development
     description: >-
       A GitHub-hosted `ubuntu-24.04` runner (4 vCPU, 16 GiB, CPU model varies between hosts),
       measured inside the published CPU benchmark image (`shinaoka/tenferro-bench-cpu`, pinned
-      by digest in the workflow). No frequency control is exposed, so the power state of a row
-      is not known and not set. Its rows are a coarse trend between the manual dedicated-host
-      recordings, never comparable with them.
+      by digest in the workflow). Hosted runners cannot change frequency or boost settings, so
+      power state is not set; any sysfs power files the VM exposes (such as
+      `intel_pstate/no_turbo` or `cpufreq/boost`) are recorded in `host.power`, and the weekly
+      workflow passes `FBENCH_ALLOW_BOOST=1` so an enabled boost/turbo switch is recorded as
+      `host.power.boost_disabled: false` instead of failing the run. Its rows are a coarse trend
+      between the manual dedicated-host recordings, never comparable with them.
     cpu: GitHub-hosted `ubuntu-24.04` VM (4 vCPU; model varies per host)
     logical_cpus: 4
     pinned: true
