@@ -49,6 +49,31 @@ run, because a single dynamic MKL and a static OpenBLAS cannot share a process,
 and each page therefore carries its own faer rows and its own vendor identity.
 BLIS is a later arm and needs its own linkage decision, since BLIS ships no LAPACK.
 
+## Weekly hosted CPU benchmark
+
+Every Sunday at 18:23 UTC, [the weekly workflow](.github/workflows/benchmark-weekly-linux-cpu.yml)
+checks that the pinned `tlinalg-rs` revision still builds, verifies, and measures. It records
+`tlinalg-competition` on the GitHub-hosted `gha-linux-cpu` profile, with separate `openblas`,
+`mkl`, and CPU `torch` arms, all with `--no-publish`. Plan for several hours (an estimate, not
+an established runtime); the job times out after 350 minutes.
+
+The shared runner is `role: development`: hosted timings are a coarse signal, never shown
+beside dedicated-host numbers. Hosted rows do not reach `main` or the Pages results site,
+which continues to use dedicated-host recordings.
+
+In Actions, open the run summary for the job outcome and the CPU image digest, if recorded.
+Download `linux-cpu-benchmark-results-*` from Artifacts for each recorded arm's `run.yaml`
+and raw CSVs, plus `image.txt`. On failure, look for `linux-cpu-benchmark-diagnostics-*`.
+Artifacts are retained for 90 days.
+
+From this repository, replace `<sha>` with the `tlinalg-rs` commit to test:
+
+```sh
+gh workflow run benchmark-weekly-linux-cpu.yml --ref main -f tlinalg_ref=<sha>
+```
+
+Omit `-f tlinalg_ref=…` to use `pins/tlinalg-rs.rev` from `main`.
+
 ## Tooling
 
 The seven `scripts/*.py` entry points are thin shims over
