@@ -142,9 +142,14 @@ report:
   setup_script: scripts/setup_extern_deps.sh
 
 # Explicit timing-v2 opt-in: chronological samples, complete process sets, a verification census and
-# a validated median, which is what the published pages of this campaign now record.
+# a validated median, which is what the published pages of this campaign now record. The settings are
+# declared here, not left to the CLI defaults: each arm has two engines, so `aa` must be even, and the
+# published pages were recorded with 250 ms priming and five repetitions.
 timing:
   version: 2
+  aa: 2
+  reps: 5
+  prime_ms: 250
 
 # Charts the Pages site draws at deploy time from the runs behind the current pages (not committed;
 # campaign_toolkit.figures): one dot plot of every case per current page (cases x engines, log time).

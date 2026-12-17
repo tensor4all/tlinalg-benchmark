@@ -32,7 +32,8 @@ profiles:
     # The container's 4 vCPU cannot hold this campaign's 8T rows, so the competition suite
     # declares 1T and 4T for this profile (`profile_threads`) instead of shrinking the 8T rows
     # the dedicated hosts publish. 1T keeps the observer on the other three CPUs; the 4T row
-    # measures every CPU the container has and therefore declares no observer.
+    # measures every CPU the container has, so it declares no observer and the recorder records
+    # the resulting "observer unavailable" caveat in the manifest and on the page.
     thread_rows:
       - {threads: 1, measured: "0", observer: "1-3"}
       - {threads: 4, measured: "0-3", observer: ""}
