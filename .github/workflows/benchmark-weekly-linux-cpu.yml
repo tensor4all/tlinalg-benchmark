@@ -74,6 +74,8 @@ jobs:
           git -C extern/tlinalg-rs log --oneline -1
           echo "runner cores: $(nproc)"
 
+      # Hosted runners have no cpufreq control. Record enabled boost as an explicit deviation:
+      # if published, the run is marked boost-on and is not comparable with boost-off hosts.
       - name: Record the openblas arm
         run: |
           set -euo pipefail
@@ -86,7 +88,7 @@ jobs:
             python3 scripts/record_run.py "$PROFILE" "$SUITE" --vendor openblas --no-publish
           SCRIPT
           )
-          docker run --rm -e PROFILE -e SUITE -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
+          docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
 
       - name: Record the mkl arm
         # `scripts/build_for_tlinalg_rev.sh` resolves MKLROOT and MKL_THREADING_LIB to the image's
@@ -101,7 +103,7 @@ jobs:
             python3 scripts/record_run.py "$PROFILE" "$SUITE" --vendor mkl --no-publish
           SCRIPT
           )
-          docker run --rm -e PROFILE -e SUITE -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
+          docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
 
       - name: Record the torch arm
         # The image carries the CPU PyTorch wheel, which `scripts/benchmark_torch.py` collects from.
@@ -120,7 +122,7 @@ jobs:
               --external-provider-json target/torch-provider.json --no-publish
           SCRIPT
           )
-          docker run --rm -e PROFILE -e SUITE -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
+          docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
 
       - name: Record the image the run was taken in
         # `run.yaml` has no image field, so the digest travels with the artifact instead of being
