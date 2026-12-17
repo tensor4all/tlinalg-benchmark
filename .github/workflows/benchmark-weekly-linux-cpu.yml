@@ -31,6 +31,10 @@ env:
   IMAGE: shinaoka/tenferro-bench-cpu@sha256:49ae13ac96ee130891d455d594ab7178a43fe897de55dbe2122c31335a88fb73
   PROFILE: gha-linux-cpu
   SUITE: tlinalg-competition
+  # The harness skips the faer-pool row at 1 thread; this is the toolkit's declaration of that
+  # skip (the note text is the harness's own) so a narrowed verify's unverified 32/64 shapes
+  # keep their legitimate skipped rows valid. Recorded via measured.recorded_env.
+  FBENCH_CELL_OMIT: "*|*|1|faer-pool=a 1-thread run does not measure the pool row"
 
 jobs:
   linux-cpu:
@@ -88,7 +92,7 @@ jobs:
             python3 scripts/record_run.py "$PROFILE" "$SUITE" --vendor openblas --no-publish
           SCRIPT
           )
-          docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
+          docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -e FBENCH_CELL_OMIT -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
 
       - name: Record the mkl arm
         # `scripts/build_for_tlinalg_rev.sh` resolves MKLROOT and MKL_THREADING_LIB to the image's
@@ -103,7 +107,7 @@ jobs:
             python3 scripts/record_run.py "$PROFILE" "$SUITE" --vendor mkl --no-publish
           SCRIPT
           )
-          docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
+          docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -e FBENCH_CELL_OMIT -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
 
       - name: Record the torch arm
         # The image carries the CPU PyTorch wheel, which `scripts/benchmark_torch.py` collects from.
@@ -122,7 +126,7 @@ jobs:
               --external-provider-json target/torch-provider.json --no-publish
           SCRIPT
           )
-          docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
+          docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -e FBENCH_CELL_OMIT -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
 
       - name: Record the image the run was taken in
         # `run.yaml` has no image field, so the digest travels with the artifact instead of being

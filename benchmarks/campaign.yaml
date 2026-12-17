@@ -32,6 +32,12 @@ measured:
     bin_dir: BIN_DIR
   # The timing protocol belongs to the measured checkout, not to this campaign.
   protocol: measured
+  # The toolkit's declaration of the skip the harness makes on its own: at 1 thread the
+  # faer-pool row is recorded as skipped (a 1-thread run does not measure the pool row).
+  # Recording it in the manifest keeps a narrowed verify from reading that legitimate skip
+  # on an unverified shape (n=32/64) as a failed timed cell.
+  recorded_env:
+    - FBENCH_CELL_OMIT
 
 # One measured revision: the library commit. No upstream baseline is recorded.
 identities: [library]
