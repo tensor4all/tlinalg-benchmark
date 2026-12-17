@@ -51,7 +51,7 @@ jobs:
           df -h /
 
       - name: Pull the pinned image
-        # Its own step: a failed pull fails here, before a checkout or a build costs minutes.
+        # Its own step: a failed pull fails here, before the measured revision is built or timed.
         run: |
           set -euo pipefail
           echo "pulling $IMAGE"
