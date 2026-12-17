@@ -35,7 +35,7 @@ env:
 jobs:
   linux-cpu:
     if: github.repository == 'tensor4all/tlinalg-benchmark'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:
       - name: Checkout the campaign

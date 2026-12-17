@@ -21,13 +21,14 @@ profiles:
   - name: gha-linux-cpu
     role: measurement
     description: >-
-      A GitHub-hosted `ubuntu-latest` runner (4 vCPU, 16 GiB, CPU model varies between hosts),
+      A GitHub-hosted `ubuntu-24.04` runner (4 vCPU, 16 GiB, CPU model varies between hosts),
       measured inside the published CPU benchmark image (`shinaoka/tenferro-bench-cpu`, pinned
       by digest in the workflow). No frequency control is exposed, so the power state of a row
       is not known and not set. Its rows are a coarse trend between the manual dedicated-host
       recordings, never comparable with them.
-    cpu: GitHub-hosted `ubuntu-latest` VM (4 vCPU; model varies per host)
+    cpu: GitHub-hosted `ubuntu-24.04` VM (4 vCPU; model varies per host)
     logical_cpus: 4
+    pinned: true
     # The container's 4 vCPU cannot hold this campaign's 8T rows, so the competition suite
     # declares 1T and 4T for this profile (`profile_threads`) instead of shrinking the 8T rows
     # the dedicated hosts publish. 1T keeps the observer on the other three CPUs; the 4T row
