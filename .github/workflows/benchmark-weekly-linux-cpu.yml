@@ -90,9 +90,9 @@ jobs:
             set -euo pipefail
             # The checkout is mounted from the runner (uid 1001) while the container runs as root.
             git config --global --add safe.directory '*'
-            # Drop this backport once the toolkit pin includes the optional-order fix (#52).
+            # The pinned toolkit already carries the reporter's optional-order fix (#177), so no
+            # patch is applied: a patched checkout would be dirty and v2 refuses a dirty toolkit.
             python3 -m pip install --quiet --break-system-packages --src /tmp/toolkit-src -r requirements.txt
-            git -C /tmp/toolkit-src/campaign-toolkit apply /work/.github/patches/report-optional-order.patch
             python3 scripts/record_run.py "$PROFILE" "$SUITE" --vendor openblas --no-publish
           SCRIPT
           )
@@ -108,7 +108,6 @@ jobs:
             set -euo pipefail
             git config --global --add safe.directory '*'
             python3 -m pip install --quiet --break-system-packages --src /tmp/toolkit-src -r requirements.txt
-            git -C /tmp/toolkit-src/campaign-toolkit apply /work/.github/patches/report-optional-order.patch
             python3 scripts/record_run.py "$PROFILE" "$SUITE" --vendor mkl --no-publish
           SCRIPT
           )
@@ -125,7 +124,6 @@ jobs:
             set -euo pipefail
             git config --global --add safe.directory '*'
             python3 -m pip install --quiet --break-system-packages --src /tmp/toolkit-src -r requirements.txt
-            git -C /tmp/toolkit-src/campaign-toolkit apply /work/.github/patches/report-optional-order.patch
             mkdir -p target
             python3 scripts/benchmark_torch.py provider-json --out target/torch-provider.json
             python3 scripts/record_run.py "$PROFILE" "$SUITE" --collector torch \
