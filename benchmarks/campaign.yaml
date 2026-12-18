@@ -34,8 +34,10 @@ measured:
   protocol: measured
   # The toolkit's declaration of the skip the harness makes on its own: at 1 thread the
   # faer-pool row is recorded as skipped (a 1-thread run does not measure the pool row).
-  # Recording it in the manifest keeps a narrowed verify from reading that legitimate skip
-  # on an unverified shape (n=32/64) as a failed timed cell.
+  # The omission names only n=32/64, the shapes outside the suite's verify census, so the
+  # verified 4/8/16 and canary cells keep their census status checked. Recording it in the
+  # manifest keeps a narrowed verify from reading the legitimate unverified skip as a failed
+  # timed cell.
   recorded_env:
     - FBENCH_CELL_OMIT
 

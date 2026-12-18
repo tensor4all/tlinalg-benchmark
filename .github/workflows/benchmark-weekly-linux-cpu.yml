@@ -32,9 +32,11 @@ env:
   PROFILE: gha-linux-cpu
   SUITE: tlinalg-competition
   # The harness skips the faer-pool row at 1 thread; this is the toolkit's declaration of that
-  # skip (the note text is the harness's own) so a narrowed verify's unverified 32/64 shapes
-  # keep their legitimate skipped rows valid. Recorded via measured.recorded_env.
-  FBENCH_CELL_OMIT: "*|*|1|faer-pool=a 1-thread run does not measure the pool row"
+  # skip (the note text is the harness's own). Only the shapes outside the verify census
+  # (n=32/64; see the suite's `verify.n`) are omitted: the harness's own note on the verified
+  # 4/8/16 and canary cells is still checked against the census. Recorded via
+  # measured.recorded_env.
+  FBENCH_CELL_OMIT: "*|32|1|faer-pool=a 1-thread run does not measure the pool row;*|64|1|faer-pool=a 1-thread run does not measure the pool row"
 
 jobs:
   linux-cpu:
