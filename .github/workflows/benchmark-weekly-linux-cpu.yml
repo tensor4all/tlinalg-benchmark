@@ -93,6 +93,15 @@ jobs:
             # The pinned toolkit already carries the reporter's optional-order fix (#177), so no
             # patch is applied: a patched checkout would be dirty and v2 refuses a dirty toolkit.
             python3 -m pip install --quiet --break-system-packages --src /tmp/toolkit-src -r requirements.txt
+            # Reject an incompatible measured revision before spending time on the first build.
+            python3 - <<'PY'
+          from campaign_toolkit.frequency import script_identity
+
+          try:
+              script_identity('extern/tlinalg-rs/benchmarks/scripts/pinned.sh')
+          except (ValueError, OSError) as exc:
+              raise SystemExit(f'ERROR: {exc}') from None
+          PY
             python3 scripts/record_run.py "$PROFILE" "$SUITE" --vendor openblas --no-publish
           SCRIPT
           )
