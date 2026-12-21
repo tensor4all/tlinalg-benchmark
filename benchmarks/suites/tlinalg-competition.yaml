@@ -40,6 +40,7 @@ stale_after: 20
 required_profiles:
   - zen5-cpu
 optional_profiles:
+  - evo2-zen5-16c-smt-off
   - zen2-cpu
   # The hosted runner of the weekly CI recording (#42): a coarse trend between the manual
   # recordings, measured at its own budgets (see `profile_threads` below), never beside
