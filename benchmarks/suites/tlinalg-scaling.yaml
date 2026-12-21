@@ -31,6 +31,7 @@ stale_after: 20
 required_profiles:
   - zen5-cpu
 optional_profiles:
+  - evo2-zen5-16c-smt-off
   - zen2-cpu
 
 # Family groups. A group is a set of families that are worth measuring on the
