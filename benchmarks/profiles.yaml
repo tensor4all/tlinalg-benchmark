@@ -14,6 +14,35 @@ profiles:
   # `campaign_toolkit/profiles/zen2-cpu.yaml`. Every suite lists it as optional: it is
   # measured when the stack's versions move, not on the weekly schedule.
   - zen2-cpu
+  # EVO-X2 (AMD Ryzen AI MAX+ 395, Strix Halo) with SMT disabled in firmware (16 physical /
+  # 16 logical CPUs, nproc=16). Declared inline because this change does not move the pinned
+  # `campaign-toolkit` revision in `requirements.txt`.
+  - name: evo2-zen5-16c-smt-off
+    role: measurement
+    placement: declared
+    description: >-
+      AMD Ryzen AI MAX+ 395 (Strix Halo) with SMT disabled in BIOS: 16 physical / 16 logical
+      cores (`online` 0-15, `smt/active` 0, `smt/control` `notsupported`, every CPU's
+      `thread_siblings_list` is itself), 1 NUMA node (node0, CPUs 0-15). L3 is 64 MiB in two
+      32 MiB instances (`cache/index3/shared_cpu_list` = 0-7 for CPUs 0-7 and 8-15 for CPUs
+      8-15, `size` 32768K). Boost is disabled on the OS side (`/sys/devices/system/cpu/cpufreq/boost`
+      = 0, 3.0 GHz cap with `scaling_max_freq` = `cpuinfo_max_freq` = 3000000), `amd_pstate`
+      active, governor performance, EPP performance. Measured through exclusive Slurm jobs on
+      EVO-X2; `pinned.sh` pins each measured row via `taskset` to the declared CPU set inside the
+      job's exclusive 16-CPU allocation.
+    cpu: AMD Ryzen AI MAX+ 395
+    logical_cpus: 16
+    l3: "0-7: 32 MiB shared; 8-15: 32 MiB shared"
+    smt: {threads_per_core: 1, sibling_offset: 16}
+    power:
+      cpufreq_boost: "0"
+      governor: performance
+    min_freq_khz: 2850000
+    thread_rows:
+      - {threads: 1, measured: "8", observer: "0-7"}
+      - {threads: 4, measured: "0-3", observer: "8-15"}
+      - {threads: 8, measured: "0-7", observer: "8-15"}
+      - {threads: 16, measured: "0-15", observer: ""}
   # The hosted runner of the weekly CI recording (#42), declared inline: only this campaign
   # measures it. Its rows are reference-quality indicators only and are never put beside
   # `zen5-cpu`'s or any other dedicated-host profile's. Hosted runners offer no frequency
