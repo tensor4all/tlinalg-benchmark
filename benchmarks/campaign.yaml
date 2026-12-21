@@ -40,6 +40,8 @@ measured:
   # timed cell.
   recorded_env:
     - FBENCH_CELL_OMIT
+    # MKL team resizing policy, not the thread count (still set by tlbench per row).
+    - MKL_DYNAMIC
 
 # One measured revision: the library commit. No upstream baseline is recorded.
 identities: [library]
@@ -105,7 +107,6 @@ vendor_env:
   - MKL_DOMAIN_NUM_THREADS
   - MKL_INTERFACE_LAYER
   - MKL_THREADING_LAYER
-  - MKL_DYNAMIC
   - MKL_ENABLE_INSTRUCTIONS
   - MKL_CBWR
   - OMP_NUM_THREADS

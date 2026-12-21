@@ -108,6 +108,9 @@ jobs:
           docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -e FBENCH_CELL_OMIT -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
 
       - name: Record the mkl arm
+        # Keep the per-row budget that tlbench sets, even on runners with SMT.
+        env:
+          MKL_DYNAMIC: "FALSE"
         # `scripts/build_for_tlinalg_rev.sh` resolves MKLROOT and MKL_THREADING_LIB to the image's
         # versioned prefixes by itself, and the link preflight checks the libraries those name.
         run: |
@@ -117,10 +120,12 @@ jobs:
             set -euo pipefail
             git config --global --add safe.directory '*'
             python3 -m pip install --quiet --break-system-packages --src /tmp/toolkit-src -r requirements.txt
+            lscpu -e=CPU,CORE,SOCKET
+            grep '^Cpus_allowed_list:' /proc/self/status
             python3 scripts/record_run.py "$PROFILE" "$SUITE" --vendor mkl --no-publish
           SCRIPT
           )
-          docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -e FBENCH_CELL_OMIT -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
+          docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -e FBENCH_CELL_OMIT -e MKL_DYNAMIC -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
 
       - name: Record the torch arm
         # The image carries the CPU PyTorch wheel, which `scripts/benchmark_torch.py` collects from.
