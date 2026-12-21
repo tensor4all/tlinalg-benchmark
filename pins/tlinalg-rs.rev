@@ -1,3 +1,4 @@
 
-# v0.17.0 (35e2fa0): tagged revision with boundary protocol b1 for the weekly benchmark.
-35e2fa00d6755c70de004a89652c2c9f18086889
+# main (68d84a8) from 2026-12-21: tip of tlinalg-rs main, three commits past v0.17.0 (v0.17.0-3-g68d84a8);
+# carries `# boundary-protocol: b1` in benchmarks/scripts/pinned.sh for the weekly benchmark.
+68d84a80f7aad8f35bf326b7b29e79b778db2a58
