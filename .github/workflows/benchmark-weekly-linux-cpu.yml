@@ -77,6 +77,10 @@ jobs:
             git -C extern/tlinalg-rs checkout --quiet --detach "$REF"
             echo "workflow_dispatch asked for $REF; the pin was not used"
           fi
+          # Only the legacy v0.8.0 checkout uses the campaign-side b1 launcher.
+          if [[ $(git -C extern/tlinalg-rs rev-parse HEAD) == 53d1f0d9f44378596c4f2bce932e45cc961b0d78 ]]; then
+            echo 'CAMPAIGN_DESCRIPTOR=target/weekly-campaign.yaml' >> "$GITHUB_ENV"
+          fi
           git -C extern/tlinalg-rs log --oneline -1
           echo "runner cores: $(nproc)"
 
@@ -93,19 +97,27 @@ jobs:
             # The pinned toolkit already carries the reporter's optional-order fix (#177), so no
             # patch is applied: a patched checkout would be dirty and v2 refuses a dirty toolkit.
             python3 -m pip install --quiet --break-system-packages --src /tmp/toolkit-src -r requirements.txt
-            # Check the selected checkout (including a dispatch override) before the first build.
+            # Stage the installed toolkit's b1 protocol for all arms without editing either checkout.
+            if [[ -n ${CAMPAIGN_DESCRIPTOR:-} ]]; then
+              mkdir -p target benchmarks/scripts
+              cp /tmp/toolkit-src/campaign-toolkit/benchmarks/scripts/{pinned.sh,idle_cpus.py} benchmarks/scripts/
+              sed 's/^  protocol: measured$/  protocol: campaign/' benchmarks/campaign.yaml > "$CAMPAIGN_DESCRIPTOR"
+            fi
+            # Check the same launcher path the recorder will use before the first build.
             python3 - <<'PY'
+          from pathlib import Path
           from campaign_toolkit.frequency import script_identity
+          from campaign_toolkit.record_run import protocol_script
 
           try:
-              script_identity("extern/tlinalg-rs/benchmarks/scripts/pinned.sh")
+              script_identity(protocol_script(Path("extern/tlinalg-rs"), "pinned.sh"))
           except (OSError, ValueError) as exc:
               raise SystemExit(f"ERROR: {exc}") from None
           PY
             python3 scripts/record_run.py "$PROFILE" "$SUITE" --vendor openblas --no-publish
           SCRIPT
           )
-          docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -e FBENCH_CELL_OMIT -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
+          docker run --rm -e PROFILE -e SUITE -e CAMPAIGN_DESCRIPTOR -e FBENCH_ALLOW_BOOST=1 -e FBENCH_CELL_OMIT -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
 
       - name: Record the mkl arm
         # Keep the per-row budget that tlbench sets, even on runners with SMT.
@@ -129,7 +141,7 @@ jobs:
             python3 scripts/record_run.py "$PROFILE" "$SUITE" --vendor mkl --no-publish
           SCRIPT
           )
-          docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -e FBENCH_CELL_OMIT -e MKL_DYNAMIC -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
+          docker run --rm -e PROFILE -e SUITE -e CAMPAIGN_DESCRIPTOR -e FBENCH_ALLOW_BOOST=1 -e FBENCH_CELL_OMIT -e MKL_DYNAMIC -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
 
       - name: Record the torch arm
         # The image carries the CPU PyTorch wheel, which `scripts/benchmark_torch.py` collects from.
@@ -148,7 +160,7 @@ jobs:
               --external-provider-json target/torch-provider.json --no-publish
           SCRIPT
           )
-          docker run --rm -e PROFILE -e SUITE -e FBENCH_ALLOW_BOOST=1 -e FBENCH_CELL_OMIT -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
+          docker run --rm -e PROFILE -e SUITE -e CAMPAIGN_DESCRIPTOR -e FBENCH_ALLOW_BOOST=1 -e FBENCH_CELL_OMIT -v "$PWD:/work" -w /work "$IMAGE" bash -lc "$script"
 
       - name: Record the image the run was taken in
         # `run.yaml` has no image field, so the digest travels with the artifact instead of being
