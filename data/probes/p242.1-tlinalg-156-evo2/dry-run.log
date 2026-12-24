@@ -1,0 +1,15 @@
+pins verified: before=4500603c5754f4925418c9f31630efd056b4131d after=6474e64553929b3d8299e84f449d81c3bcf17dd4 (after^1 == before)
+harness 492e41f5f5a02cfd9fe47c8ab918afe2a23abf3d
+commits on remote: ok
+declarations ok: 2 suite(s) under /home/shinaoka/work/p242.1-tlinalg-156-evo2/repo
+tlinalg-scaling: threads [8] cpu_sets {'8': '0-7'} regimes ['batch-small', 'canary-decompose', 'canary-rectangular'] families ['qr', 'rank_revealing_qr', 'householder_factor']
+tlinalg-competition: threads [8] cpu_sets {'8': '0-7'} regimes ['batch-small', 'canary-decompose', 'canary-rectangular'] families ['qr', 'rank_revealing_qr', 'householder_factor']
+DRY_RUN PASS: build-before -> sbatch: Job 1802 to start at 2026-12-24T17:12:15 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: build-after -> sbatch: Job 1803 to start at 2026-12-24T17:12:15 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: scaling-before -> sbatch: Job 1804 to start at 2026-12-24T17:12:15 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: scaling-after -> sbatch: Job 1805 to start at 2026-12-24T17:12:15 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: competition-openblas-before -> sbatch: Job 1806 to start at 2026-12-24T17:12:15 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: competition-openblas-after -> sbatch: Job 1807 to start at 2026-12-24T17:12:15 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: competition-mkl-before -> sbatch: Job 1808 to start at 2026-12-24T17:12:15 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: competition-mkl-after -> sbatch: Job 1809 to start at 2026-12-24T17:12:15 using 16 processors on nodes EVO-X2 in partition perf
+ALL DRY_RUN CHECKS PASSED (2 build + 6 cell jobs)
