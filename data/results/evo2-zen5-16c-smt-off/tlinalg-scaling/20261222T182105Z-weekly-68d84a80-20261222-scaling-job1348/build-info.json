@@ -1,0 +1,48 @@
+{
+  "pin": {
+    "TLINALG_REV": "68d84a80f7aad8f35bf326b7b29e79b778db2a58",
+    "TLINALG_DIRTY": "false",
+    "TLINALG_DIR": "/home/shinaoka/work/tlinalg-68d84a80-weekly/repo/extern/tlinalg-rs",
+    "BIN_DIR": "/home/shinaoka/work/tlinalg-68d84a80-weekly/repo/target/tlinalg-rev/68d84a80f7aa-openblas/release",
+    "BUILD_FEATURES": "tlinalg-bench/link-openblas-static",
+    "BUILD_ENV": "OPENBLAS_DYNAMIC_ARCH=1",
+    "BUILD_VENDOR": "openblas"
+  },
+  "admission": {
+    "harness": {
+      "commit": "a32bc3a07a6a26a77daf1ff98e6239352728fa0c",
+      "dirty": false,
+      "outputs_dirty": false,
+      "excluded_outputs": [
+        "data/results",
+        "result"
+      ],
+      "excluded_sibling_outputs": []
+    },
+    "toolkit": {
+      "commit": "5b95e98c89d13ab5e2de2727aa7e2cd5c916af78",
+      "dirty": false,
+      "measured_path": "/home/shinaoka/work/tlinalg-68d84a80-weekly/toolkit"
+    },
+    "argv": [
+      "scripts/record_run.py",
+      "evo2-zen5-16c-smt-off",
+      "tlinalg-scaling",
+      "--aa",
+      "2",
+      "--reps",
+      "5",
+      "--prime-ms",
+      "250",
+      "--label",
+      "weekly-68d84a80-20261222-scaling-job1348"
+    ]
+  },
+  "binary": {
+    "path": "/home/shinaoka/work/tlinalg-68d84a80-weekly/repo/target/tlinalg-rev/68d84a80f7aa-openblas/release/tlbench",
+    "sha256": "dc02ca3590dd2038001d8775a644c3ea7b6ebac556c7e25f7b4431af7a2602db"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5\n",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)\nrelease: 1.100.0\ncommit-hash: 3acc79c0c841844675bc53a605922dbfc441e750\ncommit-date: 2026-11-05\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.6 (sys:0.21.0 vendored)\nlibcurl: 8.21.0-DEV (sys:0.4.90+curl-8.21.0 vendored ssl:OpenSSL/3.6.3)\nssl: OpenSSL 3.6.3 9 Jun 2026\nos: Ubuntu 24.4.0 (noble) [64-bit]\n",
+  "env": {}
+}

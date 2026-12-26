@@ -1,0 +1,17 @@
+regime,family,dtype,m,n,batch,row,threads,total_ms,per_item_us,status,note,samples_ms,pool_threads,vendor_threads
+canary-rectangular,svd_thin,f64,4096,256,1,lapack-openblas,8,37.157231,37157.231000,ok,,"[37.119202, 37.127951, 37.157231, 37.187230, 37.294106]",8,8
+canary-rectangular,svd_thin,f64,4096,256,1,faer-pool,8,14.739113,14739.113000,ok,,"[14.717303, 14.738252, 14.739113, 14.742312, 14.772871]",8,8
+canary-rectangular,qr,f64,4096,256,1,lapack-openblas,8,21.690432,21690.432000,ok,,"[21.662903, 21.670872, 21.690432, 21.703911, 21.722840]",8,8
+canary-rectangular,qr,f64,4096,256,1,faer-pool,8,8.901078,8901.078000,ok,,"[8.886808, 8.890448, 8.901078, 8.912087, 8.926416]",8,8
+canary-rectangular,rank_revealing_qr,f64,4096,256,1,lapack-openblas,8,24.154154,24154.154000,ok,,"[24.124784, 24.151504, 24.154154, 24.170073, 24.176012]",8,8
+canary-rectangular,rank_revealing_qr,f64,4096,256,1,faer-pool,8,11.410208,11410.208000,ok,,"[11.386778, 11.405498, 11.410208, 11.412598, 11.415228]",8,8
+canary-rectangular,householder_factor,f64,4096,256,1,lapack-openblas,8,10.887015,10887.015000,ok,,"[10.853285, 10.885595, 10.887015, 10.902364, 10.917503]",8,8
+canary-rectangular,householder_factor,f64,4096,256,1,faer-pool,8,3.226928,3226.928000,ok,,"[3.224208, 3.226348, 3.226928, 3.229627, 3.239637]",8,8
+canary-rectangular,svd_thin,c64,4096,256,1,lapack-openblas,8,54.060614,54060.614000,ok,,"[53.315528, 53.634487, 54.060614, 54.099623, 54.168321]",8,8
+canary-rectangular,svd_thin,c64,4096,256,1,faer-pool,8,46.313960,46313.960000,ok,,"[46.140415, 46.263382, 46.313960, 46.353059, 46.537793]",8,8
+canary-rectangular,qr,c64,4096,256,1,lapack-openblas,8,25.061615,25061.615000,ok,,"[24.996256, 25.013677, 25.061615, 25.061954, 25.109853]",8,8
+canary-rectangular,qr,c64,4096,256,1,faer-pool,8,21.243756,21243.756000,ok,,"[21.231837, 21.241675, 21.243756, 21.244895, 21.269455]",8,8
+canary-rectangular,rank_revealing_qr,c64,4096,256,1,lapack-openblas,8,29.212072,29212.072000,ok,,"[29.096137, 29.186914, 29.212072, 29.249812, 29.258381]",8,8
+canary-rectangular,rank_revealing_qr,c64,4096,256,1,faer-pool,8,25.537500,25537.500000,ok,,"[25.478721, 25.516561, 25.537500, 25.540089, 25.579609]",8,8
+canary-rectangular,householder_factor,c64,4096,256,1,lapack-openblas,8,12.572041,12572.041000,ok,,"[12.532632, 12.571721, 12.572041, 12.578281, 12.583101]",8,8
+canary-rectangular,householder_factor,c64,4096,256,1,faer-pool,8,7.413595,7413.595000,ok,,"[7.404025, 7.407835, 7.413595, 7.420985, 7.433244]",8,8

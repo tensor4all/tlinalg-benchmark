@@ -1,4 +1,4 @@
 
-# v0.8.0 (53d1f0d) from 2026-10-30: t4a-faer 0.27, threadteam 0.2, tcontract-exec 0.9 (the `Exec`
-# bundle every entry point takes since 0.7).
-53d1f0d9f44378596c4f2bce932e45cc961b0d78
+# tlinalg-rs main (68d84a80, 3 commits past v0.17.0): colmat 0.37.0, threadteam 0.7.4, tcontract-exec 0.18.0;
+# recorded on the evo2-zen5-16c-smt-off profile (step p169.4).
+68d84a80f7aad8f35bf326b7b29e79b778db2a58
