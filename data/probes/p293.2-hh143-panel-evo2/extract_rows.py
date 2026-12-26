@@ -16,7 +16,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import re
 import statistics
 from pathlib import Path
 
@@ -213,9 +212,17 @@ def build_rows(cells: dict[str, dict]) -> list[dict[str, str]]:
                     summaries = c["summaries"]
                     mhz, mhz_b, mhz_a, mhz_all, mhz_act_n, mhz_n = measured_mhz(doc)
                     for metric in METRICS:
-                        med_ms = float(doc[f"{metric}_ns"]) / 1_000_000.0
+                        med_ms = (
+                            float(doc[f"{metric}_ns"]) / 1_000_000.0
+                            if f"{metric}_ns" in doc
+                            else None
+                        )
                         base_ms = ctrl.get((rows_n, dtype, threads, metric))
-                        ratio = f"{base_ms / med_ms:.4f}" if base_ms and med_ms > 0 else ""
+                        ratio = (
+                            f"{base_ms / med_ms:.4f}"
+                            if base_ms and med_ms is not None and med_ms > 0
+                            else ""
+                        )
                         ordered = samples.get(metric, [])
                         reps = [ns_to_ms(v) for v in ordered]
                         reps += [""] * (7 - len(reps))
@@ -244,11 +251,15 @@ def build_rows(cells: dict[str, dict]) -> list[dict[str, str]]:
                                 "dtype": dtype,
                                 "metric": metric,
                                 "baseline_ms": f"{base_ms:.6f}" if base_ms is not None else "",
-                                "candidate_ms": f"{med_ms:.6f}",
+                                "candidate_ms": f"{med_ms:.6f}" if med_ms is not None else "",
                                 "ratio": ratio,
-                                "median_ms": f"{med_ms:.6f}",
-                                "min_ms": ns_to_ms(doc[f"{metric}_min_ns"]),
-                                "max_ms": ns_to_ms(doc[f"{metric}_max_ns"]),
+                                "median_ms": f"{med_ms:.6f}" if med_ms is not None else "",
+                                "min_ms": ns_to_ms(doc[f"{metric}_min_ns"])
+                                if f"{metric}_min_ns" in doc
+                                else "",
+                                "max_ms": ns_to_ms(doc[f"{metric}_max_ns"])
+                                if f"{metric}_max_ns" in doc
+                                else "",
                                 **{f"rep{i}_ms": reps[i - 1] for i in range(1, 8)},
                                 "blocks": blocks,
                                 "observed_degree": observed_degree,
@@ -363,7 +374,7 @@ def build_comparison(rows: list[dict[str, str]], jobs_rows: list[dict[str, str]]
                     def ratio(a: str) -> str:
                         return vals[a]["ratio"] if a in vals else "-"
                     lines.append(
-                        f"| {shape}x256 | `{dtype}` | {threads} | {cell_ms('control')} | {cell_ms('blocked')} "
+                        f"| `{CANDIDATE_REV}` | {shape}x256 | `{dtype}` | {threads} | {cell_ms('control')} | {cell_ms('blocked')} "
                         f"| {cell_ms('recursive')} | {cell_ms('coarse')} | {ratio('blocked')} "
                         f"| {ratio('recursive')} | {ratio('coarse')} |"
                     )
@@ -388,6 +399,23 @@ def build_readme(rows: list[dict[str, str]], jobs_rows: list[dict[str, str]], ce
                 non1t_total += 1
                 if r["bits_match_1t"] == "yes":
                     non1t_ok += 1
+    ref_cells: dict[str, bool] = {}
+    for r in rows:
+        if r["threads"] != "1":
+            continue
+        cid = r["cell_id"]
+        ref_cells[cid] = ref_cells.get(cid, True) and r["bits_match_1t"] == "yes"
+    ref_ok = sum(1 for ok in ref_cells.values() if ok)
+    ref_total = len(ref_cells)
+    jobs_completed = sum(
+        1
+        for jr in jobs_rows
+        if jr.get("state") == "COMPLETED" and jr.get("exit_code") == "0:0"
+    )
+    if jobs_rows and jobs_completed == len(jobs_rows):
+        jobs_summary = f"all {len(jobs_rows)} `COMPLETED` with exit `0:0`"
+    else:
+        jobs_summary = f"{jobs_completed}/{len(jobs_rows)} `COMPLETED` with exit `0:0`"
     max_res = 0.0
     max_orth = 0.0
     for r in rows:
@@ -424,10 +452,10 @@ def build_readme(rows: list[dict[str, str]], jobs_rows: list[dict[str, str]], ce
         "## Coverage",
         "",
         f"- Cells accepted: **{len(accepted)}/64**; missing: **{len(missing)}/64**; refused: **{len(refused)}/64**.",
-        f"- Slurm jobs `{jobs_rows[0]['job_id']}`–`{jobs_rows[-1]['job_id']}`: all 64 `COMPLETED` with exit `0:0` (jobcomp window `{jobs_rows[0].get('start', '')}`–`{jobs_rows[-1].get('end', '')}` JST).",
+        f"- Slurm jobs `{jobs_rows[0]['job_id']}`–`{jobs_rows[-1]['job_id']}`: {jobs_summary} (jobcomp window `{jobs_rows[0].get('start', '')}`–`{jobs_rows[-1].get('end', '')}` JST).",
         f"- `rows.tsv` has **{len(rows)}** rows ({len(accepted)} cells × 2 metrics `panel` and `whole`); every row carries the full 40-hex candidate and baseline revisions, cell id, job id, hostname, `nproc --all`, measured MHz, threads, baseline/candidate medians and ratio.",
         f"- Accuracy: max residual `{max_res:.3e}`, max orthogonality `{max_orth:.3e}`; every cell passed the driver's accuracy assertions.",
-        f"- Cross-thread bit identity vs the same approach's 1T cell: 1T reference cells match themselves (16/16 cells); non-1T cells matching their 1T reference: **{non1t_ok}/{non1t_total}** rows (the `{bits_total - bits_ok}/{bits_total}` non-matching rows are all non-1T; thread-count reductions change the packed bits in this probe).",
+        f"- Cross-thread bit identity vs the same approach's 1T cell: 1T reference cells match themselves ({ref_ok}/{ref_total} cells); non-1T cells matching their 1T reference: **{non1t_ok}/{non1t_total}** rows (the `{bits_total - bits_ok}/{bits_total}` non-matching rows are all non-1T; thread-count reductions change the packed bits in this probe).",
         "",
     ]
     if missing or refused:
