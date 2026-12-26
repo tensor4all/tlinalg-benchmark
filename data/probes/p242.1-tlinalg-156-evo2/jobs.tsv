@@ -1,9 +1,9 @@
-step	job_name	cell	arm	revision	partition	timelimit	job_id	dependency
-build	p242-build-before	build	before	4500603c5754f4925418c9f31630efd056b4131d	perf	00:25:00	1810	afterany:1777
-build	p242-build-after	build	after	6474e64553929b3d8299e84f449d81c3bcf17dd4	perf	00:25:00	1811	afterany:1810
-cell	p242-scaling-before	scaling	before	4500603c5754f4925418c9f31630efd056b4131d	perf	00:30:00	1812	afterok:1810,afterany:1811
-cell	p242-scaling-after	scaling	after	6474e64553929b3d8299e84f449d81c3bcf17dd4	perf	00:30:00	1813	afterok:1811,afterany:1812
-cell	p242-competition-openblas-before	competition-openblas	before	4500603c5754f4925418c9f31630efd056b4131d	perf	00:30:00	1814	afterok:1810,afterany:1813
-cell	p242-competition-openblas-after	competition-openblas	after	6474e64553929b3d8299e84f449d81c3bcf17dd4	perf	00:30:00	1815	afterok:1811,afterany:1814
-cell	p242-competition-mkl-before	competition-mkl	before	4500603c5754f4925418c9f31630efd056b4131d	perf	00:30:00	1816	afterok:1810,afterany:1815
-cell	p242-competition-mkl-after	competition-mkl	after	6474e64553929b3d8299e84f449d81c3bcf17dd4	perf	00:30:00	1817	afterok:1811,afterany:1816
+step	job_name	cell	arm	revision	partition	timelimit	job_id	dependency	state	exit_code	start	end	walltime
+build	p242-build-before	build	before	4500603c5754f4925418c9f31630efd056b4131d	perf	00:25:00	1810	afterany:1777	COMPLETED	0:0	2026-12-24T17:05:21	2026-12-24T17:09:42	00:04:21
+build	p242-build-after	build	after	6474e64553929b3d8299e84f449d81c3bcf17dd4	perf	00:25:00	1811	afterany:1810	COMPLETED	0:0	2026-12-24T17:09:42	2026-12-24T17:14:03	00:04:21
+cell	p242-scaling-before	scaling	before	4500603c5754f4925418c9f31630efd056b4131d	perf	00:30:00	1812	afterok:1810,afterany:1811	COMPLETED	0:0	2026-12-24T17:14:03	2026-12-24T17:16:48	00:02:45
+cell	p242-scaling-after	scaling	after	6474e64553929b3d8299e84f449d81c3bcf17dd4	perf	00:30:00	1813	afterok:1811,afterany:1812	COMPLETED	0:0	2026-12-24T17:16:51	2026-12-24T17:19:33	00:02:42
+cell	p242-competition-openblas-before	competition-openblas	before	4500603c5754f4925418c9f31630efd056b4131d	perf	00:30:00	1814	afterok:1810,afterany:1813	COMPLETED	0:0	2026-12-24T17:19:33	2026-12-24T17:22:18	00:02:45
+cell	p242-competition-openblas-after	competition-openblas	after	6474e64553929b3d8299e84f449d81c3bcf17dd4	perf	00:30:00	1815	afterok:1811,afterany:1814	COMPLETED	0:0	2026-12-24T17:22:19	2026-12-24T17:25:01	00:02:42
+cell	p242-competition-mkl-before	competition-mkl	before	4500603c5754f4925418c9f31630efd056b4131d	perf	00:30:00	1816	afterok:1810,afterany:1815	COMPLETED	0:0	2026-12-24T17:25:02	2026-12-24T17:27:48	00:02:46
+cell	p242-competition-mkl-after	competition-mkl	after	6474e64553929b3d8299e84f449d81c3bcf17dd4	perf	00:30:00	1817	afterok:1811,afterany:1816	COMPLETED	0:0	2026-12-24T17:27:51	2026-12-24T17:30:35	00:02:44

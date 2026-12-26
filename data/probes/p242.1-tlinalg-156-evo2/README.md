@@ -62,10 +62,15 @@ Manifest saved in [`jobs.tsv`](jobs.tsv). All eight jobs finished `COMPLETED` wi
 (recorded in `/var/log/slurm/jobcomp.log`; per-job logs end with the `=== BUILD ... COMPLETE ===` /
 `=== CELL ... COMPLETE ===` marker, and every pre/post host guard passed). Saved in-job `scontrol.txt`
 snapshots under `out/*-job*/` and `meta/build-*-scontrol.txt` show `JobState=RUNNING` because they were
-captured before the job exited.
+captured before the job exited. `scontrol show job 1810`–`1817` on `evo2` now returns
+`slurm_load_jobs error: Invalid job id specified` because `MinJobAge=86400` has purged the controller
+records; the completion columns in [`jobs.tsv`](jobs.tsv) (`state`, `exit_code`, `start`, `end`,
+`walltime`) therefore come from `/var/log/slurm/jobcomp.log` (`JobState`, `ExitCode`, `StartTime`,
+`EndTime`), with `walltime` derived as `EndTime - StartTime` rather than read from a live `scontrol`
+field. [`cells.json`](cells.json) carries `runtime` only for the six cell jobs `1812`–`1817`.
 
 | Full 40-hex Revision | Job ID | Name | Step | Cell | Arm | State | Exit | Start (JST) | End (JST) | Walltime | Node-hours |
-|---|---:|---|---|---|---|---|---|---|---|---|---:|---:|
+|---|---:|---|---|---|---|---|---|---|---|---:|---:|
 | `4500603c5754f4925418c9f31630efd056b4131d` | `1810` | `p242-build-before` | build | `build` | `before` | `COMPLETED` | `0:0` | `2026-12-24T17:05:21` | `2026-12-24T17:09:42` | `00:04:21` | 0.0725 |
 | `6474e64553929b3d8299e84f449d81c3bcf17dd4` | `1811` | `p242-build-after` | build | `build` | `after` | `COMPLETED` | `0:0` | `2026-12-24T17:09:42` | `2026-12-24T17:14:03` | `00:04:21` | 0.0725 |
 | `4500603c5754f4925418c9f31630efd056b4131d` | `1812` | `p242-scaling-before` | cell | `scaling` | `before` | `COMPLETED` | `0:0` | `2026-12-24T17:14:03` | `2026-12-24T17:16:48` | `00:02:45` | 0.0458 |
@@ -82,7 +87,7 @@ captured before the job exited.
 
 Cell summaries below are medians over all `ok` timing rows in each arm (ms; ratio = `before` / `after`, >1 means faster after):
 
-| Cell | Scope | Rows/arm | Baseline median (ms) | PR-head median (ms) | Ratio |
+| Cell | Scope | Rows/arm | `before` median (ms) | `after` median (ms) | Ratio |
 |---|---|---:|---:|---:|---:|
 | `scaling` | all (`faer-1lane`, `faer-pool`) | 168 | 3.61487 | 3.30640 | 1.093x |
 | `competition-openblas` | all (`faer-pool`, `lapack-openblas`) | 168 | 4.48550 | 3.86253 | 1.161x |
@@ -92,9 +97,9 @@ Cell summaries below are medians over all `ok` timing rows in each arm (ms; rati
 | `competition-mkl` | `faer-pool` only | 84 | 1.76109 | 1.51451 | 1.163x |
 | `competition-mkl` | `lapack-mkl` only (control) | 84 | 7.02621 | 7.00402 | 1.003x |
 
-By family on the affected `faer` provider rows (median of the per-shape medians, ratio `before` / `after`):
+By family on the affected `faer` provider rows. The median columns are the median of per-shape medians (`before` / `after`, ms); every `Ratio` value is the median of the per-shape `before` / `after` ratios, NOT `median(before) / median(after)` (>1 means faster after):
 
-| Cell | Family | Baseline median (ms) | PR-head median (ms) | Ratio |
+| Cell | Family | `before` median (ms) | `after` median (ms) | Ratio |
 |---|---|---:|---:|---:|
 | `scaling` | `qr` | 4.905885 | 4.031788 | 1.240x |
 | `scaling` | `rank_revealing_qr` | 6.754502 | 5.849875 | 1.145x |
@@ -106,6 +111,8 @@ By family on the affected `faer` provider rows (median of the per-shape medians,
 | `competition-mkl` | `rank_revealing_qr` (`faer-pool`) | 3.4488 | 2.8301 | 1.157x |
 | `competition-mkl` | `householder_factor` (`faer-pool`, control) | 1.1156 | 1.1246 | 0.997x |
 
+The `householder_factor` control is unchanged (`0.997x`–`1.001x` across the family table); the speedup claim covers only `qr` and `rank_revealing_qr`.
+
 Per-cell measured MHz from `*.freq.csv` (active samples >2000 MHz; min/median/max):
 
 | Cell | Arm | Job ID | Measured MHz median | Active MHz min / median / max |
@@ -116,3 +123,9 @@ Per-cell measured MHz from `*.freq.csv` (active samples >2000 MHz; min/median/ma
 | `competition-openblas` | `after` | `1815` | 2955.91 | 2822.21 / 2969.79 / 3001.82 |
 | `competition-mkl` | `before` | `1816` | 2963.85 | 2891.83 / 2970.73 / 3006.57 |
 | `competition-mkl` | `after` | `1817` | 2961.78 | 2952.16 / 2968.80 / 3002.17 |
+
+## Not measured / Scope limits
+
+- **Thread counts:** only `8T` (measured CPUs `0-7`, observer `8-15`) was measured; there is no `1T`, `4T`, or `16T` data here.
+- **`scaling` engine split:** the `scaling` summary tables pool `faer-1lane` and `faer-pool`. Recomputing the median of per-shape `before` / `after` ratios from [`rows.tsv`](rows.tsv) gives `faer-1lane`: `qr` 1.240x / `rank_revealing_qr` 1.145x / `householder_factor` 1.000x; `faer-pool`: `qr` 1.241x / `rank_revealing_qr` 1.144x / `householder_factor` 0.995x.
+- **Not measured here:** `qr_positive` (listed as affected in Scope above), `householder_apply`, other kernel families, `canary-factor`, the `torch` arm, other hardware profiles, and published `result/` pages (`--no-publish`).
