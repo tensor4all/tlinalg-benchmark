@@ -382,23 +382,29 @@ def main() -> int:
         raise SystemExit(f"no cell directories found under {out_root}")
 
     metas: list[dict[str, object]] = []
-    all_rows: list[dict[str, object]] = []
+    accepted_rows: list[dict[str, object]] = []
     for cd in cell_dirs:
         meta, rows = load_cell(cd)
         metas.append(meta)
-        all_rows.extend(rows)
+        if meta.get("accepted"):
+            accepted_rows.extend(rows)
+
+    accepted_n = sum(1 for m in metas if m.get("accepted"))
+    if accepted_n != 8 or len(accepted_rows) != 16:
+        raise SystemExit(
+            f"FAIL-CLOSED: expected 8 accepted cells (16 metric rows), got {accepted_n} accepted cells ({len(accepted_rows)} rows)"
+        )
 
     args.dest_dir.mkdir(parents=True, exist_ok=True)
     tsv_path = args.dest_dir / "rows.tsv"
     with tsv_path.open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=ROW_FIELDS, delimiter="\t")
         writer.writeheader()
-        writer.writerows(all_rows)
+        writer.writerows(accepted_rows)
 
     (args.dest_dir / "cells.json").write_text(json.dumps({"build": build_doc, "cells": metas}, indent=2) + "\n")
-    (args.dest_dir / "README.md").write_text(build_readme(build_doc, metas, all_rows, jobs_rows))
-    accepted_n = sum(1 for m in metas if m.get("accepted"))
-    print(f"wrote {len(all_rows)} metric rows across {len(metas)} cells ({accepted_n} accepted) to {tsv_path}")
+    (args.dest_dir / "README.md").write_text(build_readme(build_doc, metas, accepted_rows, jobs_rows))
+    print(f"wrote {len(accepted_rows)} accepted metric rows across {accepted_n}/{len(metas)} cells to {tsv_path}")
     return 0
 
 

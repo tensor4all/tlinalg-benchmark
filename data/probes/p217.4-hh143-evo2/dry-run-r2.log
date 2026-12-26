@@ -1,0 +1,14 @@
+host power/topology preflight: boost=0 governor=performance scaling_max_freq=3000000 smt=0 online=0-15
+pins verified: target=7bbdcb7f9c53bb1e8de46b1a9dfa98b499f45c16 control_pin=5076ababa459e035bd5e35bde6c07a1ae0c6f977 (target^1 == control_pin) toolkit=5b95e98c89d13ab5e2de2727aa7e2cd5c916af78
+driver and b1 boundary protocol verified
+script syntax and toolkit import checks passed
+DRY_RUN PASS: build -> sbatch: Job 4125 to start at 2026-12-26T12:15:20 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: t1-control (measured=0 observer=8-15) -> sbatch: Job 4126 to start at 2026-12-26T12:15:20 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: t1-recursive (measured=0 observer=8-15) -> sbatch: Job 4127 to start at 2026-12-26T12:15:20 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: t4-control (measured=0-3 observer=8-15) -> sbatch: Job 4128 to start at 2026-12-26T12:15:20 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: t4-recursive (measured=0-3 observer=8-15) -> sbatch: Job 4129 to start at 2026-12-26T12:15:20 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: t8-control (measured=0-7 observer=8-15) -> sbatch: Job 4130 to start at 2026-12-26T12:15:20 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: t8-recursive (measured=0-7 observer=8-15) -> sbatch: Job 4131 to start at 2026-12-26T12:15:20 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: t11-control (measured=0-10 observer=11-15) -> sbatch: Job 4132 to start at 2026-12-26T12:15:20 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: t11-recursive (measured=0-10 observer=11-15) -> sbatch: Job 4133 to start at 2026-12-26T12:15:20 using 16 processors on nodes EVO-X2 in partition perf
+ALL DRY_RUN CHECKS PASSED (1 build + 8 exclusive cell jobs = 16 metric rows)
