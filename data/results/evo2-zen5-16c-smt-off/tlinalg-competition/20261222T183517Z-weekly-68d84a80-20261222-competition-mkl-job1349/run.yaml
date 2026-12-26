@@ -1,0 +1,1285 @@
+schema_version: 1
+target_profile: evo2-zen5-16c-smt-off
+suite_id: tlinalg-competition
+suite_file: benchmarks/suites/tlinalg-competition.yaml
+suite_sha256: 7a4d3cdc88efc8ffed603bd1454917af6924f7257853ac00e5fb73c06f19b410
+timestamp: '2026-12-22T18:48:49.182928Z'
+command: scripts/record_run.py evo2-zen5-16c-smt-off tlinalg-competition --vendor
+  mkl --aa 2 --reps 5 --prime-ms 250 --label weekly-68d84a80-20261222-competition-mkl-job1349
+library:
+  url: https://github.com/tensor4all/tlinalg-rs
+  commit: 68d84a80f7aad8f35bf326b7b29e79b778db2a58
+  dirty: false
+  features:
+  - tlinalg-bench/link-mkl
+  measured_path: /home/shinaoka/work/tlinalg-68d84a80-weekly/repo/extern/tlinalg-rs
+  version: null
+vendor:
+  name: mkl
+  linkage: shared
+  version: '2026.2'
+  config: Intel(R) oneAPI Math Kernel Library Version 2026.2-Product Build 20260915
+    for Intel(R) 64 architecture applications
+  corename: null
+  parallel: openmp
+  procs: null
+  build_env: MKLROOT=/opt/intel/oneapi/mkl/2026.2 MKL_THREADING_LIB=/opt/intel/oneapi/compiler/2026.2/lib/libiomp5.so
+harness:
+  commit: a32bc3a07a6a26a77daf1ff98e6239352728fa0c
+  dirty: false
+  outputs_dirty: false
+  excluded_outputs:
+  - data/results
+  - result
+  excluded_sibling_outputs: []
+harness_env:
+  FBENCH_CELL_OMIT: null
+  MKL_DYNAMIC: 'FALSE'
+toolkit:
+  commit: 5b95e98c89d13ab5e2de2727aa7e2cd5c916af78
+  dirty: false
+  measured_path: /home/shinaoka/work/tlinalg-68d84a80-weekly/toolkit
+binary:
+  path: /home/shinaoka/work/tlinalg-68d84a80-weekly/repo/target/tlinalg-rev/68d84a80f7aa-mkl/release/tlbench
+  sha256: cbd767140f119b33940c12b68eff295ec46e84f9f99887b7ae391b92a4f668c8
+verification_files:
+- verify-batch-small-8t.csv
+- verify-canary-factor-8t.csv
+- verify-canary-decompose-8t.csv
+- verify-canary-rectangular-8t.csv
+host:
+  power:
+    cpufreq_boost: '0'
+    amd_pstate_status: active
+    governor: performance
+    energy_performance_preference: performance
+    scaling_max_freq_khz: '3000000'
+    cpufreq_boost_per_cpu:
+      online: 0-15
+      values:
+        '0': '0'
+        '1': '0'
+        '2': '0'
+        '3': '0'
+        '4': '0'
+        '5': '0'
+        '6': '0'
+        '7': '0'
+        '8': '0'
+        '9': '0'
+        '10': '0'
+        '11': '0'
+        '12': '0'
+        '13': '0'
+        '14': '0'
+        '15': '0'
+      were_all_zero: true
+    smt:
+      active: '0'
+      control: notsupported
+    boost_disabled: true
+  numa:
+    nodes: 1
+    cpulists:
+      '0': 0-15
+    balancing: '0'
+  role: measurement
+  hostname: EVO-X2
+  cpu: AMD Ryzen AI MAX+ 395
+  os: Linux 7.0.0-44-generic
+  arch: x86_64
+  logical_cpus: 16
+  l3: 64 MiB (2 instances)
+  l3_domains: '0-7: 32 MiB shared; 8-15: 32 MiB shared'
+  notes: 'AMD Ryzen AI MAX+ 395 (Strix Halo) with SMT disabled in BIOS: 16 physical
+    / 16 logical cores (`online` 0-15, `smt/active` 0, `smt/control` `notsupported`,
+    every CPU''s `thread_siblings_list` is itself), 1 NUMA node (node0, CPUs 0-15).
+    L3 is 64 MiB in two 32 MiB instances (`cache/index3/shared_cpu_list` = 0-7 for
+    CPUs 0-7 and 8-15 for CPUs 8-15, `size` 32768K). Boost is disabled on the OS side
+    (`/sys/devices/system/cpu/cpufreq/boost` = 0, 3.0 GHz cap with `scaling_max_freq`
+    = `cpuinfo_max_freq` = 3000000), `amd_pstate` active, governor performance, EPP
+    performance. Measured through exclusive Slurm jobs on EVO-X2; `pinned.sh` pins
+    each measured row via `taskset` to the declared CPU set inside the job''s exclusive
+    16-CPU allocation.'
+build:
+  toolchain:
+    rustc: 'rustc 1.100.0 (0ef1bc386 2026-11-09)
+
+      binary: rustc
+
+      commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a
+
+      commit-date: 2026-11-09
+
+      host: x86_64-unknown-linux-gnu
+
+      release: 1.100.0
+
+      LLVM version: 23.1.5
+
+      '
+    rustc_release: 1.100.0
+    rustflags: null
+    target_cpu: null
+threads:
+  counts:
+  - 8
+  cpu_sets:
+    '8': 0-7
+  pinned: true
+  frequency:
+    interval_s: 1.0
+    source: 'sysfs: each measured CPU''s cpufreq/scaling_cur_freq and the highest
+      /sys/class/hwmon/hwmon*/temp*_input'
+    ok: true
+    frequency_below_floor: true
+    below_floor_count: 397
+    min_freq_khz: 2850000
+    freq_khz:
+      min: 2000000
+      median: 2956994.5
+      mean: 2511720.218
+    below_floor_cells:
+    - cell: run0-batch-small-8t
+      round: 0
+      threads: 8
+      min_freq_khz: 2850000
+      below_floor_count: 180
+      sample_count: 313
+      freq_khz:
+        min: 2000000
+        median: 2949243.5
+        mean: 2495230.235
+    - cell: run0-canary-factor-8t
+      round: 0
+      threads: 8
+      min_freq_khz: 2850000
+      below_floor_count: 10
+      sample_count: 11
+      freq_khz:
+        min: 2000000
+        median: 2952955.0
+        mean: 2537094.386
+    - cell: run0-canary-decompose-8t
+      round: 0
+      threads: 8
+      min_freq_khz: 2850000
+      below_floor_count: 2
+      sample_count: 15
+      freq_khz:
+        min: 2000000
+        median: 2975831.5
+        mean: 2862571.233
+    - cell: run0-canary-rectangular-8t
+      round: 0
+      threads: 8
+      min_freq_khz: 2850000
+      below_floor_count: 2
+      sample_count: 10
+      freq_khz:
+        min: 2000000
+        median: 2969836.5
+        mean: 2807339.062
+    - cell: run1-batch-small-8t
+      round: 1
+      threads: 8
+      min_freq_khz: 2850000
+      below_floor_count: 188
+      sample_count: 313
+      freq_khz:
+        min: 2000000
+        median: 2000000.0
+        mean: 2478306.476
+    - cell: run1-canary-factor-8t
+      round: 1
+      threads: 8
+      min_freq_khz: 2850000
+      below_floor_count: 10
+      sample_count: 11
+      freq_khz:
+        min: 2000000
+        median: 2957431.5
+        mean: 2537438.091
+    - cell: run1-canary-decompose-8t
+      round: 1
+      threads: 8
+      min_freq_khz: 2850000
+      below_floor_count: 3
+      sample_count: 14
+      freq_khz:
+        min: 2000000
+        median: 2968234.0
+        mean: 2790949.366
+    - cell: run1-canary-rectangular-8t
+      round: 1
+      threads: 8
+      min_freq_khz: 2850000
+      below_floor_count: 2
+      sample_count: 10
+      freq_khz:
+        min: 2000000
+        median: 2969849.5
+        mean: 2804689.35
+    rows:
+      '8':
+        cpus: 0-7
+        observer_cpus: 8-15
+        observer_source: the profile's thread_rows
+        unobserved: false
+        min_freq_khz: 2850000
+        samples:
+        - run0-batch-small-8t.freq.csv
+        - run0-canary-factor-8t.freq.csv
+        - run0-canary-decompose-8t.freq.csv
+        - run0-canary-rectangular-8t.freq.csv
+        - run1-batch-small-8t.freq.csv
+        - run1-canary-factor-8t.freq.csv
+        - run1-canary-decompose-8t.freq.csv
+        - run1-canary-rectangular-8t.freq.csv
+        cell_measurements:
+        - sample_file: run0-batch-small-8t.freq.csv
+          cell: run0-batch-small-8t
+          round: 0
+          freq_khz:
+            min: 2000000
+            median: 2949243.5
+            mean: 2495230.235
+          temp_max_c: 44.5
+          sample_count: 313
+          freq_khz_samples:
+          - 2000000
+          - 2973511
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2969813
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2956304
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2968962
+          - 2975880
+          - 2969512
+          - 2000000
+          - 2000000
+          - 2964023
+          - 2925060
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2972215
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2963380
+          - 2000000
+          - 2994079
+          - 2000000
+          - 2984460
+          - 2952667
+          - 2000000
+          - 2912865
+          - 2968579
+          - 2000000
+          - 2973860
+          - 2000000
+          - 2000000
+          - 2959739
+          - 2000000
+          - 2959871
+          - 2964016
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2965373
+          - 2000000
+          - 2000000
+          - 2965002
+          - 2962113
+          - 2968682
+          - 2960463
+          - 2000000
+          - 2954699
+          - 2000000
+          - 2965193
+          - 2000000
+          - 2962893
+          - 2970514
+          - 2000000
+          - 2969016
+          - 2955525
+          - 2000000
+          - 2967564
+          - 2000000
+          - 2000000
+          - 2963007
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2962060
+          - 2000000
+          - 2960826
+          - 2965459
+          - 2992032
+          - 2000000
+          - 2965493
+          - 2000000
+          - 2000000
+          - 2960132
+          - 2962882
+          - 2977295
+          - 2961480
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2962068
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2963736
+          - 2961881
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2960594
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2937941
+          - 2996440
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2967691
+          - 2971431
+          - 2944006
+          - 2000000
+          - 2969468
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2970317
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2974392
+          - 2960267
+          - 2000000
+          - 2971431
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2966363
+          - 2000000
+          - 2960667
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2974289
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2956912
+          - 2963950
+          - 2960281
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2962034
+          - 2962498
+          - 2000000
+          - 2958801
+          - 2961964
+          - 2000000
+          - 2969666
+          - 2967920
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2954166
+          - 2959758
+          - 2962562
+          - 2958576
+          - 2960895
+          - 2972498
+          - 2000000
+          - 2000000
+          - 2959822
+          - 2000000
+          - 2000000
+          - 2956622
+          - 2951381
+          - 2966565
+          - 2964935
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2966629
+          - 2969108
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2967928
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2964278
+          - 2961563
+          - 2966838
+          - 2961460
+          - 2000000
+          - 2960307
+          - 2962933
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2963077
+          - 2955154
+          - 2969497
+          - 2958911
+          - 2960650
+          - 2976670
+          - 2958947
+          - 2000000
+          - 2961290
+          - 2000000
+          - 2000000
+          - 2959755
+          - 2963759
+          - 2955781
+          - 2965093
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2966779
+          - 2960769
+          - 2968377
+          - 2963100
+          - 2962534
+          - 2964005
+          - 2964725
+          - 2970617
+          - 2964664
+          - 2960939
+          - 2952782
+          - 2965762
+          - 2966148
+          - 2963457
+          - 2968024
+          - 2963449
+          - 2964301
+          - 2959912
+          - 2962043
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2962076
+          - 2962267
+          - 2962374
+          - 2963854
+          - 2965875
+          - 2967427
+          - 2961713
+          - 2947106
+          - 2964953
+          - 2964602
+          - 2964747
+          - 2968741
+          - 2968594
+          - 2000000
+          - 2000000
+          - 2967113
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2981551
+          - 2000000
+          - 2000000
+          frequency_below_floor: true
+          below_floor_count: 180
+          status: below_min_freq
+          problems:
+          - the measured CPUs fell to 2000000 kHz, below the profile's min_freq_khz
+            2850000
+        - sample_file: run0-canary-factor-8t.freq.csv
+          cell: run0-canary-factor-8t
+          round: 0
+          freq_khz:
+            min: 2000000
+            median: 2952955.0
+            mean: 2537094.386
+          temp_max_c: 43.0
+          sample_count: 11
+          freq_khz_samples:
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2952838
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          frequency_below_floor: true
+          below_floor_count: 10
+          status: below_min_freq
+          problems:
+          - the measured CPUs fell to 2000000 kHz, below the profile's min_freq_khz
+            2850000
+        - sample_file: run0-canary-decompose-8t.freq.csv
+          cell: run0-canary-decompose-8t
+          round: 0
+          freq_khz:
+            min: 2000000
+            median: 2975831.5
+            mean: 2862571.233
+          temp_max_c: 46.25
+          sample_count: 15
+          freq_khz_samples:
+          - 2962035
+          - 2961400
+          - 2977026
+          - 2983032
+          - 2971090
+          - 2958067
+          - 2000000
+          - 2000000
+          - 2961431
+          - 2984486
+          - 2967877
+          - 2975529
+          - 2987992
+          - 2960529
+          - 2961870
+          frequency_below_floor: true
+          below_floor_count: 2
+          status: below_min_freq
+          problems:
+          - the measured CPUs fell to 2000000 kHz, below the profile's min_freq_khz
+            2850000
+        - sample_file: run0-canary-rectangular-8t.freq.csv
+          cell: run0-canary-rectangular-8t
+          round: 0
+          freq_khz:
+            min: 2000000
+            median: 2969836.5
+            mean: 2807339.062
+          temp_max_c: 45.625
+          sample_count: 10
+          freq_khz_samples:
+          - 2968818
+          - 2981947
+          - 2977833
+          - 2965690
+          - 2000000
+          - 2990667
+          - 2000000
+          - 2968226
+          - 2969823
+          - 2966136
+          frequency_below_floor: true
+          below_floor_count: 2
+          status: below_min_freq
+          problems:
+          - the measured CPUs fell to 2000000 kHz, below the profile's min_freq_khz
+            2850000
+        - sample_file: run1-batch-small-8t.freq.csv
+          cell: run1-batch-small-8t
+          round: 1
+          freq_khz:
+            min: 2000000
+            median: 2000000.0
+            mean: 2478306.476
+          temp_max_c: 44.875
+          sample_count: 313
+          freq_khz_samples:
+          - 2000000
+          - 2960883
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2964819
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2962650
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2972633
+          - 2966060
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2958017
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2965789
+          - 2000000
+          - 2959525
+          - 2000000
+          - 2965158
+          - 2964113
+          - 2000000
+          - 2000000
+          - 2974122
+          - 2000000
+          - 2972813
+          - 2000000
+          - 2000000
+          - 2967705
+          - 2000000
+          - 2959104
+          - 2969399
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2962533
+          - 2000000
+          - 2000000
+          - 2962402
+          - 2966579
+          - 2967230
+          - 2964842
+          - 2000000
+          - 2972916
+          - 2000000
+          - 2964965
+          - 2000000
+          - 2961148
+          - 2967617
+          - 2000000
+          - 2975521
+          - 2000000
+          - 2000000
+          - 2955634
+          - 2000000
+          - 2000000
+          - 2966624
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2970669
+          - 2000000
+          - 2968102
+          - 2990523
+          - 2000000
+          - 2000000
+          - 2960540
+          - 2000000
+          - 2000000
+          - 2975769
+          - 2965747
+          - 2961302
+          - 2959443
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2958921
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2964845
+          - 2960732
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2970941
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2987321
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2972914
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2970228
+          - 2978667
+          - 2000000
+          - 2000000
+          - 2971343
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2960485
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2965721
+          - 2971602
+          - 2000000
+          - 2910156
+          - 2991604
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2955221
+          - 2000000
+          - 2963947
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2958641
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2959927
+          - 2968217
+          - 2962955
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2963601
+          - 2963709
+          - 2000000
+          - 2960133
+          - 2974355
+          - 2000000
+          - 2968166
+          - 2968232
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2956955
+          - 2964501
+          - 2962570
+          - 2964358
+          - 2962937
+          - 2960122
+          - 2000000
+          - 2000000
+          - 2963229
+          - 2000000
+          - 2000000
+          - 2956077
+          - 2963818
+          - 2963052
+          - 2962754
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2965969
+          - 2968886
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2961315
+          - 2000000
+          - 2000000
+          - 2000000
+          - 3001106
+          - 2950664
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2971514
+          - 2952283
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2963686
+          - 2977182
+          - 2972152
+          - 2958967
+          - 2960112
+          - 2959754
+          - 2000000
+          - 2000000
+          - 2955091
+          - 2000000
+          - 2000000
+          - 2978247
+          - 2963726
+          - 2956182
+          - 2965816
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2968484
+          - 2968196
+          - 2967515
+          - 2953288
+          - 2968967
+          - 2962061
+          - 2968014
+          - 2968635
+          - 2961453
+          - 2963345
+          - 2966749
+          - 2961672
+          - 2967916
+          - 2959813
+          - 2961571
+          - 2966200
+          - 2965929
+          - 2958436
+          - 2968872
+          - 2963485
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2966862
+          - 2964052
+          - 2965620
+          - 2966284
+          - 2964850
+          - 2965850
+          - 2967034
+          - 2965104
+          - 2957000
+          - 2960381
+          - 2965037
+          - 2963924
+          - 2968461
+          - 2000000
+          - 2000000
+          - 2969842
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2959733
+          - 2000000
+          - 2000000
+          frequency_below_floor: true
+          below_floor_count: 188
+          status: below_min_freq
+          problems:
+          - the measured CPUs fell to 2000000 kHz, below the profile's min_freq_khz
+            2850000
+        - sample_file: run1-canary-factor-8t.freq.csv
+          cell: run1-canary-factor-8t
+          round: 1
+          freq_khz:
+            min: 2000000
+            median: 2957431.5
+            mean: 2537438.091
+          temp_max_c: 43.5
+          sample_count: 11
+          freq_khz_samples:
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2967101
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          - 2000000
+          frequency_below_floor: true
+          below_floor_count: 10
+          status: below_min_freq
+          problems:
+          - the measured CPUs fell to 2000000 kHz, below the profile's min_freq_khz
+            2850000
+        - sample_file: run1-canary-decompose-8t.freq.csv
+          cell: run1-canary-decompose-8t
+          round: 1
+          freq_khz:
+            min: 2000000
+            median: 2968234.0
+            mean: 2790949.366
+          temp_max_c: 45.25
+          sample_count: 14
+          freq_khz_samples:
+          - 2966891
+          - 2969462
+          - 2970325
+          - 2961760
+          - 2999265
+          - 2971794
+          - 2000000
+          - 2000000
+          - 2961205
+          - 3004531
+          - 2000000
+          - 2968096
+          - 2964672
+          - 2970107
+          frequency_below_floor: true
+          below_floor_count: 3
+          status: below_min_freq
+          problems:
+          - the measured CPUs fell to 2000000 kHz, below the profile's min_freq_khz
+            2850000
+        - sample_file: run1-canary-rectangular-8t.freq.csv
+          cell: run1-canary-rectangular-8t
+          round: 1
+          freq_khz:
+            min: 2000000
+            median: 2969849.5
+            mean: 2804689.35
+          temp_max_c: 45.5
+          sample_count: 10
+          freq_khz_samples:
+          - 2977296
+          - 2980685
+          - 2972613
+          - 2967597
+          - 2000000
+          - 2986857
+          - 2000000
+          - 2968547
+          - 2968847
+          - 2952587
+          frequency_below_floor: true
+          below_floor_count: 2
+          status: below_min_freq
+          problems:
+          - the measured CPUs fell to 2000000 kHz, below the profile's min_freq_khz
+            2850000
+        pinned_script:
+          path: /home/shinaoka/work/tlinalg-68d84a80-weekly/repo/extern/tlinalg-rs/benchmarks/scripts/pinned.sh
+          sha256: f64635d6ba4209e86f556d1f8ca5211b56940bdff52c96495b3339d74b4874e5
+          protocol: b1
+        cells: 8
+        freq_khz:
+          min: 2000000
+          median: 2956994.5
+          mean: 2511720.218
+        temp_max_c: 46.25
+        sample_count: 697
+        status: below_min_freq
+        problems:
+        - 'run0-batch-small-8t.freq.csv: the measured CPUs fell to 2000000 kHz, below
+          the profile''s min_freq_khz 2850000'
+        - 'run0-canary-factor-8t.freq.csv: the measured CPUs fell to 2000000 kHz,
+          below the profile''s min_freq_khz 2850000'
+        - 'run0-canary-decompose-8t.freq.csv: the measured CPUs fell to 2000000 kHz,
+          below the profile''s min_freq_khz 2850000'
+        - 'run0-canary-rectangular-8t.freq.csv: the measured CPUs fell to 2000000
+          kHz, below the profile''s min_freq_khz 2850000'
+        - 'run1-batch-small-8t.freq.csv: the measured CPUs fell to 2000000 kHz, below
+          the profile''s min_freq_khz 2850000'
+        - 'run1-canary-factor-8t.freq.csv: the measured CPUs fell to 2000000 kHz,
+          below the profile''s min_freq_khz 2850000'
+        - 'run1-canary-decompose-8t.freq.csv: the measured CPUs fell to 2000000 kHz,
+          below the profile''s min_freq_khz 2850000'
+        - 'run1-canary-rectangular-8t.freq.csv: the measured CPUs fell to 2000000
+          kHz, below the profile''s min_freq_khz 2850000'
+        frequency_below_floor: true
+        below_floor_count: 397
+  observer:
+    affinity: 8-15
+    free_cpus: 8-15
+    source: os.sched_getaffinity(0) in the recording process
+  env:
+    OPENBLAS_NUM_THREADS: null
+    MKL_NUM_THREADS: null
+    MKL_DOMAIN_NUM_THREADS: null
+    MKL_INTERFACE_LAYER: null
+    MKL_THREADING_LAYER: null
+    MKL_ENABLE_INSTRUCTIONS: null
+    MKL_CBWR: null
+    OMP_NUM_THREADS: null
+    OMP_THREAD_LIMIT: null
+    OMP_PROC_BIND: null
+    OMP_PLACES: null
+    KMP_AFFINITY: null
+    GOMP_CPU_AFFINITY: null
+    RAYON_NUM_THREADS: null
+  note: the vendor's budget is set by the harness from the row's thread count and
+    read back before each measurement; these variables were removed from the measured
+    process's environment so it cannot inherit a different one
+timing_policy:
+  version: 2
+  minimum_untimed_priming_ms: 250
+  statistic: median
+  row_rotation_step: 1
+  repetitions: 5
+  notes: descriptive process medians under a rotating engine-order schedule; raw samples
+    and the verification census are retained
+guards:
+  idle_window_seconds: 3
+  max_busy_percent: 5.0
+  attempts: 3
+  sibling_aware: true
+  logs:
+  - run0-batch-small-8t.guard
+  - run0-canary-decompose-8t.guard
+  - run0-canary-factor-8t.guard
+  - run0-canary-rectangular-8t.guard
+  - run1-batch-small-8t.guard
+  - run1-canary-decompose-8t.guard
+  - run1-canary-factor-8t.guard
+  - run1-canary-rectangular-8t.guard
+  - verify-batch-small-8t.guard
+  - verify-canary-decompose-8t.guard
+  - verify-canary-factor-8t.guard
+  - verify-canary-rectangular-8t.guard
+providers:
+- name: tlinalg
+  version: null
+  commit: null
+  path: null
+  note: the provider in the measured revision; see library above
+- name: colmat
+  version: 0.37.0
+  commit: null
+  path: null
+  note: linked dependency of the measured provider; source registry+https://github.com/rust-lang/crates.io-index
+- name: colmat-traits
+  version: 0.26.0
+  commit: null
+  path: null
+  note: linked dependency of the measured provider; source registry+https://github.com/rust-lang/crates.io-index
+- name: mkl
+  version: '2026.2'
+  commit: null
+  path: null
+  note: linked shared, kernel not reported by the vendor, config Intel(R) oneAPI Math
+    Kernel Library Version 2026.2-Product Build 20260915 for Intel(R) 64 architecture
+    applications
+verification:
+  grid:
+    n:
+    - '4'
+    - '8'
+    - '16'
+  populations:
+  - regime: batch-small
+    shapes:
+    - '4'
+    - '8'
+    - '16'
+  - regime: canary-factor
+    shapes:
+    - '128'
+  - regime: canary-decompose
+    shapes:
+    - '512'
+  - regime: canary-rectangular
+    shapes:
+    - 4096x256
+  timed_only:
+  - '32'
+  - '64'
+  status: clean
+invalidated_by:
+- crates/tlinalg/**
+- crates/tlinalg-blas/**
+- crates/tlinalg-bench/**
+- crates/tlinalg-testkit/**
+- benchmarks/scripts/**
+- Cargo.toml
+- Cargo.lock
+result_files:
+- run0-batch-small-8t.csv
+- run0-canary-factor-8t.csv
+- run0-canary-decompose-8t.csv
+- run0-canary-rectangular-8t.csv
+- run1-batch-small-8t.csv
+- run1-canary-factor-8t.csv
+- run1-canary-decompose-8t.csv
+- run1-canary-rectangular-8t.csv
+run_spec:
+  populations:
+  - regime: batch-small
+    families:
+    - lu_factor
+    - lu_solve_prepared
+    - lu_factor_solve
+    - solve
+    - lu
+    - cholesky
+    - triangular_solve
+    - svd_values
+    - qr
+    - rank_revealing_qr
+    - svd_thin
+    - eigh
+    - eigvalsh
+    - householder_factor
+    - householder_apply
+    - svd_full
+    - eig
+    - eigvals
+    - full_piv_lu
+    - full_piv_lu_solve
+    n:
+    - '4'
+    - '8'
+    - '16'
+    - '32'
+    - '64'
+    batch:
+    - 1024
+  - regime: canary-factor
+    families:
+    - lu_factor
+    - lu_solve_prepared
+    - lu_factor_solve
+    - solve
+    - lu
+    - cholesky
+    - triangular_solve
+    - svd_values
+    n:
+    - '128'
+    batch:
+    - 1
+  - regime: canary-decompose
+    families:
+    - qr
+    - rank_revealing_qr
+    - svd_thin
+    - eigh
+    - eigvalsh
+    - householder_factor
+    - householder_apply
+    n:
+    - '512'
+    batch:
+    - 1
+  - regime: canary-rectangular
+    families:
+    - svd_thin
+    - qr
+    - rank_revealing_qr
+    - householder_factor
+    n:
+    - 4096x256
+    batch:
+    - 1
+  dtypes:
+  - f64
+  - c64
+  engines:
+  - faer-pool
+  - lapack-mkl
+  aa: 2
+  covers_declared_suite: true
