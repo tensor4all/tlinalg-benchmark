@@ -15,9 +15,11 @@ measured:
   features:
     openblas: tlinalg-bench/link-openblas-static
     mkl: tlinalg-bench/link-mkl
-  # The faer crates the tlinalg provider links, read from the measured checkout's
+  # The colmat/faer crates the tlinalg provider links, read from the measured checkout's
   # Cargo.lock and recorded as the provider's provenance.
   provider_packages:
+    - colmat
+    - colmat-traits
     - faer
     - faer-traits
     - t4a-faer
