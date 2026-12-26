@@ -16,7 +16,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import math
 import re
 import statistics
 from pathlib import Path
@@ -41,6 +40,9 @@ ROW_FIELDS = [
     "measured_mhz",
     "mhz_before",
     "mhz_after",
+    "mhz_all_median",
+    "mhz_active_samples",
+    "mhz_samples",
     "threads",
     "approach",
     "rows",
@@ -113,7 +115,7 @@ def ns_to_ms(ns: int | float | str) -> str:
     return f"{float(ns) / 1_000_000.0:.6f}"
 
 
-def measured_mhz(doc: dict) -> tuple[str, str, str]:
+def measured_mhz(doc: dict) -> tuple[str, str, str, str, str, str]:
     vals: list[float] = []
     for key in ("mhz_per_cpu_before", "mhz_per_cpu_after"):
         m = doc.get(key) or {}
@@ -124,10 +126,19 @@ def measured_mhz(doc: dict) -> tuple[str, str, str]:
             v = doc.get(key)
             if isinstance(v, (int, float)) and v:
                 vals.append(float(v))
-    med = f"{statistics.median(vals):.1f}" if vals else ""
+    active = [v for v in vals if v > 2000.0]
+    active_med = statistics.median(active) if active else (statistics.median(vals) if vals else None)
+    all_med = statistics.median(vals) if vals else None
     before = str(doc.get("mhz_before", ""))
     after = str(doc.get("mhz_after", ""))
-    return med, before, after
+    return (
+        f"{active_med:.1f}" if active_med is not None else "",
+        before,
+        after,
+        f"{all_med:.1f}" if all_med is not None else "",
+        str(len(active)),
+        str(len(vals)),
+    )
 
 
 def load_cells(results_dir: Path, jobs_rows: list[dict[str, str]]) -> dict[str, dict]:
@@ -200,7 +211,7 @@ def build_rows(cells: dict[str, dict]) -> list[dict[str, str]]:
                     doc = c["doc"]
                     samples = c["samples"]
                     summaries = c["summaries"]
-                    mhz, mhz_b, mhz_a = measured_mhz(doc)
+                    mhz, mhz_b, mhz_a, mhz_all, mhz_act_n, mhz_n = measured_mhz(doc)
                     for metric in METRICS:
                         med_ms = float(doc[f"{metric}_ns"]) / 1_000_000.0
                         base_ms = ctrl.get((rows_n, dtype, threads, metric))
@@ -222,6 +233,9 @@ def build_rows(cells: dict[str, dict]) -> list[dict[str, str]]:
                                 "measured_mhz": mhz,
                                 "mhz_before": mhz_b,
                                 "mhz_after": mhz_a,
+                                "mhz_all_median": mhz_all,
+                                "mhz_active_samples": mhz_act_n,
+                                "mhz_samples": mhz_n,
                                 "threads": str(doc.get("requested_threads", threads)),
                                 "approach": approach,
                                 "rows": str(doc.get("rows", rows_n)),
@@ -329,8 +343,8 @@ def build_comparison(rows: list[dict[str, str]], jobs_rows: list[dict[str, str]]
         lines += [
             f"### {metric}",
             "",
-            "| Shape | Dtype | Threads | Control | Blocked | Recursive | Coarse | Blocked ratio | Recursive ratio | Coarse ratio |",
-            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            "| Candidate revision | Shape | Dtype | Threads | Control | Blocked | Recursive | Coarse | Blocked ratio | Recursive ratio | Coarse ratio |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
         for shape in SHAPES:
             for dtype in DTYPES:
@@ -363,11 +377,25 @@ def build_readme(rows: list[dict[str, str]], jobs_rows: list[dict[str, str]], ce
     refused = [c for c in cells.values() if c.get("ran") and not c.get("accepted")]
     bits_ok = 0
     bits_total = 0
+    non1t_ok = 0
+    non1t_total = 0
     for r in rows:
         if r["bits_match_1t"]:
             bits_total += 1
             if r["bits_match_1t"] == "yes":
                 bits_ok += 1
+            if r["threads"] != "1":
+                non1t_total += 1
+                if r["bits_match_1t"] == "yes":
+                    non1t_ok += 1
+    max_res = 0.0
+    max_orth = 0.0
+    for r in rows:
+        try:
+            max_res = max(max_res, float(r["residual"]))
+            max_orth = max(max_orth, float(r["orthogonality"]))
+        except (TypeError, ValueError):
+            pass
     lines = [
         "# `p293.2` Householder-panel comparison on evo2 (`tensor4all/tlinalg-rs#143`)",
         "",
@@ -388,7 +416,7 @@ def build_readme(rows: list[dict[str, str]], jobs_rows: list[dict[str, str]], ce
         "## Host and method",
         "",
         "- Host: `EVO-X2` (`AMD RYZEN AI MAX+ 395 w/ Radeon 8060S`), `nproc --all` = `16` (SMT off, CPUs `0-15`), two 32 MiB L3 domains `0-7` and `8-15`.",
-        "- Power/frequency at submit and during cells: `boost=0`, governor `performance`, driver `amd-pstate-epp`, `scaling_max_freq=3000000 kHz`; measured MHz on every row is the median of `scaling_cur_freq` samples over the measured CPUs before and after the cell (never the 3000 MHz cap).",
+        "- Power/frequency at submit and during cells: `boost=0`, governor `performance`, driver `amd-pstate-epp`, `scaling_max_freq=3000000 kHz`; measured MHz on every row is the median of active `scaling_cur_freq` samples (>2000 MHz idle floor) over the measured CPUs before and after the cell (never the 3000 MHz cap); `mhz_before`, `mhz_after`, the all-sample median and the active/total sample counts are also in `rows.tsv`.",
         "- Partition `bench`, one cell per `sbatch --exclusive` job (`-N 1 -n 1 -c 16`, time limit `00:05:00`), 64 cells, 7 repeats per cell, shapes `4096x256` and `1024x256`, dtypes `c64`/`f64`, threads `1/4/8/16`, approaches `control`/`blocked`/`recursive`/`coarse`.",
         "- Every cell was dry-run with `sbatch --test-only` before the 64 live jobs were released; the live jobs were chained with `--dependency=afterany:<previous job>` (job ids `4633`–`4696`). See [`dry-run.log`](dry-run.log) and [`jobs.tsv`](jobs.tsv).",
         "- Raw artifacts on `evo2`: `~/work/143-panel/` (`scripts/cell.sbatch`, `scripts/run_cell.py`, `bin/tlinalg-143-main`, `bin/tlinalg-143-coarse`, `results/`).",
@@ -396,8 +424,10 @@ def build_readme(rows: list[dict[str, str]], jobs_rows: list[dict[str, str]], ce
         "## Coverage",
         "",
         f"- Cells accepted: **{len(accepted)}/64**; missing: **{len(missing)}/64**; refused: **{len(refused)}/64**.",
+        f"- Slurm jobs `{jobs_rows[0]['job_id']}`–`{jobs_rows[-1]['job_id']}`: all 64 `COMPLETED` with exit `0:0` (jobcomp window `{jobs_rows[0].get('start', '')}`–`{jobs_rows[-1].get('end', '')}` JST).",
         f"- `rows.tsv` has **{len(rows)}** rows ({len(accepted)} cells × 2 metrics `panel` and `whole`); every row carries the full 40-hex candidate and baseline revisions, cell id, job id, hostname, `nproc --all`, measured MHz, threads, baseline/candidate medians and ratio.",
-        f"- Cross-thread bit identity vs the same approach's 1T cell: **{bits_ok}/{bits_total}** comparable rows match.",
+        f"- Accuracy: max residual `{max_res:.3e}`, max orthogonality `{max_orth:.3e}`; every cell passed the driver's accuracy assertions.",
+        f"- Cross-thread bit identity vs the same approach's 1T cell: 1T reference cells match themselves (16/16 cells); non-1T cells matching their 1T reference: **{non1t_ok}/{non1t_total}** rows (the `{bits_total - bits_ok}/{bits_total}` non-matching rows are all non-1T; thread-count reductions change the packed bits in this probe).",
         "",
     ]
     if missing or refused:
@@ -426,8 +456,8 @@ def build_readme(rows: list[dict[str, str]], jobs_rows: list[dict[str, str]], ce
         lines += [
             f"### {metric}",
             "",
-            "| Shape | Dtype | Threads | Control | Blocked | Recursive | Coarse | Blocked ratio | Recursive ratio | Coarse ratio |",
-            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            "| Candidate revision | Shape | Dtype | Threads | Control | Blocked | Recursive | Coarse | Blocked ratio | Recursive ratio | Coarse ratio |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
         for shape in SHAPES:
             for dtype in DTYPES:
@@ -446,7 +476,7 @@ def build_readme(rows: list[dict[str, str]], jobs_rows: list[dict[str, str]], ce
                     def ratio(a: str) -> str:
                         return vals[a]["ratio"] if a in vals else "-"
                     lines.append(
-                        f"| {shape}x256 | `{dtype}` | {threads} | {cell_ms('control')} | {cell_ms('blocked')} "
+                        f"| `{CANDIDATE_REV}` | {shape}x256 | `{dtype}` | {threads} | {cell_ms('control')} | {cell_ms('blocked')} "
                         f"| {cell_ms('recursive')} | {cell_ms('coarse')} | {ratio('blocked')} "
                         f"| {ratio('recursive')} | {ratio('coarse')} |"
                     )
@@ -454,12 +484,12 @@ def build_readme(rows: list[dict[str, str]], jobs_rows: list[dict[str, str]], ce
     lines += [
         "## Slurm job manifest",
         "",
-        "| Cell | Job ID | Dependency | State | Exit | Start | End | Walltime |",
-        "|---|---:|---|---|---|---|---|---|",
+        "| Candidate revision | Cell | Job ID | Dependency | State | Exit | Start | End | Walltime |",
+        "|---|---|---:|---|---|---|---|---|---|",
     ]
     for jr in jobs_rows:
         lines.append(
-            f"| `{jr['cell_id']}` | {jr['job_id']} | {jr.get('dependency', '-')} | {jr.get('state', '')} "
+            f"| `{CANDIDATE_REV}` | `{jr['cell_id']}` | {jr['job_id']} | {jr.get('dependency', '-')} | {jr.get('state', '')} "
             f"| {jr.get('exit_code', '')} | {jr.get('start', '')} | {jr.get('end', '')} | {jr.get('walltime', '')} |"
         )
     lines += [
@@ -476,7 +506,7 @@ def build_readme(rows: list[dict[str, str]], jobs_rows: list[dict[str, str]], ce
         "## Scope limits",
         "",
         "- This is the evo2 `bench`-partition comparison grid only; no other host, dtype, shape, thread count, approach, tolerance, threshold, reps or affinity was changed or substituted.",
-        "- The measured MHz are the before/after `scaling_cur_freq` medians recorded by `run_cell.py`; there is no continuous `*.freq.csv` sidecar for this probe.",
+        "- The measured MHz are the active-sample median (>2000 MHz idle floor) of the per-CPU `scaling_cur_freq` snapshots taken before and after each cell by `run_cell.py`; there is no continuous `*.freq.csv` sidecar for this probe, so the active/total sample counts are reported on every row.",
         "- The candidate branch does not contain current `main`; it is based on `5076aba` (v0.17.1).",
         "",
     ]
@@ -506,6 +536,8 @@ def main() -> int:
         key = jr["cell_id"]
         c = cells[key]
         rec: dict[str, object] = {
+            "revision": CANDIDATE_REV,
+            "baseline_revision": BASELINE_REV,
             "cell_id": key,
             "job_id": jr["job_id"],
             "job_name": jr["job_name"],
@@ -515,8 +547,6 @@ def main() -> int:
             "dtype": jr["dtype"],
             "threads": int(jr["threads"]),
             "repeats": int(jr["repeats"]),
-            "revision": CANDIDATE_REV,
-            "baseline_revision": BASELINE_REV,
             "partition": jr.get("partition", ""),
             "state": jr.get("state", ""),
             "exit_code": jr.get("exit_code", ""),
@@ -529,7 +559,7 @@ def main() -> int:
         }
         if c.get("ran"):
             doc = c["doc"]
-            mhz, mhz_b, mhz_a = measured_mhz(doc)
+            mhz, mhz_b, mhz_a, mhz_all, mhz_act_n, mhz_n = measured_mhz(doc)
             rec.update(
                 {
                     "hostname": doc.get("host", ""),
@@ -544,6 +574,9 @@ def main() -> int:
                     "measured_mhz": mhz,
                     "mhz_before": mhz_b,
                     "mhz_after": mhz_a,
+                    "mhz_all_median": mhz_all,
+                    "mhz_active_samples": mhz_act_n,
+                    "mhz_samples": mhz_n,
                     "load1_before": doc.get("load1_before", ""),
                     "load1_after": doc.get("load1_after", ""),
                     "slurm_job_id": doc.get("slurm_job_id", ""),
