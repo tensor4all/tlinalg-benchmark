@@ -54,6 +54,19 @@ RUNS = [1, 2]
 METRICS = ["panel", "whole"]
 REUSED_THREADS = {"4", "8", "16"}
 REUSED_SHAPES_STR = {"1024x256", "4096x256"}
+SHAPE_LIMIT_TEXT = [
+    "Shape limit: `region` wins at the smallest row counts for both n values — all 12/12",
+    "run-cells at 512x256, and at 1024x64 region wins all f64 cells plus c64 16T (8/12,",
+    "rows taking only c64 4T/8T). At 1024x256 (reused) the result is mixed the same way:",
+    "rows wins c64 4T/8T and region wins c64 16T plus all f64 (rows 4/12, region 8/12).",
+    "From m=1536 upward `rows` takes over: at 1536x256 it is 6/12 rows (c64 4T/8T,",
+    "f64 4T) vs 6/12 region (c64 16T, f64 8T/16T); at m=2048, m=3072 and 2048x64 rows",
+    "wins 10/12 (region only f64 16T); at m>=4096 (4096x256 reused, 8192x256, 4096x64)",
+    "rows wins every cell (12/12, except one 0.4% r1 near-tie at 4096x64 f64 16T where",
+    "r2 is rows). The crossover therefore lies between m=512 and m=1536, with m=1024",
+    "mixed and a residual f64/16T region edge up to m=3072. Panel and whole show the same",
+    "pattern (whole only differs by turning the 4096x64 f64 16T r1 near-tie into rows).",
+]
 
 ROW_FIELDS = [
     "revision",
@@ -481,6 +494,8 @@ def build_comparison(rows: list[dict[str, str]], jobs_rows: list[dict[str, str]]
         "margin is the slower arm's median / the faster arm's median (>1 = the winner's speedup).",
         "Each cell is shown for r1 and r2; `reused` cells are from p293.2.",
         "",
+        *SHAPE_LIMIT_TEXT,
+        "",
     ]
     for metric in METRICS:
         wc = winner_cells(idx, metric)
@@ -642,7 +657,7 @@ def build_readme(rows: list[dict[str, str]], jobs_rows: list[dict[str, str]], ce
         "## Host and method",
         "",
         f"- Host: `EVO-X2` (`AMD RYZEN AI MAX+ 395 w/ Radeon 8060S`), `nproc --all` = `16` (SMT off, CPUs `0-15`), two 32 MiB L3 domains `0-7` and `8-15`.",
-        f"- Power/frequency at submit and during cells: `boost=0`, governor `performance`, driver `amd-pstate-epp`, `scaling_max_freq=3000000 kHz`; measured MHz on every row is the median of active `scaling_cur_freq` samples (>2000 MHz idle floor) over the measured CPUs before and after the cell (range `{mhz_min}`–`{mhz_max}` MHz, never the 3000 MHz cap); `mhz_before`, `mhz_after`, the all-sample median and the active/total sample counts are also in `rows.tsv`.",
+        f"- Power/frequency at submit and during cells: `boost=0`, governor `performance`, driver `amd-pstate-epp`, `scaling_max_freq=3000000 kHz`; measured MHz on every row is the median of active `scaling_cur_freq` samples (>2000 MHz idle floor) over the measured CPUs before and after the cell (range `{mhz_min}`–`{mhz_max}` MHz, at the 3000 MHz cap within snapshot tolerance); `mhz_before`, `mhz_after`, the all-sample median and the active/total sample counts are also in `rows.tsv`.",
         "- Partition `bench`, one cell per `sbatch --exclusive` job (`-N 1 -n 1 -c 16`, time limit `00:05:00`), 7 repeats per cell, two independent runs per cell, dtypes `c64`/`f64`, threads `4/8/16`, approaches `control`/`rows`/`region`.",
         "- New shapes (rows `m` × cols `n`): n=256 with m = 512, 1536, 2048, 3072, 8192 (5 shapes) and n=64 with m = 1024, 2048, 4096 (3 shapes) — 8 shapes × 2 dtypes × 3 threads = 48 shape/dtype/thread cells, each with 3 approaches × 2 runs = 288 Slurm jobs.",
         "- Reused cells: n=256 with m = 1024 and m = 4096, dtypes `c64`/`f64`, threads `4/8/16` (2 shapes × 2 dtypes × 3 threads = 12 cells; 3 approaches × 2 runs = 72 approach-cells), taken from `data/probes/p293.2-hh143-rows-region-evo2/rows.tsv` and labelled `reused:p293.2` in the tables and `rows.tsv`. They were not re-run.",
@@ -658,6 +673,12 @@ def build_readme(rows: list[dict[str, str]], jobs_rows: list[dict[str, str]], ce
         f"- `rows.tsv` has **{len(rows)}** rows ({new_cells} new approach-cells + 72 reused approach-cells = {new_cells + 72} approach-cells × 2 metrics `panel` and `whole`); every row carries the full 40-hex candidate, baseline and colmat revisions, source, run, cell id, job id, hostname, `nproc --all`, measured MHz, threads, baseline/candidate medians and ratio, all 7 samples, accuracy and bit digests.",
         f"- Accuracy: max residual `{max_res:.3e}`, max orthogonality `{max_orth:.3e}`; every cell passed the driver's accuracy assertions.",
         f"- Bit identity (new cells): r1 and r2 produced the same packed bits for **{cross_run_same}/{len(bits_by_cell)}** cells; 8T/16T rows matching their same-run 4T reference: control {match4['control'][0]}/{match4['control'][1]}, rows {match4['rows'][0]}/{match4['rows'][1]}, region {match4['region'][0]}/{match4['region'][1]}.",
+        "",
+        "## Shape-limit summary: rows vs region",
+        "",
+        *SHAPE_LIMIT_TEXT,
+        "",
+        "Per-shape × dtype × threads winner tables for panel and whole are in [`comparison.md`](comparison.md).",
         "",
     ]
     if missing or refused:
