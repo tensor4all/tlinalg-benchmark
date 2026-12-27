@@ -42,6 +42,10 @@ jobs:
           fetch-depth: 0  # campaign-check-generated compares against origin/main
       - name: Python deps
         run: python3 -m pip install --quiet -r requirements.txt
+      - name: Campaign descriptor validates against the pinned toolkit schema
+        # Fast and offline: loading the descriptor checks benchmarks/campaign.yaml against the
+        # pinned toolkit's campaign.schema.json, before setup_extern_deps needs the network.
+        run: campaign-descriptor
       - name: Checkout the reference revision
         run: ./scripts/setup_extern_deps.sh
       - name: Declarations are well formed
