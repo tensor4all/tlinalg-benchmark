@@ -2,10 +2,11 @@ schema_version: 1
 id: tlinalg-scaling
 description: >-
   The scaling half of the batched kernel suite: `tlinalg-1lane` and
-  `tlinalg-pool` at 8T, the same library on one lane and on a host pool. It
-  answers "what does the batch parallelism buy inside one library", which is not
-  a competition: both rows are `tlinalg`, the `vs` column relates the pool to one
-  lane, and the page carries no vendor arm and no `vs lapack` verdict.
+  `tlinalg-pool` at 8T, the same library on one lane and on a host pool, plus the
+  evo2-only `householder-scaling` population at 1/4/8/16T. It answers "what does
+  the batch parallelism buy inside one library", which is not a competition: both
+  rows are `tlinalg`, the `vs` column relates the pool to one lane, and the page
+  carries no vendor arm and no `vs lapack` verdict.
 
   The batched kernel families of the faer-backed `tlinalg`, from one call per
   batch over a rank-2+B strided descriptor. Rows are declared as populations
@@ -67,6 +68,8 @@ family_groups:
     - qr
     - rank_revealing_qr
     - householder_factor
+  householder:
+    - householder_factor
 
 # What the workload is, in a form the result page can print.
 workloads:
@@ -89,11 +92,11 @@ workloads:
     Inputs are seeded from the case, so `verify` and `run` measure the same
     matrices and a rerun is reproducible.
   known_blind_spots:
-    - "The scaling table declares 8T only. The baseline is the one-lane row on the same 8T budget, not a 1T row: at 1T the pool is one lane with extra machinery, and a 1T verify pass is the slowest single thing this host runs (measured 2026-10-20, one 1T population took over twenty minutes)."
+    - "The scaling table declares 8T only, except the evo2-only `householder-scaling` population at 1/4/8/16T (tlinalg-rs#143). The baseline is the one-lane row on the same budget, not a separate 1T baseline: at 1T the pool is one lane with extra machinery, and a 1T verify pass is the slowest single thing this host runs (measured 2026-10-20, one 1T population took over twenty minutes)."
     - "The batched regime stops at n=64. The verify census covers n=4, 8 and 16 only: the harness recomputes every case with its residual checks, and one pass at n=32 or 64 costs far more than the shape adds, so those timed cells are measured without a same-grid census. Each run records the narrowed grid in `verification.grid`."
     - "Only the kernel entry points are measured. Tensor construction, dtype dispatch, session entry and pool checkout are tenferro's and are out of scope."
     - "The 2026-10-17 trim narrowed the suite to the batched small regime plus three single-shape canaries (factor at 128, decompose at 512, rectangular at 4096x256, each at batch 1). The medium, large and tall grids are no longer measured here: faer-benchmark measures that geometry directly with the same backends these rows wrap, so a cost that appears only at those sizes has to be read from that campaign's page."
-    - "Only 8T is measured: the pool's fixed cost at 1T and any 4T budget are not, so the table cannot separate the pool's setup cost from its batch scaling."
+    - "Only 8T is measured on the other populations: the pool's fixed cost at 1T and any 4T budget are not, so the table cannot separate the pool's setup cost from its batch scaling outside `householder-scaling`."
     - "The batched regime measures batch 1024 only: batch 1 has nothing to parallelise, so it measures dispatch rather than the library, and the canaries carry the single-call sizes. An intermediate batch is therefore not covered."
 
 # One entry per engine name the harness emits. A result page explains every
@@ -128,8 +131,10 @@ engines_doc:
 # measures directly with the same backends `faer-1lane`/`faer-pool` wrap. Three single-shape
 # canary populations remain (one factor, one decompose, one rectangular case) so a mis-port that
 # breaks a provider at a size the small regime does not reach still shows up. The thread axis is
-# 8T only: the baseline is the one-lane row on the same budget, and a 1T row would measure the
-# pool's setup cost rather than the batch-parallel story.
+# 8T only for those populations: the baseline is the one-lane row on the same budget, and a 1T row
+# would measure the pool's setup cost rather than the batch-parallel story. The evo2-only
+# `householder-scaling` population measures the tlinalg-rs#143 Householder panel at 1/4/8/16T; its
+# profile scope keeps the other hosts' grids unchanged.
 runs:
   - threads: [8]
     cpu_sets: {zen5-cpu: ["4-11"]}
@@ -152,6 +157,15 @@ runs:
         groups: [rectangular]
         n: ["4096x256"]
         batch: [1]
+      # tlinalg-rs#143: the evo2 Householder-panel scaling grid. Only evo2 declares it,
+      # so the other profiles keep their existing grid; evo2 pins 1/4/8/16T from its own
+      # `thread_rows`. `qr` and `rank_revealing_qr` do not call this panel and are controls.
+      - regime: householder-scaling
+        groups: [householder]
+        n: ["512x256", "1024x256", "2048x256", "4096x256"]
+        batch: [1]
+        profiles: [evo2-zen5-16c-smt-off]
+        threads: [1, 4, 8, 16]
 
 # The verify recomputes every case with its residual checks, and one pass over the whole
 # batched grid costs as much as the timing it guards. The shapes it runs on are narrowed to
