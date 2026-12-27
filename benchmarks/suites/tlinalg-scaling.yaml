@@ -160,9 +160,13 @@ runs:
       # tlinalg-rs#143: the evo2 Householder-panel scaling grid. Only evo2 declares it,
       # so the other profiles keep their existing grid; evo2 pins 1/4/8/16T from its own
       # `thread_rows`. `qr` and `rank_revealing_qr` do not call this panel and are controls.
+      # 1536x256 and 3072x256 flank the rows/region limit measured by p293.5
+      # (`data/probes/p293.5-hh143-next-grid`): 1536x256 is the 6/12 tie just below
+      # the rows-dominant m>=2048 regime, and 3072x256 is the last shape with a
+      # residual region win (f64 16T) just above it.
       - regime: householder-scaling
         groups: [householder]
-        n: ["512x256", "1024x256", "2048x256", "4096x256"]
+        n: ["512x256", "1024x256", "1536x256", "2048x256", "3072x256", "4096x256"]
         batch: [1]
         profiles: [evo2-zen5-16c-smt-off]
         threads: [1, 4, 8, 16]
