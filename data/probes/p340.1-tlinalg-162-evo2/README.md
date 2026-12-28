@@ -2,7 +2,7 @@
 
 Refs tensor4all/tlinalg-rs#162
 
-Status: **submitted, rows pending** (queued on evo2 behind job `8687`).
+Status: **measured** (jobs `8704`–`8711` completed; rows recorded).
 
 ## Revisions (full 40-hex SHAs)
 
@@ -51,5 +51,17 @@ Dry run: 8/8 `sbatch --test-only` passed (`dry-run.log`).
 
 ## Results
 
-Pending: `rows.tsv`, `cells.json`, `comparison.md` and each row's host, measured MHz and
-`nproc` will be extracted after jobs `8704`–`8711` finish.
+All 6 measurement cells completed and were accepted (host `EVO-X2`, `nproc` 16; per-row measured MHz and full revisions are in `rows.tsv` and `comparison.md`).
+
+| Metric | Threads | Before (ms) | After (ms) | Speedup (before/after) |
+|---|---:|---:|---:|---:|
+| `panel` | 1 | 5.849 | 5.854 | 0.9990 |
+| `panel` | 4 | 3.480 | 1.914 | 1.8181 |
+| `panel` | 8 | 3.193 | 1.239 | 2.5763 |
+| `whole` | 1 | 32.698 | 32.449 | 1.0077 |
+| `whole` | 4 | 10.989 | 9.457 | 1.1620 |
+| `whole` | 8 | 7.657 | 5.891 | 1.2998 |
+
+- `panel` speeds up 1.82x at 4T and 2.58x at 8T; `whole` speeds up 1.16x at 4T and 1.30x at 8T. At 1T the two revisions are within 1% (panel 0.999x, whole 1.008x).
+- At 1T the `before` and `after` bit digests are identical; at 4T/8T the digests differ between revisions and from each revision's own 1T digest, so bit identity across threads is not claimed. Residual and orthogonality are ~1e-16 / ~5e-14 on every cell.
+- Full rows, all 7 samples, per-CPU MHz and commands: [`rows.tsv`](rows.tsv) and [`comparison.md`](comparison.md).
