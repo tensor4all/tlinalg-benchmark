@@ -1,0 +1,25 @@
+regime,family,dtype,m,n,batch,row,threads,total_ms,per_item_us,status,note,samples_ms,pool_threads,vendor_threads
+householder-scaling,householder_factor,f64,512,256,1,faer-pool,16,0.792665,792.665000,ok,,"[0.788195, 0.789375, 0.792665, 0.793805, 0.794735]",16,16
+householder-scaling,householder_factor,f64,512,256,1,faer-1lane,16,1.113675,1113.675000,ok,,"[1.111175, 1.111734, 1.113675, 1.113925, 1.118604]",16,16
+householder-scaling,householder_factor,f64,1024,256,1,faer-pool,16,1.358937,1358.937000,ok,,"[1.355447, 1.358527, 1.358937, 1.362117, 1.362657]",16,16
+householder-scaling,householder_factor,f64,1024,256,1,faer-1lane,16,2.409944,2409.944000,ok,,"[2.404764, 2.407634, 2.409944, 2.411114, 2.411554]",16,16
+householder-scaling,householder_factor,f64,1536,256,1,faer-pool,16,1.777923,1777.923000,ok,,"[1.767794, 1.774344, 1.777923, 1.779473, 1.787054]",16,16
+householder-scaling,householder_factor,f64,1536,256,1,faer-1lane,16,3.679253,3679.253000,ok,,"[3.678243, 3.678624, 3.679253, 3.680934, 3.682334]",16,16
+householder-scaling,householder_factor,f64,2048,256,1,faer-pool,16,2.305597,2305.597000,ok,,"[2.264258, 2.266208, 2.305597, 3.123051, 3.532009]",16,16
+householder-scaling,householder_factor,f64,2048,256,1,faer-1lane,16,4.724821,4724.821000,ok,,"[4.713171, 4.723511, 4.724821, 4.730670, 4.731111]",16,16
+householder-scaling,householder_factor,f64,3072,256,1,faer-pool,16,2.862830,2862.830000,ok,,"[2.852299, 2.854800, 2.862830, 2.868139, 2.870730]",16,16
+householder-scaling,householder_factor,f64,3072,256,1,faer-1lane,16,7.176793,7176.793000,ok,,"[7.164083, 7.166303, 7.176793, 7.177423, 7.187882]",16,16
+householder-scaling,householder_factor,f64,4096,256,1,faer-pool,16,3.732492,3732.492000,ok,,"[3.717942, 3.731802, 3.732492, 3.734792, 3.738282]",16,16
+householder-scaling,householder_factor,f64,4096,256,1,faer-1lane,16,9.711333,9711.333000,ok,,"[9.698313, 9.710653, 9.711333, 9.711653, 9.711753]",16,16
+householder-scaling,householder_factor,c64,512,256,1,faer-pool,16,1.488913,1488.913000,ok,,"[1.477163, 1.488743, 1.488913, 1.494643, 1.497342]",16,16
+householder-scaling,householder_factor,c64,512,256,1,faer-1lane,16,3.626756,3626.756000,ok,,"[3.611925, 3.625255, 3.626756, 3.627195, 3.628215]",16,16
+householder-scaling,householder_factor,c64,1024,256,1,faer-pool,16,2.525470,2525.470000,ok,,"[2.509171, 2.515001, 2.525470, 2.525610, 2.525980]",16,16
+householder-scaling,householder_factor,c64,1024,256,1,faer-1lane,16,7.427245,7427.245000,ok,,"[7.418636, 7.422206, 7.427245, 7.429235, 7.432095]",16,16
+householder-scaling,householder_factor,c64,1536,256,1,faer-pool,16,3.287516,3287.516000,ok,,"[3.277996, 3.282187, 3.287516, 3.288617, 3.291966]",16,16
+householder-scaling,householder_factor,c64,1536,256,1,faer-1lane,16,11.416619,11416.619000,ok,,"[11.414589, 11.415469, 11.416619, 11.417709, 11.438829]",16,16
+householder-scaling,householder_factor,c64,2048,256,1,faer-pool,16,4.459199,4459.199000,ok,,"[4.426870, 4.445720, 4.459199, 4.468138, 4.469309]",16,16
+householder-scaling,householder_factor,c64,2048,256,1,faer-1lane,16,15.510440,15510.440000,ok,,"[15.506120, 15.507500, 15.510440, 15.513170, 15.518200]",16,16
+householder-scaling,householder_factor,c64,3072,256,1,faer-pool,16,6.273091,6273.091000,ok,,"[6.255242, 6.266402, 6.273091, 6.290512, 6.293341]",16,16
+householder-scaling,householder_factor,c64,3072,256,1,faer-1lane,16,23.377872,23377.872000,ok,,"[23.370381, 23.372001, 23.377872, 23.378212, 23.385701]",16,16
+householder-scaling,householder_factor,c64,4096,256,1,faer-pool,16,7.624209,7624.209000,ok,,"[7.605649, 7.622659, 7.624209, 7.625199, 7.637359]",16,16
+householder-scaling,householder_factor,c64,4096,256,1,faer-1lane,16,31.502704,31502.704000,ok,,"[31.500204, 31.501294, 31.502704, 31.503054, 31.505685]",16,16

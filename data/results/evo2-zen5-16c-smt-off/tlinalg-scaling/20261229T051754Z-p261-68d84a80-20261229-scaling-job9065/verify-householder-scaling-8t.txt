@@ -1,0 +1,13 @@
+OK householder_factor f64 512x256xb1 residual=1.776e-14 provider_residual=1.776e-14
+OK householder_factor f64 1024x256xb1 residual=3.819e-14 provider_residual=3.797e-14
+OK householder_factor f64 1536x256xb1 residual=5.618e-14 provider_residual=5.618e-14
+OK householder_factor f64 2048x256xb1 residual=6.994e-14 provider_residual=7.006e-14
+OK householder_factor f64 3072x256xb1 residual=1.367e-13 provider_residual=1.373e-13
+OK householder_factor f64 4096x256xb1 residual=1.547e-13 provider_residual=1.547e-13
+OK householder_factor c64 512x256xb1 residual=7.661e-15 provider_residual=7.438e-15
+OK householder_factor c64 1024x256xb1 residual=1.654e-14 provider_residual=1.665e-14
+OK householder_factor c64 1536x256xb1 residual=2.232e-14 provider_residual=2.220e-14
+OK householder_factor c64 2048x256xb1 residual=3.209e-14 provider_residual=3.408e-14
+OK householder_factor c64 3072x256xb1 residual=4.508e-14 provider_residual=4.396e-14
+OK householder_factor c64 4096x256xb1 residual=6.795e-14 provider_residual=6.861e-14
+all comparisons within tolerance

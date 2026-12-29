@@ -1,0 +1,16 @@
+pinned.sh: cpus=0-15 idle_window=3s max_busy=0.05 retries=3
+pinned.sh: cpus 0-15 busy before run (attempt 1); waiting
+reference product: harness gemm (complex, column-major; independent of faer and of lapack-openblas)
+f64 householder_factor 512x256xb1
+f64 householder_factor 1024x256xb1
+f64 householder_factor 1536x256xb1
+f64 householder_factor 2048x256xb1
+f64 householder_factor 3072x256xb1
+f64 householder_factor 4096x256xb1
+c64 householder_factor 512x256xb1
+c64 householder_factor 1024x256xb1
+c64 householder_factor 1536x256xb1
+c64 householder_factor 2048x256xb1
+c64 householder_factor 3072x256xb1
+c64 householder_factor 4096x256xb1
+pinned.sh: cpus 0-15 idle before and after (attempt 2)
