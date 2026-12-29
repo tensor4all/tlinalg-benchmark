@@ -9,14 +9,10 @@
 # a mapping with the same fields.
 schema_version: 1
 profiles:
-  - zen5-cpu
-  # The measurement host (tensor4all-meta#76 D5), resolved against
-  # `campaign_toolkit/profiles/zen2-cpu.yaml`. Every suite lists it as optional: it is
-  # measured when the stack's versions move, not on the weekly schedule.
-  - zen2-cpu
-  # EVO-X2 (AMD Ryzen AI MAX+ 395, Strix Halo) with SMT disabled in firmware (16 physical /
-  # 16 logical CPUs, nproc=16). Declared inline because this change does not move the pinned
-  # `campaign-toolkit` revision in `requirements.txt`.
+  # Reference host of the tlinalg campaigns (#72): EVO-X2 (AMD Ryzen AI MAX+ 395, Strix Halo)
+  # with SMT disabled in firmware (16 physical / 16 logical CPUs, nproc=16). Declared inline
+  # because this change does not move the pinned `campaign-toolkit` revision in
+  # `requirements.txt`.
   - name: evo2-zen5-16c-smt-off
     role: measurement
     placement: declared
@@ -43,9 +39,16 @@ profiles:
       - {threads: 4, measured: "0-3", observer: "8-15"}
       - {threads: 8, measured: "0-7", observer: "8-15"}
       - {threads: 16, measured: "0-15", observer: ""}
+  # Former reference host (Ryzen AI 9 HX 470); now optional because it is in constant use for
+  # builds (#72). Its recorded pages stay in the history.
+  - zen5-cpu
+  # Optional measurement host (tensor4all-meta#76 D5), resolved against
+  # `campaign_toolkit/profiles/zen2-cpu.yaml`. Every suite lists it as optional: it is
+  # measured when the stack's versions move, not on the weekly schedule.
+  - zen2-cpu
   # The hosted runner of the weekly CI recording (#42), declared inline: only this campaign
   # measures it. Its rows are reference-quality indicators only and are never put beside
-  # `zen5-cpu`'s or any other dedicated-host profile's. Hosted runners offer no frequency
+  # `evo2-zen5-16c-smt-off`'s or any other dedicated-host profile's. Hosted runners offer no frequency
   # control, but the VM may still expose sysfs power files under `/sys/devices/system/cpu/`
   # (such as `intel_pstate/no_turbo`, `cpufreq/boost`, per-CPU `cpuN/cpufreq/boost`, or
   # `cpu0/cpufreq/scaling_governor`). `scripts/record_run.py` (via `campaign_toolkit/hostinfo.py`
