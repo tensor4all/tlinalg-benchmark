@@ -26,13 +26,13 @@ invalidated_by:
   - Cargo.toml
   - Cargo.lock
 stale_after: 20
-# One profile at a time, and a cell is not optional once it has been recorded: the
-# first (zen5-cpu, tlinalg-kernels) cell exists, so this profile's absence is now an
-# error rather than an empty cell.
+# evo2 (`evo2-zen5-16c-smt-off`) is the reference host of the tlinalg campaigns (#72);
+# `zen5-cpu` (Ryzen AI 9 HX 470) is in constant use for builds and stays optional with its
+# historical pages preserved.
 required_profiles:
-  - zen5-cpu
-optional_profiles:
   - evo2-zen5-16c-smt-off
+optional_profiles:
+  - zen5-cpu
   - zen2-cpu
 
 # Family groups. A group is a set of families that are worth measuring on the

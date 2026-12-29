@@ -71,11 +71,17 @@ and the validator refuses a manifest whose vendor is not the one its engines nam
 dispatched-kernel name and no processor count; its manifest leaves both empty rather than infer
 them, and the page says so.
 
-## What the `openblas` arm actually is on this campaign's host
+## Reference host and what the `openblas` arm actually is
 
-Four properties of the arm change how its rows read, and none of them is visible in a page. Each
-was found by reading what a recorded build did, not by assuming; re-check them when the arm or
-the machine moves.
+The reference host of the tlinalg campaigns is **evo2** (`evo2-zen5-16c-smt-off`, AMD Ryzen AI
+MAX+ 395, SMT off, measured through exclusive Slurm jobs). The earlier Zen 5 development host
+(`zen5-cpu`, Ryzen AI 9 HX 470) is in constant use for builds and stays optional with its recorded
+pages in `result/HISTORY.md`.
+
+Four properties of the `openblas` arm change how its rows read, and none of them is visible in a
+page. Each was found by reading what a recorded build did on the earlier Zen 5 development host
+(`zen5-cpu`), not by assuming; re-check them when the arm or the machine moves (including on
+`evo2-zen5-16c-smt-off`).
 
 - **It is not a Fortran LAPACK build.** `openblas-build` falls back to BLAS plus the
   f2c-converted LAPACK when it finds no Fortran compiler, and says so:

@@ -26,14 +26,15 @@ against; building it in place makes the recorded commit describe both.
 ./scripts/setup_extern_deps.sh                     # clone tlinalg-rs at pins/tlinalg-rs.rev
 ./scripts/setup_extern_deps.sh /path/to/checkout   # or symlink a local checkout
 
-# record one cell: for one vendor arm, build, verify, measure, validate, publish, reindex.
-# One binary links one vendor library, so an arm is a run of its own.
-python3 scripts/record_run.py zen5-cpu tlinalg-competition --vendor openblas
-python3 scripts/record_run.py zen5-cpu tlinalg-competition --vendor mkl
+# record one cell on the reference host (`evo2-zen5-16c-smt-off`): for one vendor arm, build,
+# verify, measure, validate, publish, reindex. One binary links one vendor library, so an arm
+# is a run of its own.
+python3 scripts/record_run.py evo2-zen5-16c-smt-off tlinalg-competition --vendor openblas
+python3 scripts/record_run.py evo2-zen5-16c-smt-off tlinalg-competition --vendor mkl
 
 # record the external PyTorch collector arm (install `requirements-torch.txt` first):
 python3 scripts/benchmark_torch.py provider-json --out target/torch-provider.json
-python3 scripts/record_run.py zen5-cpu tlinalg-competition --collector torch \
+python3 scripts/record_run.py evo2-zen5-16c-smt-off tlinalg-competition --collector torch \
     --external-provider-json target/torch-provider.json
 ```
 

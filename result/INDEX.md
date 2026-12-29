@@ -18,20 +18,20 @@ rather than being implied by the other arm's page.
 
 | suite | profile | vendor | revision | version | date | coverage | status | page |
 |---|---|---|---|---|---|---|---|---|
-| `tlinalg-competition` | `zen5-cpu` | `openblas` | - | - | - | - | missing | - |
-| `tlinalg-competition` | `zen5-cpu` | `mkl` | - | - | - | - | missing | - |
-| `tlinalg-competition` | `zen5-cpu` (optional) | `torch` | - | - | - | - | missing | - |
-| `tlinalg-competition` | `evo2-zen5-16c-smt-off` (optional) | `openblas` | `68d84a80f7aa` | - | 2026-12-22 | full | current | [result/evo2-zen5-16c-smt-off/tlinalg-competition/68d84a80f7aa-openblas-timing-v2.md](evo2-zen5-16c-smt-off/tlinalg-competition/68d84a80f7aa-openblas-timing-v2.md) |
-| `tlinalg-competition` | `evo2-zen5-16c-smt-off` (optional) | `mkl` | `68d84a80f7aa` | - | 2026-12-22 | full | current | [result/evo2-zen5-16c-smt-off/tlinalg-competition/68d84a80f7aa-mkl-timing-v2.md](evo2-zen5-16c-smt-off/tlinalg-competition/68d84a80f7aa-mkl-timing-v2.md) |
+| `tlinalg-competition` | `evo2-zen5-16c-smt-off` | `openblas` | `68d84a80f7aa` | - | 2026-12-22 | full | current | [result/evo2-zen5-16c-smt-off/tlinalg-competition/68d84a80f7aa-openblas-timing-v2.md](evo2-zen5-16c-smt-off/tlinalg-competition/68d84a80f7aa-openblas-timing-v2.md) |
+| `tlinalg-competition` | `evo2-zen5-16c-smt-off` | `mkl` | `68d84a80f7aa` | - | 2026-12-22 | full | current | [result/evo2-zen5-16c-smt-off/tlinalg-competition/68d84a80f7aa-mkl-timing-v2.md](evo2-zen5-16c-smt-off/tlinalg-competition/68d84a80f7aa-mkl-timing-v2.md) |
 | `tlinalg-competition` | `evo2-zen5-16c-smt-off` (optional) | `torch` | - | - | - | - | missing | - |
+| `tlinalg-competition` | `zen5-cpu` (optional) | `openblas` | - | - | - | - | missing | - |
+| `tlinalg-competition` | `zen5-cpu` (optional) | `mkl` | - | - | - | - | missing | - |
+| `tlinalg-competition` | `zen5-cpu` (optional) | `torch` | - | - | - | - | missing | - |
 | `tlinalg-competition` | `zen2-cpu` (optional) | `openblas` | - | - | - | - | missing | - |
 | `tlinalg-competition` | `zen2-cpu` (optional) | `mkl` | - | - | - | - | missing | - |
 | `tlinalg-competition` | `zen2-cpu` (optional) | `torch` | - | - | - | - | missing | - |
 | `tlinalg-competition` | `gha-linux-cpu` (optional) | `openblas` | - | - | - | - | missing | - |
 | `tlinalg-competition` | `gha-linux-cpu` (optional) | `mkl` | - | - | - | - | missing | - |
 | `tlinalg-competition` | `gha-linux-cpu` (optional) | `torch` | - | - | - | - | missing | - |
-| `tlinalg-scaling` | `zen5-cpu` | - | - | - | - | - | missing | - |
-| `tlinalg-scaling` | `evo2-zen5-16c-smt-off` (optional) | - | `68d84a80f7aa` | - | 2026-12-22 | partial | current | [result/evo2-zen5-16c-smt-off/tlinalg-scaling/68d84a80f7aa-timing-v2.md](evo2-zen5-16c-smt-off/tlinalg-scaling/68d84a80f7aa-timing-v2.md) |
+| `tlinalg-scaling` | `evo2-zen5-16c-smt-off` | - | `68d84a80f7aa` | - | 2026-12-22 | partial | current | [result/evo2-zen5-16c-smt-off/tlinalg-scaling/68d84a80f7aa-timing-v2.md](evo2-zen5-16c-smt-off/tlinalg-scaling/68d84a80f7aa-timing-v2.md) |
+| `tlinalg-scaling` | `zen5-cpu` (optional) | - | - | - | - | - | missing | - |
 | `tlinalg-scaling` | `zen2-cpu` (optional) | - | - | - | - | - | missing | - |
 
 `missing` is a normal cell, not an error: the campaign is not run on every
