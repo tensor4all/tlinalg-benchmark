@@ -7,7 +7,7 @@ Every page not selected for the index's Cells table, newest first and grouped by
 revisions it measured. The current pages are in [INDEX.md](INDEX.md).
 
 - Reference revision (`pins/tlinalg-rs.rev`): `68d84a80f7aad8f35bf326b7b29e79b778db2a58`
-- Newest recorded run: `2026-12-22T18:48:49.182928Z`
+- Newest recorded run: `2026-12-29T05:40:20.709468Z`
 - Every page below is one `(suite, hardware profile, revision, vendor arm)` and carries
   its commit, its hardware and the vendor library it linked itself.
 

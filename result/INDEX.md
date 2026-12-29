@@ -6,7 +6,7 @@ this file is what the generator produces.
 Older pages (9): [HISTORY.md](HISTORY.md).
 
 - Reference revision (`pins/tlinalg-rs.rev`): `68d84a80f7aad8f35bf326b7b29e79b778db2a58`
-- Newest recorded run: `2026-12-22T18:48:49.182928Z`
+- Newest recorded run: `2026-12-29T05:40:20.709468Z`
 - Every page below is one `(suite, hardware profile, revision, vendor arm)` and carries
   its commit, its hardware and the vendor library it linked itself.
 
@@ -30,7 +30,7 @@ rather than being implied by the other arm's page.
 | `tlinalg-competition` | `gha-linux-cpu` (optional) | `openblas` | - | - | - | - | missing | - |
 | `tlinalg-competition` | `gha-linux-cpu` (optional) | `mkl` | - | - | - | - | missing | - |
 | `tlinalg-competition` | `gha-linux-cpu` (optional) | `torch` | - | - | - | - | missing | - |
-| `tlinalg-scaling` | `evo2-zen5-16c-smt-off` | - | `68d84a80f7aa` | - | 2026-12-22 | partial | current | [result/evo2-zen5-16c-smt-off/tlinalg-scaling/68d84a80f7aa-timing-v2.md](evo2-zen5-16c-smt-off/tlinalg-scaling/68d84a80f7aa-timing-v2.md) |
+| `tlinalg-scaling` | `evo2-zen5-16c-smt-off` | - | `68d84a80f7aa` | - | 2026-12-29 | full | current | [result/evo2-zen5-16c-smt-off/tlinalg-scaling/68d84a80f7aa-timing-v2.md](evo2-zen5-16c-smt-off/tlinalg-scaling/68d84a80f7aa-timing-v2.md) |
 | `tlinalg-scaling` | `zen5-cpu` (optional) | - | - | - | - | - | missing | - |
 | `tlinalg-scaling` | `zen2-cpu` (optional) | - | - | - | - | - | missing | - |
 

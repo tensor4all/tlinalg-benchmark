@@ -1,0 +1,25 @@
+regime,family,dtype,m,n,batch,row,threads,total_ms,per_item_us,status,note,samples_ms,pool_threads,vendor_threads
+householder-scaling,householder_factor,f64,512,256,1,faer-1lane,1,1.118025,1118.025000,ok,,"[1.116735, 1.117454, 1.118025, 1.118034, 1.118715]",1,1
+householder-scaling,householder_factor,f64,512,256,1,faer-pool,1,0.000000,0.000000,skipped,a 1-thread run does not measure the pool row,"",1,1
+householder-scaling,householder_factor,f64,1024,256,1,faer-1lane,1,2.410853,2410.853000,ok,,"[2.407933, 2.409483, 2.410853, 2.412074, 2.412304]",1,1
+householder-scaling,householder_factor,f64,1024,256,1,faer-pool,1,0.000000,0.000000,skipped,a 1-thread run does not measure the pool row,"",1,1
+householder-scaling,householder_factor,f64,1536,256,1,faer-1lane,1,3.719322,3719.322000,ok,,"[3.717382, 3.717462, 3.719322, 3.719483, 3.720632]",1,1
+householder-scaling,householder_factor,f64,1536,256,1,faer-pool,1,0.000000,0.000000,skipped,a 1-thread run does not measure the pool row,"",1,1
+householder-scaling,householder_factor,f64,2048,256,1,faer-1lane,1,4.916705,4916.705000,ok,,"[4.914094, 4.916194, 4.916705, 4.917514, 4.918214]",1,1
+householder-scaling,householder_factor,f64,2048,256,1,faer-pool,1,0.000000,0.000000,skipped,a 1-thread run does not measure the pool row,"",1,1
+householder-scaling,householder_factor,f64,3072,256,1,faer-1lane,1,7.538571,7538.571000,ok,,"[7.534961, 7.537141, 7.538571, 7.538721, 7.543591]",1,1
+householder-scaling,householder_factor,f64,3072,256,1,faer-pool,1,0.000000,0.000000,skipped,a 1-thread run does not measure the pool row,"",1,1
+householder-scaling,householder_factor,f64,4096,256,1,faer-1lane,1,10.159298,10159.298000,ok,,"[10.157738, 10.159028, 10.159298, 10.160638, 10.162998]",1,1
+householder-scaling,householder_factor,f64,4096,256,1,faer-pool,1,0.000000,0.000000,skipped,a 1-thread run does not measure the pool row,"",1,1
+householder-scaling,householder_factor,c64,512,256,1,faer-1lane,1,3.642384,3642.384000,ok,,"[3.634295, 3.639205, 3.642384, 3.643384, 3.646225]",1,1
+householder-scaling,householder_factor,c64,512,256,1,faer-pool,1,0.000000,0.000000,skipped,a 1-thread run does not measure the pool row,"",1,1
+householder-scaling,householder_factor,c64,1024,256,1,faer-1lane,1,7.668237,7668.237000,ok,,"[7.662247, 7.664207, 7.668237, 7.668657, 7.669506]",1,1
+householder-scaling,householder_factor,c64,1024,256,1,faer-pool,1,0.000000,0.000000,skipped,a 1-thread run does not measure the pool row,"",1,1
+householder-scaling,householder_factor,c64,1536,256,1,faer-1lane,1,11.712469,11712.469000,ok,,"[11.706839, 11.710268, 11.712469, 11.715359, 11.715759]",1,1
+householder-scaling,householder_factor,c64,1536,256,1,faer-pool,1,0.000000,0.000000,skipped,a 1-thread run does not measure the pool row,"",1,1
+householder-scaling,householder_factor,c64,2048,256,1,faer-1lane,1,15.936175,15936.175000,ok,,"[15.927845, 15.929285, 15.936175, 15.941205, 15.941245]",1,1
+householder-scaling,householder_factor,c64,2048,256,1,faer-pool,1,0.000000,0.000000,skipped,a 1-thread run does not measure the pool row,"",1,1
+householder-scaling,householder_factor,c64,3072,256,1,faer-1lane,1,24.043327,24043.327000,ok,,"[24.034408, 24.042878, 24.043327, 24.059747, 24.146884]",1,1
+householder-scaling,householder_factor,c64,3072,256,1,faer-pool,1,0.000000,0.000000,skipped,a 1-thread run does not measure the pool row,"",1,1
+householder-scaling,householder_factor,c64,4096,256,1,faer-1lane,1,32.334615,32334.615000,ok,,"[32.301746, 32.314376, 32.334615, 32.351694, 32.371934]",1,1
+householder-scaling,householder_factor,c64,4096,256,1,faer-pool,1,0.000000,0.000000,skipped,a 1-thread run does not measure the pool row,"",1,1
