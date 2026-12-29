@@ -1,0 +1,9 @@
+DRY_RUN PASS: p340.1-162-build-before -> sbatch: Job 8696 to start at 2026-12-29T06:24:16 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: p340.1-162-build-after -> sbatch: Job 8697 to start at 2026-12-29T06:24:16 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: p340.1-162-before-4096x256-c64-1T -> sbatch: Job 8698 to start at 2026-12-29T06:24:16 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: p340.1-162-after-4096x256-c64-1T -> sbatch: Job 8699 to start at 2026-12-29T06:24:16 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: p340.1-162-before-4096x256-c64-4T -> sbatch: Job 8700 to start at 2026-12-29T06:24:16 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: p340.1-162-after-4096x256-c64-4T -> sbatch: Job 8701 to start at 2026-12-29T06:24:16 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: p340.1-162-before-4096x256-c64-8T -> sbatch: Job 8702 to start at 2026-12-29T06:24:16 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN PASS: p340.1-162-after-4096x256-c64-8T -> sbatch: Job 8703 to start at 2026-12-29T06:24:16 using 16 processors on nodes EVO-X2 in partition perf
+DRY_RUN SUMMARY: 8/8 passed
