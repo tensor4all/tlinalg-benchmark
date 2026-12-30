@@ -34,6 +34,15 @@ jobs:
           cat /tmp/link-preflight-negative.txt
           grep -q 'the linker cannot find libmkl_rt.so' /tmp/link-preflight-negative.txt
 
+  check-suites:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python deps
+        run: python3 -m pip install --quiet -r requirements.txt
+      - name: Every suite declaration validates statically
+        run: python3 -m campaign_toolkit.check_suites .
+
   index:
     runs-on: ubuntu-slim
     steps:
