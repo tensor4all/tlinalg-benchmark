@@ -1,0 +1,4 @@
+step	job_name	arm	cells	threads	partition	timelimit	nice	job_id	dependency	state
+build	A-p398.1-tl173-fu-build	both	relinks-only		perf	00:20:00	12000	10416		submitted
+cell	A-p398.1-tl173-fu-links	both	4096x256-c64	1	perf	00:20:00	12000	10417	afterok:10416	submitted
+cell	A-p398.1-tl173-fu-remeasure	both	512x64-c64,4096x256-c64	1	perf	00:20:00	12000	10418	afterok:10416,afterany:10417	submitted
