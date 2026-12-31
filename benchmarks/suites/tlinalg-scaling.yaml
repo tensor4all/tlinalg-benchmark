@@ -166,7 +166,7 @@ runs:
       # residual region win (f64 16T) just above it.
       - regime: householder-scaling
         groups: [householder]
-        n: ["512x256", "1024x256", "1536x256", "2048x256", "3072x256", "4096x256"]
+        n: ["512x256", "1024x256", "1536x256", "2048x256", "3072x256", "4096x256", "1024x1024", "512x64", "64x64"]
         batch: [1]
         profiles: [evo2-zen5-16c-smt-off]
         threads: [1, 4, 8, 16]
