@@ -1,0 +1,2 @@
+chmod: cannot access '<home>/linker-wrapper.sh': No such file or directory
+chmod: cannot access '<home>/bin/ld.lld': No such file or directory

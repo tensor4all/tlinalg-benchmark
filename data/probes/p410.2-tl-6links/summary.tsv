@@ -1,0 +1,5 @@
+harness	shape	arm	engine	family	n	median_ms	min_ms	max_ms	links_kb0_48
+tlbench	4096x256	a	faer-1lane	householder_factor	12	31.450025500000002	31.307235	31.996479	2
+tlbench	4096x256	b	faer-1lane	householder_factor	12	31.681359	31.604413	31.837879	2
+tlbench	512x64	a	faer-1lane	householder_factor	12	0.39544250000000003	0.393568	0.414567	2
+tlbench	512x64	b	faer-1lane	householder_factor	12	0.386968	0.383678	0.388787	2

@@ -1,0 +1,2 @@
+evo2 walltime: SLURM_TIMELIMIT=00:45:00 (from scontrol job 10590)
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance

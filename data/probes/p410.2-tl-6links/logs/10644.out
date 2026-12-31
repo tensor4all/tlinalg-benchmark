@@ -1,0 +1,15 @@
+evo2 walltime: SLURM_TIMELIMIT=00:45:00 (from scontrol job 10644)
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+p410.2 init: job=10644 mode=build rehearse=0 host=EVO-X2 nproc=16 profile=evo2-zen5-16c-smt-off observer_tl=0-7 maxfreq_khz=3000000 curfreq_khz=2966309 rustc=rustc 1.100.0 (0ef1bc386 2026-11-09) lld=<rustup>/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+build tlbench arm=b tlinalg=08799fcc4eb596b53044b76cc893954756ed54a2 colmat=f2080915623229efbdf1f675f59270ed54d3441a bin=target/tlinalg-rev/08799fcc4eb5-openblas/release/tlbench sha256=9fc6b1bdf07ec4daa3d656efaa65e06ad60b29444714e1a4df126766926c941a placement=0000000000449ac0	0	000000000044a340	0
+build link arm=b seed=1 sha256=ab302fe1102fa7c6412d39c3e407922a4dcbcf272da4674638d6dd0d63f7e18a kb0_mods=0 kb1_mods=16
+build link arm=b seed=2 sha256=91d9ac766b914a07e986a84a217dfe630ddcf92092e2e069bcce0e8f1b81a898 kb0_mods=32 kb1_mods=16
+build link arm=b seed=3 sha256=b813f21f03162bb9427946456b0e06dbda3b1ad9dcf8b7cd44187f94d3d005ec kb0_mods=0 kb1_mods=32
+build link arm=b seed=4 sha256=00618be9ed46671f9a68c95cc27507b5e5e725e1c80c66ed3ebf3ad3431d1e1a kb0_mods=0 kb1_mods=0
+build link arm=b seed=5 sha256=d4c0a8334a00d38f4e7caa07254795d7bb254d5ee6004fadc03a8393a04fceff kb0_mods=48 kb1_mods=48
+build link arm=b seed=6 sha256=0a04ffba91f80a1565720e50998cf7dee6ddc15f9a03696658ec5e08b49d3259 kb0_mods=32 kb1_mods=48
+OK: 1 arm(s), 6 link row(s), all link sha256 differ per arm
+provenance {'step': 'p410.2', 'arm': 'b', 'tlinalg': '08799fcc4eb596b53044b76cc893954756ed54a2', 'colmat': 'f2080915623229efbdf1f675f59270ed54d3441a', 'colmat_arm_a': 'fa6c7ab7f8457c4b8d12056ae8f51ac0b6e22496', 'colmat_arm_b': 'f2080915623229efbdf1f675f59270ed54d3441a', 'upstream_faer': '0539947ffb757a739d7e703a7d2fa0c792a909c1', 'harness_fbench': '0a2ce8f9a4b24de0b2d2311f3b842d6129b9c4e1', 'harness_tlbench': '339e80b8841042463b4876c3ffdcf0bb6d5c1d3b', 'toolkit': '4d1ddd57e37a5748c0761515bbd9e92e73308748'}
+p410.2 build done arm=b job=10644
+evo2 power check (after): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance

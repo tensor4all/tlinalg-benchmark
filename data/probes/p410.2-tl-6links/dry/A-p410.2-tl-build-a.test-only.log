@@ -1,0 +1,7 @@
+$ sbatch --parsable -p perf -N 1 -n 1 -c 16 --exclusive --mem=29000M --nice=14500 --time=00:45:00 --chdir=<work> --job-name=A-p410.2-tl-build-a --output=<work>/logs/%j.out --error=<work>/logs/%j.err --test-only <work>/run.sbatch build a
+rc=0
+--- stdout ---
+
+--- stderr ---
+sbatch: Job 10640 to start at 2027-01-01T04:13:17 using 16 processors on nodes EVO-X2 in partition perf
+

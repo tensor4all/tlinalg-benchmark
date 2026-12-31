@@ -1,0 +1,4 @@
+step	cell_id	dependency	status	message
+A-p410.2-tl-build-a	A-p410.2-tl-build-a	-	PASS	sbatch: Job 10587 to start at 2027-01-01T03:57:08 using 16 processors on nodes EVO-X2 in partition perf
+A-p410.2-tl-build-b	A-p410.2-tl-build-b	-	PASS	sbatch: Job 10588 to start at 2027-01-01T03:57:08 using 16 processors on nodes EVO-X2 in partition perf
+A-p410.2-tl-6links	A-p410.2-tl-6links	afterok:A-p410.2-tl-build-a,afterok:A-p410.2-tl-build-b	PASS	sbatch: Job 10589 to start at 2027-01-01T03:57:08 using 16 processors on nodes EVO-X2 in partition perf

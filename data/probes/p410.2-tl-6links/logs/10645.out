@@ -1,0 +1,117 @@
+evo2 walltime: SLURM_TIMELIMIT=00:45:00 (from scontrol job 10645)
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+p410.2 init: job=10645 mode=cell rehearse=0 host=EVO-X2 nproc=16 profile=evo2-zen5-16c-smt-off observer_tl=0-7 maxfreq_khz=3000000 curfreq_khz=2971778 rustc=rustc 1.100.0 (0ef1bc386 2026-11-09) lld=<rustup>/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld
+preflight link arm=a seed=1 sha256=fffc8047f364fcc569734cbed6c9e4b487991e32091c6ef63db229d1d864e296 kb0_mods=48 kb1_mods=0
+preflight link arm=a seed=2 sha256=87618f6c368b3888448750d0b066278efa329e890b7c731a113fdf023f8bd6a5 kb0_mods=0 kb1_mods=0
+preflight link arm=a seed=3 sha256=9f535e944adeebf7a680ccfe984c3d4c2738009724f34fc19156914dfcfd57c2 kb0_mods=32 kb1_mods=0
+preflight link arm=a seed=4 sha256=75090c589c193765be2821e1fed0f15259b4c3b95f1f528049903083d55ebd5c kb0_mods=16 kb1_mods=32
+preflight link arm=a seed=5 sha256=e56c664ae64976c4bf29f96ef4c8e468bfc04c84fa74cfdc22d832a42b883040 kb0_mods=32 kb1_mods=0
+preflight link arm=a seed=6 sha256=e18e880a1e879480e9b188a78eb9ba3f0d0431aa7a046986433ba39514c37bbd kb0_mods=0 kb1_mods=16
+preflight link arm=b seed=1 sha256=ab302fe1102fa7c6412d39c3e407922a4dcbcf272da4674638d6dd0d63f7e18a kb0_mods=0 kb1_mods=16
+preflight link arm=b seed=2 sha256=91d9ac766b914a07e986a84a217dfe630ddcf92092e2e069bcce0e8f1b81a898 kb0_mods=32 kb1_mods=16
+preflight link arm=b seed=3 sha256=b813f21f03162bb9427946456b0e06dbda3b1ad9dcf8b7cd44187f94d3d005ec kb0_mods=0 kb1_mods=32
+preflight link arm=b seed=4 sha256=00618be9ed46671f9a68c95cc27507b5e5e725e1c80c66ed3ebf3ad3431d1e1a kb0_mods=0 kb1_mods=0
+preflight link arm=b seed=5 sha256=d4c0a8334a00d38f4e7caa07254795d7bb254d5ee6004fadc03a8393a04fceff kb0_mods=48 kb1_mods=48
+preflight link arm=b seed=6 sha256=0a04ffba91f80a1565720e50998cf7dee6ddc15f9a03696658ec5e08b49d3259 kb0_mods=32 kb1_mods=48
+OK: 2 arm(s), 12 link row(s), all link sha256 differ per arm
+=== tlinalg cell job=10645 shape=4096x256 arm=a round=1 slot=1 seed=1 tlinalg=5076ababa459e035bd5e35bde6c07a1ae0c6f977 colmat=fa6c7ab7f8457c4b8d12056ae8f51ac0b6e22496 sha=fffc8047f364fcc569734cbed6c9e4b487991e32091c6ef63db229d1d864e296 kb0_mods=48 kb1_mods=0 label=p410.2-tl-4096x256-r1-s1-a-l1-j10645 start=2027-01-01T04:17:03+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=a round=1 slot=1 rc=0 end=2027-01-01T04:17:58+09:00 ===
+=== tlinalg cell job=10645 shape=4096x256 arm=b round=1 slot=2 seed=1 tlinalg=08799fcc4eb596b53044b76cc893954756ed54a2 colmat=f2080915623229efbdf1f675f59270ed54d3441a sha=ab302fe1102fa7c6412d39c3e407922a4dcbcf272da4674638d6dd0d63f7e18a kb0_mods=0 kb1_mods=16 label=p410.2-tl-4096x256-r1-s2-b-l1-j10645 start=2027-01-01T04:17:58+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=b round=1 slot=2 rc=0 end=2027-01-01T04:18:53+09:00 ===
+=== tlinalg cell job=10645 shape=4096x256 arm=b round=1 slot=3 seed=2 tlinalg=08799fcc4eb596b53044b76cc893954756ed54a2 colmat=f2080915623229efbdf1f675f59270ed54d3441a sha=91d9ac766b914a07e986a84a217dfe630ddcf92092e2e069bcce0e8f1b81a898 kb0_mods=32 kb1_mods=16 label=p410.2-tl-4096x256-r1-s3-b-l2-j10645 start=2027-01-01T04:18:54+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=b round=1 slot=3 rc=0 end=2027-01-01T04:19:48+09:00 ===
+=== tlinalg cell job=10645 shape=4096x256 arm=a round=1 slot=4 seed=2 tlinalg=5076ababa459e035bd5e35bde6c07a1ae0c6f977 colmat=fa6c7ab7f8457c4b8d12056ae8f51ac0b6e22496 sha=87618f6c368b3888448750d0b066278efa329e890b7c731a113fdf023f8bd6a5 kb0_mods=0 kb1_mods=0 label=p410.2-tl-4096x256-r1-s4-a-l2-j10645 start=2027-01-01T04:19:48+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=a round=1 slot=4 rc=0 end=2027-01-01T04:20:43+09:00 ===
+=== tlinalg cell job=10645 shape=4096x256 arm=a round=2 slot=1 seed=3 tlinalg=5076ababa459e035bd5e35bde6c07a1ae0c6f977 colmat=fa6c7ab7f8457c4b8d12056ae8f51ac0b6e22496 sha=9f535e944adeebf7a680ccfe984c3d4c2738009724f34fc19156914dfcfd57c2 kb0_mods=32 kb1_mods=0 label=p410.2-tl-4096x256-r2-s1-a-l3-j10645 start=2027-01-01T04:20:43+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=a round=2 slot=1 rc=0 end=2027-01-01T04:21:38+09:00 ===
+=== tlinalg cell job=10645 shape=4096x256 arm=b round=2 slot=2 seed=3 tlinalg=08799fcc4eb596b53044b76cc893954756ed54a2 colmat=f2080915623229efbdf1f675f59270ed54d3441a sha=b813f21f03162bb9427946456b0e06dbda3b1ad9dcf8b7cd44187f94d3d005ec kb0_mods=0 kb1_mods=32 label=p410.2-tl-4096x256-r2-s2-b-l3-j10645 start=2027-01-01T04:21:38+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=b round=2 slot=2 rc=0 end=2027-01-01T04:22:33+09:00 ===
+=== tlinalg cell job=10645 shape=4096x256 arm=b round=2 slot=3 seed=4 tlinalg=08799fcc4eb596b53044b76cc893954756ed54a2 colmat=f2080915623229efbdf1f675f59270ed54d3441a sha=00618be9ed46671f9a68c95cc27507b5e5e725e1c80c66ed3ebf3ad3431d1e1a kb0_mods=0 kb1_mods=0 label=p410.2-tl-4096x256-r2-s3-b-l4-j10645 start=2027-01-01T04:22:33+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=b round=2 slot=3 rc=0 end=2027-01-01T04:23:27+09:00 ===
+=== tlinalg cell job=10645 shape=4096x256 arm=a round=2 slot=4 seed=4 tlinalg=5076ababa459e035bd5e35bde6c07a1ae0c6f977 colmat=fa6c7ab7f8457c4b8d12056ae8f51ac0b6e22496 sha=75090c589c193765be2821e1fed0f15259b4c3b95f1f528049903083d55ebd5c kb0_mods=16 kb1_mods=32 label=p410.2-tl-4096x256-r2-s4-a-l4-j10645 start=2027-01-01T04:23:28+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=a round=2 slot=4 rc=0 end=2027-01-01T04:24:22+09:00 ===
+=== tlinalg cell job=10645 shape=4096x256 arm=a round=3 slot=1 seed=5 tlinalg=5076ababa459e035bd5e35bde6c07a1ae0c6f977 colmat=fa6c7ab7f8457c4b8d12056ae8f51ac0b6e22496 sha=e56c664ae64976c4bf29f96ef4c8e468bfc04c84fa74cfdc22d832a42b883040 kb0_mods=32 kb1_mods=0 label=p410.2-tl-4096x256-r3-s1-a-l5-j10645 start=2027-01-01T04:24:23+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=a round=3 slot=1 rc=0 end=2027-01-01T04:25:17+09:00 ===
+=== tlinalg cell job=10645 shape=4096x256 arm=b round=3 slot=2 seed=5 tlinalg=08799fcc4eb596b53044b76cc893954756ed54a2 colmat=f2080915623229efbdf1f675f59270ed54d3441a sha=d4c0a8334a00d38f4e7caa07254795d7bb254d5ee6004fadc03a8393a04fceff kb0_mods=48 kb1_mods=48 label=p410.2-tl-4096x256-r3-s2-b-l5-j10645 start=2027-01-01T04:25:18+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=b round=3 slot=2 rc=0 end=2027-01-01T04:26:12+09:00 ===
+=== tlinalg cell job=10645 shape=4096x256 arm=b round=3 slot=3 seed=6 tlinalg=08799fcc4eb596b53044b76cc893954756ed54a2 colmat=f2080915623229efbdf1f675f59270ed54d3441a sha=0a04ffba91f80a1565720e50998cf7dee6ddc15f9a03696658ec5e08b49d3259 kb0_mods=32 kb1_mods=48 label=p410.2-tl-4096x256-r3-s3-b-l6-j10645 start=2027-01-01T04:26:12+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 2/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=b round=3 slot=3 rc=0 end=2027-01-01T04:27:40+09:00 ===
+=== tlinalg cell job=10645 shape=4096x256 arm=a round=3 slot=4 seed=6 tlinalg=5076ababa459e035bd5e35bde6c07a1ae0c6f977 colmat=fa6c7ab7f8457c4b8d12056ae8f51ac0b6e22496 sha=e18e880a1e879480e9b188a78eb9ba3f0d0431aa7a046986433ba39514c37bbd kb0_mods=0 kb1_mods=16 label=p410.2-tl-4096x256-r3-s4-a-l6-j10645 start=2027-01-01T04:27:41+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=a round=3 slot=4 rc=0 end=2027-01-01T04:28:35+09:00 ===
+p410.2 cell done shape=4096x256 job=10645 rc=0
+=== tlinalg cell job=10645 shape=512x64 arm=a round=1 slot=1 seed=1 tlinalg=5076ababa459e035bd5e35bde6c07a1ae0c6f977 colmat=fa6c7ab7f8457c4b8d12056ae8f51ac0b6e22496 sha=fffc8047f364fcc569734cbed6c9e4b487991e32091c6ef63db229d1d864e296 kb0_mods=48 kb1_mods=0 label=p410.2-tl-512x64-r1-s1-a-l1-j10645 start=2027-01-01T04:28:35+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=a round=1 slot=1 rc=0 end=2027-01-01T04:29:24+09:00 ===
+=== tlinalg cell job=10645 shape=512x64 arm=b round=1 slot=2 seed=1 tlinalg=08799fcc4eb596b53044b76cc893954756ed54a2 colmat=f2080915623229efbdf1f675f59270ed54d3441a sha=ab302fe1102fa7c6412d39c3e407922a4dcbcf272da4674638d6dd0d63f7e18a kb0_mods=0 kb1_mods=16 label=p410.2-tl-512x64-r1-s2-b-l1-j10645 start=2027-01-01T04:29:24+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=b round=1 slot=2 rc=0 end=2027-01-01T04:30:13+09:00 ===
+=== tlinalg cell job=10645 shape=512x64 arm=b round=1 slot=3 seed=2 tlinalg=08799fcc4eb596b53044b76cc893954756ed54a2 colmat=f2080915623229efbdf1f675f59270ed54d3441a sha=91d9ac766b914a07e986a84a217dfe630ddcf92092e2e069bcce0e8f1b81a898 kb0_mods=32 kb1_mods=16 label=p410.2-tl-512x64-r1-s3-b-l2-j10645 start=2027-01-01T04:30:13+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=b round=1 slot=3 rc=0 end=2027-01-01T04:31:02+09:00 ===
+=== tlinalg cell job=10645 shape=512x64 arm=a round=1 slot=4 seed=2 tlinalg=5076ababa459e035bd5e35bde6c07a1ae0c6f977 colmat=fa6c7ab7f8457c4b8d12056ae8f51ac0b6e22496 sha=87618f6c368b3888448750d0b066278efa329e890b7c731a113fdf023f8bd6a5 kb0_mods=0 kb1_mods=0 label=p410.2-tl-512x64-r1-s4-a-l2-j10645 start=2027-01-01T04:31:02+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=a round=1 slot=4 rc=0 end=2027-01-01T04:31:51+09:00 ===
+=== tlinalg cell job=10645 shape=512x64 arm=a round=2 slot=1 seed=3 tlinalg=5076ababa459e035bd5e35bde6c07a1ae0c6f977 colmat=fa6c7ab7f8457c4b8d12056ae8f51ac0b6e22496 sha=9f535e944adeebf7a680ccfe984c3d4c2738009724f34fc19156914dfcfd57c2 kb0_mods=32 kb1_mods=0 label=p410.2-tl-512x64-r2-s1-a-l3-j10645 start=2027-01-01T04:31:51+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=a round=2 slot=1 rc=0 end=2027-01-01T04:32:40+09:00 ===
+=== tlinalg cell job=10645 shape=512x64 arm=b round=2 slot=2 seed=3 tlinalg=08799fcc4eb596b53044b76cc893954756ed54a2 colmat=f2080915623229efbdf1f675f59270ed54d3441a sha=b813f21f03162bb9427946456b0e06dbda3b1ad9dcf8b7cd44187f94d3d005ec kb0_mods=0 kb1_mods=32 label=p410.2-tl-512x64-r2-s2-b-l3-j10645 start=2027-01-01T04:32:40+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=b round=2 slot=2 rc=0 end=2027-01-01T04:33:29+09:00 ===
+=== tlinalg cell job=10645 shape=512x64 arm=b round=2 slot=3 seed=4 tlinalg=08799fcc4eb596b53044b76cc893954756ed54a2 colmat=f2080915623229efbdf1f675f59270ed54d3441a sha=00618be9ed46671f9a68c95cc27507b5e5e725e1c80c66ed3ebf3ad3431d1e1a kb0_mods=0 kb1_mods=0 label=p410.2-tl-512x64-r2-s3-b-l4-j10645 start=2027-01-01T04:33:29+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=b round=2 slot=3 rc=0 end=2027-01-01T04:34:18+09:00 ===
+=== tlinalg cell job=10645 shape=512x64 arm=a round=2 slot=4 seed=4 tlinalg=5076ababa459e035bd5e35bde6c07a1ae0c6f977 colmat=fa6c7ab7f8457c4b8d12056ae8f51ac0b6e22496 sha=75090c589c193765be2821e1fed0f15259b4c3b95f1f528049903083d55ebd5c kb0_mods=16 kb1_mods=32 label=p410.2-tl-512x64-r2-s4-a-l4-j10645 start=2027-01-01T04:34:18+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=a round=2 slot=4 rc=0 end=2027-01-01T04:35:07+09:00 ===
+=== tlinalg cell job=10645 shape=512x64 arm=a round=3 slot=1 seed=5 tlinalg=5076ababa459e035bd5e35bde6c07a1ae0c6f977 colmat=fa6c7ab7f8457c4b8d12056ae8f51ac0b6e22496 sha=e56c664ae64976c4bf29f96ef4c8e468bfc04c84fa74cfdc22d832a42b883040 kb0_mods=32 kb1_mods=0 label=p410.2-tl-512x64-r3-s1-a-l5-j10645 start=2027-01-01T04:35:07+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=a round=3 slot=1 rc=0 end=2027-01-01T04:35:56+09:00 ===
+=== tlinalg cell job=10645 shape=512x64 arm=b round=3 slot=2 seed=5 tlinalg=08799fcc4eb596b53044b76cc893954756ed54a2 colmat=f2080915623229efbdf1f675f59270ed54d3441a sha=d4c0a8334a00d38f4e7caa07254795d7bb254d5ee6004fadc03a8393a04fceff kb0_mods=48 kb1_mods=48 label=p410.2-tl-512x64-r3-s2-b-l5-j10645 start=2027-01-01T04:35:56+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=b round=3 slot=2 rc=0 end=2027-01-01T04:36:45+09:00 ===
+=== tlinalg cell job=10645 shape=512x64 arm=b round=3 slot=3 seed=6 tlinalg=08799fcc4eb596b53044b76cc893954756ed54a2 colmat=f2080915623229efbdf1f675f59270ed54d3441a sha=0a04ffba91f80a1565720e50998cf7dee6ddc15f9a03696658ec5e08b49d3259 kb0_mods=32 kb1_mods=48 label=p410.2-tl-512x64-r3-s3-b-l6-j10645 start=2027-01-01T04:36:45+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=b round=3 slot=3 rc=0 end=2027-01-01T04:37:34+09:00 ===
+=== tlinalg cell job=10645 shape=512x64 arm=a round=3 slot=4 seed=6 tlinalg=5076ababa459e035bd5e35bde6c07a1ae0c6f977 colmat=fa6c7ab7f8457c4b8d12056ae8f51ac0b6e22496 sha=e18e880a1e879480e9b188a78eb9ba3f0d0431aa7a046986433ba39514c37bbd kb0_mods=0 kb1_mods=16 label=p410.2-tl-512x64-r3-s4-a-l6-j10645 start=2027-01-01T04:37:34+09:00 ===
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+evo2 idle gate: cpus=0-15 idle (attempt 1/3, window=3s max_busy=0.05)
+=== tlinalg cell done arm=a round=3 slot=4 rc=0 end=2027-01-01T04:38:23+09:00 ===
+p410.2 cell done shape=512x64 job=10645 rc=0
+OK: 2 arm(s), 24 link row(s), all link sha256 differ per arm
+p410.2 cell-all done job=10645 rc=0
+evo2 power check (after): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance

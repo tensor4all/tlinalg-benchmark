@@ -1,0 +1,5 @@
+$ sbatch --parsable -p perf -N 1 -n 1 -c 16 --exclusive --mem=29000M --nice=14500 --time=00:45:00 --chdir=<work> --job-name=A-p410.2-tl-build-b --output=<work>/logs/%j.out --error=<work>/logs/%j.err <work>/run.sbatch build b
+rc=0
+10644
+
+
