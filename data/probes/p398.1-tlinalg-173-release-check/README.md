@@ -17,6 +17,13 @@ Refs tensor4all/tlinalg-rs#173
 
 ## Follow-up: `c64` 1T symbol alignment, relink determinism, and ABBA remeasure (`out-followup/`)
 
+### Correction (p410.1): the five "links" of job 10417 were one binary
+
+- The five "links" of job 10417 were **one binary**, not five placements: every `before` link had `sha256 = a3388e19c6b6dfae1a163eec9bf17233ecb787f974b2d3de96f36f66d3fc0491` (`5076abab…`) and every `after` link had `sha256 = 4f0521d03c453c3ff4c06f29cfd7c969bb86f161bc06e3ff5d9acab6d6bb0b4e` (`08799fcc…`). Relinking restored the same binary, so no placement varied across the five rows.
+- The executed copy of the complex rank-one kernel symbol is the `tlinalg` crate monomorphisation `kb0` (`Conj::No`): `5076abab` `0x593ce0` = `32 mod 64`, `08799fcc` `0x57d430` = `48 mod 64`, whereas the `tlinalg_bench` copy that [`out-followup/links-cell-10417.tsv`](out-followup/links-cell-10417.tsv) recorded was `0x53b400` = `0 mod 64` / `0x3530b0` = `48 mod 64` (`kb1`: `0x5942f0` = `48 mod 64` / `0x57da40` = `0 mod 64`).
+- So the `+4.5–5.1 %` loss is one fixed binary pair (`32` vs `48 mod 64`), not five placements; the ratios stand.
+- Rule from now on: a link series checks that the sha256 of the links of one arm differ before it measures; `scripts/check_link_series.py links <manifest.tsv>` refuses (non-zero exit) when two links of the same arm have the same sha256, and its `nm` mode reads the executed `tlinalg` crate symbol where present. The job 10417 link-series driver was an evo2 work-directory script, not part of this repository.
+
 ### Slurm jobs
 
 All three jobs completed cleanly (`ExitCode=0:0`) on `EVO-X2`:
@@ -34,11 +41,13 @@ Each `tlbench` binary contains one matching `vectorize3imp…ApplyOnLeft…Compl
 - **BEFORE (`5076ababa459`, `v0.17.1`):** address `0x000000000053b400`, **`addr mod 64 = 0`**, `sha256 = a3388e19c6b6dfae1a163eec9bf17233ecb787f974b2d3de96f36f66d3fc0491` (identical across initial build + 5 relinks in job `10416` and all 5 fresh relinks in job `10417`).
 - **AFTER (`08799fcc4eb5`, `tlinalg-rs#173` head):** address `0x00000000003530b0`, **`addr mod 64 = 48`**, `sha256 = 4f0521d03c453c3ff4c06f29cfd7c969bb86f161bc06e3ff5d9acab6d6bb0b4e` (identical across initial build + 5 relinks in job `10416` and all 5 fresh relinks in job `10417`).
 
-**Placement check:** the `48 mod 64` placement occurs in **5/5** measured links of the `after` arm (`08799fcc4eb5`) and **0/5** measured links of the `before` arm (`5076ababa459`, all `0 mod 64`).
+**Placement check:** the `48 mod 64` placement occurs in **5/5** measured links of the `after` arm (`08799fcc4eb5`) and **0/5** measured links of the `before` arm (`5076ababa459`, all `0 mod 64`). (Correction: the addresses above are the `tlinalg_bench` copy; the executed `tlinalg` crate symbol was `32 mod 64` before and `48 mod 64` after, fixed in the one binary of each arm — see the correction at the top of this section.)
 
 ### Part (b): Per-link rows (job `10417`, `4096x256/c64/1T`, `faer-1lane`)
 
 Each link row is a fresh relink followed by a fresh `record_run.py --aa 2 --reps 5 --prime-ms 1250` process (ABBA order across links: L1 `before/after`, L2 `after/before`, L3 `before/after`, L4 `after/before`, L5 `before/after`). `median_ns = round(median_ms * 1e6)`.
+
+**Correction (p410.1):** these five rows per arm are not five distinct binaries: the five links of each arm had one identical sha256 (see the correction at the top of this section), and the `Symbol mod 64` column is the `tlinalg_bench` copy; the executed `tlinalg` crate symbol was fixed at `32 mod 64` (`before`) and `48 mod 64` (`after`). The per-link ratios stand.
 
 | Arm | Link | Binary SHA-256 | Symbol `mod 64` | `run0` (ms) | `run1` (ms) | Median (ms) | Median (ns) | A/A (`run1/run0`) | Freq median (MHz) |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|
