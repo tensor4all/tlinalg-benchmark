@@ -1,0 +1,3 @@
+regime,family,dtype,m,n,batch,row,threads,total_ms,per_item_us,status,note,samples_ms,pool_threads,vendor_threads
+householder-scaling,householder_factor,c64,4096,256,1,faer-pool,1,0.000000,0.000000,skipped,a 1-thread run does not measure the pool row,,1,1
+householder-scaling,householder_factor,c64,4096,256,1,faer-1lane,1,31.383215,31383.215000,ok,,"[31.350886, 31.370336, 31.383215, 31.388345, 31.417054]",1,1

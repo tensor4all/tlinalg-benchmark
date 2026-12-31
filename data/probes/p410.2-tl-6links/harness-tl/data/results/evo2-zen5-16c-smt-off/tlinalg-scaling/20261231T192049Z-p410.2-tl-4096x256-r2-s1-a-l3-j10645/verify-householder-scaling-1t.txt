@@ -1,0 +1,2 @@
+OK householder_factor c64 4096x256xb1 residual=6.795e-14 provider_residual=6.861e-14
+all comparisons within tolerance

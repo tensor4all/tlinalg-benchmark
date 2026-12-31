@@ -1,0 +1,4 @@
+evo2 walltime: SLURM_TIMELIMIT=00:01:00 (from scontrol job 10638)
+evo2 power check (before): ok online=0-15 boost=0 (decided_by=per_cpu whole_host=0) scaling_max_freq=3000000 scaling_governor=performance
+p410.2 init: job=10638 mode=build rehearse=0 host=EVO-X2 nproc=16 profile=evo2-zen5-16c-smt-off observer_tl=0-7 maxfreq_khz=3000000 curfreq_khz=2968118 rustc=rustc 1.100.0 (0ef1bc386 2026-11-09) lld=<rustup>/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld
+evo2 idle gate: cpus=0-15 idle (attempt 2/3, window=3s max_busy=0.05)

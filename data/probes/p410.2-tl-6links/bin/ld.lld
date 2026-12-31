@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# lld wrapper; rust-lld path is written by run.sbatch at job start.
+LLD=$(cat <work>/rust-lld.path)
+if [[ -n "${P407_SHUFFLE_SEED:-}" ]]; then
+  exec "$LLD" -flavor gnu "$@" "--shuffle-sections=*=$P407_SHUFFLE_SEED"
+else
+  exec "$LLD" -flavor gnu "$@"
+fi

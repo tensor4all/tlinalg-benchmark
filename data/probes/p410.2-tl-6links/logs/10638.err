@@ -1,0 +1,192 @@
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.047
+cpu15 busy=0.050
+idle_cpus: busy CPUs [15]
+idle_cpus: running on cpus 15: own tree (0) []; foreign (7) [953 dbus-daemon; 963 snapd; 966 systemd-logind; 1364231 slurmctld; 2310753 kworker/u70:2-events_power_efficient; 2 more foreign]
+idle_cpus: busy cpus held by foreign 953 dbus-daemon; foreign 963 snapd; foreign 966 systemd-logind; foreign 1364231 slurmctld; foreign 2310753 kworker/u70:2-events_power_efficient; 2 more foreign
+evo2 idle gate: cpus=0-15 busy (attempt 1/3)
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.003
+cpu15 busy=0.000
+warning: unused workspace dependency `tlinalg-capi`
+  --> Cargo.toml:25:1
+   |
+25 | tlinalg-capi = { version = "0.3.1", path = "crates/tlinalg-capi" }
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `tlinalg-capi`
+warning: unused field `publish` in `workspace.package`
+  --> Cargo.toml:20:1
+   |
+20 | publish = false
+   | ^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.publish`
+warning: workspace (manifest) generated 2 warnings
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.26
+   Compiling libc v0.2.190
+   Compiling autocfg v1.5.1
+   Compiling bytemuck v1.25.2
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling cfg-if v1.0.5
+   Compiling crossbeam-deque v0.8.8
+   Compiling find-msvc-tools v0.1.14
+   Compiling shlex v2.0.1
+   Compiling nano-gemm-codegen v0.2.1
+   Compiling rayon-core v1.13.0
+   Compiling paste v1.0.15
+   Compiling zeroize v1.9.0
+   Compiling thiserror v2.0.21
+   Compiling libm v0.2.16
+   Compiling cc v1.6.0
+   Compiling version_check v0.9.5
+   Compiling bitflags v2.13.2
+   Compiling rustls-pki-types v1.15.1
+   Compiling untrusted v0.9.0
+   Compiling either v1.18.0
+   Compiling httparse v1.10.1
+   Compiling rustix v1.1.5
+   Compiling reborrow v0.5.5
+   Compiling rustls v0.23.45
+   Compiling raw-cpuid v11.6.0
+   Compiling num-traits v0.2.19
+   Compiling log v0.4.34
+   Compiling pulp v0.22.3
+   Compiling itoa v1.0.18
+   Compiling bytes v1.12.1
+   Compiling crc32fast v1.5.2
+   Compiling linux-raw-sys v0.12.1
+   Compiling pulp-wasm-simd-flag v0.1.1
+   Compiling subtle v2.6.1
+   Compiling anyhow v1.0.104
+   Compiling simd-adler32 v0.3.10
+   Compiling adler2 v2.0.1
+   Compiling base64 v0.23.1
+   Compiling once_cell v1.21.4
+   Compiling dyn-stack-macros v0.1.3
+   Compiling miniz_oxide v0.9.1
+   Compiling syn v2.0.119
+   Compiling syn v3.0.6
+   Compiling dyn-stack v0.13.2
+   Compiling webpki-roots v1.0.9
+   Compiling http v1.5.0
+   Compiling percent-encoding v2.3.2
+   Compiling option-ext v0.2.0
+   Compiling utf8-zero v0.8.1
+   Compiling num-complex v0.4.6
+   Compiling seq-macro v0.3.6
+   Compiling getrandom v0.2.17
+   Compiling filetime v0.2.29
+   Compiling dirs-sys v0.5.0
+   Compiling flate2 v1.1.10
+   Compiling syn v1.0.109
+   Compiling thiserror v1.0.69
+   Compiling rayon v1.12.0
+   Compiling dirs v6.0.0
+   Compiling pkg-config v0.3.34
+   Compiling nano-gemm-core v0.2.1
+   Compiling crossbeam-channel v0.5.17
+   Compiling crossbeam-queue v0.3.14
+   Compiling nano-gemm-c64 v0.2.1
+   Compiling nano-gemm-f32 v0.2.1
+   Compiling nano-gemm-c32 v0.2.1
+   Compiling ring v0.17.14
+   Compiling ureq-proto v0.6.4
+   Compiling nano-gemm-f64 v0.2.1
+   Compiling defer v0.2.1
+   Compiling atomic-wait v1.1.0
+   Compiling strided-traits v0.19.0
+   Compiling num_cpus v1.17.0
+   Compiling crossbeam v0.8.5
+   Compiling equator-macro v0.6.0
+   Compiling xattr v1.6.1
+   Compiling tar v0.4.46
+   Compiling generativity v1.2.1
+   Compiling tinyvec v1.13.3
+   Compiling equator v0.6.0
+   Compiling blas-src v0.14.0
+   Compiling lapack-sys v0.15.0
+   Compiling tlinalg-blas v0.9.0 (<slot>/tlinalg-rs-a/crates/tlinalg-blas)
+   Compiling t4a-cost v0.1.0
+   Compiling lapack v0.20.0
+   Compiling cblas-sys v0.1.4
+   Compiling tlinalg-bench v0.4.3 (<slot>/tlinalg-rs-a/crates/tlinalg-bench)
+   Compiling thiserror-impl v2.0.21
+   Compiling thiserror-impl v1.0.69
+   Compiling equator-macro v0.4.2
+   Compiling equator-macro v0.2.1
+   Compiling equator v0.2.2
+   Compiling equator v0.4.2
+   Compiling interpol v0.2.1
+   Compiling spindle v0.2.6
+   Compiling threadteam v0.7.4
+   Compiling strided-view v0.19.0
+   Compiling t4a-private-gemm-x86 v0.1.34
+   Compiling tlinalg-testkit v0.4.3 (<slot>/tlinalg-rs-a/crates/tlinalg-testkit)
+   Compiling t4a-gemm-common v0.21.0
+   Compiling qd v0.8.0
+   Compiling colmat-traits v0.26.0 (<slot>/colmat-0.37.1/faer-traits)
+   Compiling t4a-gemm-c32 v0.21.0
+   Compiling t4a-gemm-c64 v0.21.0
+   Compiling t4a-gemm-f32 v0.21.0
+   Compiling t4a-gemm-f64 v0.21.0
+   Compiling rustls-webpki v0.103.15
+   Compiling t4a-gemm v0.21.0
+   Compiling nano-gemm v0.2.2
+   Compiling colmat v0.37.1 (<slot>/colmat-0.37.1/faer)
+warning: unused import: `crate::prelude::*`
+ --> <slot>/colmat-0.37.1/faer/src/io.rs:1:5
+  |
+1 | use crate::prelude::*;
+  |     ^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling ureq v3.4.2
+   Compiling openblas-build v0.10.16
+   Compiling openblas-src v0.10.16
+warning: fields `re` and `im` are never read
+  --> <slot>/colmat-0.37.1/faer/src/stats/mod.rs:19:2
+   |
+18 | pub struct ComplexDistribution<Re, Im = Re> {
+   |            ------------------- fields in this struct
+19 |     re: Re,
+   |     ^^
+20 |     im: Im,
+   |     ^^
+   |
+   = note: `ComplexDistribution` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+slurmstepd-EVO-X2: error: *** JOB 10638 ON EVO-X2 CANCELLED AT 2027-01-01T04:11:40 DUE TO TIME LIMIT ***

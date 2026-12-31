@@ -1,0 +1,28 @@
+{
+  "step": "p410.2",
+  "host": "EVO-X2",
+  "nproc": 16,
+  "profile": "evo2-zen5-16c-smt-off",
+  "arms": {
+    "a": {
+      "tlinalg": "5076ababa459e035bd5e35bde6c07a1ae0c6f977",
+      "colmat": "fa6c7ab7f8457c4b8d12056ae8f51ac0b6e22496",
+      "colmat_version": "0.37.1"
+    },
+    "b": {
+      "tlinalg": "08799fcc4eb596b53044b76cc893954756ed54a2",
+      "colmat": "f2080915623229efbdf1f675f59270ed54d3441a",
+      "colmat_version": "0.37.0"
+    }
+  },
+  "upstream_faer": "0539947ffb757a739d7e703a7d2fa0c792a909c1",
+  "harness_fbench": "0a2ce8f9a4b24de0b2d2311f3b842d6129b9c4e1",
+  "harness_tlbench": "339e80b8841042463b4876c3ffdcf0bb6d5c1d3b",
+  "toolkit": "4d1ddd57e37a5748c0761515bbd9e92e73308748",
+  "cells": [
+    "householder-scaling/householder_factor/4096x256/c64/-/1",
+    "householder-scaling/householder_factor/512x64/c64/-/1"
+  ],
+  "schedule": "ABBA x3 rounds (seeds 1-6), 12 measurements per cell, 6 links per arm",
+  "args": "--aa 2 --reps 5 --prime-ms 1250 --no-publish --allow-local-commits"
+}
