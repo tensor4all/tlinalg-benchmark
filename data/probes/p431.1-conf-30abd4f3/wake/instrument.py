@@ -4,9 +4,10 @@
 Usage: python3 instrument.py <src/threadteam-ARM> [--proto]
 
 Adds src/wake_log.rs (copy from this directory), `pub mod wake_log;` in
-lib.rs, and the wake_send / member_start hooks in awake.rs.  Timing code of
-existing sections is unchanged; the hook does one relaxed atomic load when no
-capture is armed.
+lib.rs, a `wake_seq` field in `Section` (assigned only while a capture is
+armed), and the begin_publish / wake_send / member_start hooks in awake.rs.
+Timing code of existing sections is unchanged; the hook does one relaxed
+atomic load when no capture is armed.
 """
 import pathlib
 import shutil
@@ -51,6 +52,23 @@ new = "        self.publish_to(section, group.start + 1..group.end, head);"
 assert old in s, "publish_group"
 s = s.replace(old, new, 1)
 
+idx = s.index("pub(crate) struct Section")
+sub = s[idx:]
+old = "    fanout: usize,\n"
+assert old in sub
+sub = sub.replace(old, "    fanout: usize,\n    /// p431.1 wake capture sequence (0 when no capture is armed).\n    wake_seq: u64,\n", 1)
+s = s[:idx] + sub
+old = "            fanout,\n            done:"
+new = """            fanout,
+            wake_seq: if crate::wake_log::active() {
+                crate::wake_log::next_seq()
+            } else {
+                0
+            },
+            done:"""
+assert old in s, "init"
+s = s.replace(old, new, 1)
+
 pin_expr = "false" if proto else "section.pin"
 old = """    fn publish_to(&self, section: &Section, positions: impl Iterator<Item = usize> + Clone) {
         let ptr = (section as *const Section).cast_mut();
@@ -75,7 +93,7 @@ new = f"""    fn publish_to(
     ) {{
         let ptr = (section as *const Section).cast_mut();
         crate::wake_log::begin_publish(
-            ptr as usize,
+            section.wake_seq,
             section.dispatched,
             section.fanout,
             {pin_expr},
@@ -93,7 +111,7 @@ new = f"""    fn publish_to(
             let slot = section.slot(pos);
             let s = &self.slots[slot];
             let parked = s.park.parked_hint();
-            crate::wake_log::wake_send(ptr as usize, slot, sender, parked);
+            crate::wake_log::wake_send(section.wake_seq, slot, sender, parked);
             s.park.wake();
         }}
     }}"""
@@ -104,7 +122,7 @@ if proto:
     old = """                    let bound = !slot.saved.is_away() || aw.resume_member(id);
                     unsafe { Section::execute_member(aw, id, ptr, arg, bound) };"""
     new = """                    let bound = !slot.saved.is_away() || aw.resume_member(id);
-                    crate::wake_log::member_start(ptr as usize, id);
+                    crate::wake_log::member_start(unsafe { (*ptr).wake_seq }, id);
                     unsafe { Section::execute_member(aw, id, ptr, arg, bound) };"""
 else:
     old = """                    trace!(aw, Some(id), SectionBegin);
@@ -112,7 +130,7 @@ else:
                     // after the last decrement does not touch the section.
                     unsafe { Section::execute_member(aw, ptr, arg) };"""
     new = """                    trace!(aw, Some(id), SectionBegin);
-                    crate::wake_log::member_start(ptr as usize, id);
+                    crate::wake_log::member_start(unsafe { (*ptr).wake_seq }, id);
                     // SAFETY: as above; `aw` outlives this loop, so the wake
                     // after the last decrement does not touch the section.
                     unsafe { Section::execute_member(aw, ptr, arg) };"""

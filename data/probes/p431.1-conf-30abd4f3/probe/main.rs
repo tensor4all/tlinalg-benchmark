@@ -698,80 +698,102 @@ fn wake_cell(ctx: &Ctx, width: usize, gap_ms: u64, launches: usize) {
         let us = t.elapsed().as_nanos() as f64 / 1000.0;
         let leader_cpu_after = cpu();
         wake_log::disarm();
-        let (meta, recs) = wake_log::snapshot();
+        let secs = wake_log::snapshot();
 
-        // Wake send order and first-work order, by timestamp.
-        let mut by_wake: Vec<usize> = (0..recs.len()).filter(|&i| recs[i].wake_ts > 0).collect();
-        by_wake.sort_by_key(|&i| recs[i].wake_ts);
-        let mut wake_order = vec![0usize; recs.len()];
-        for (rank, &i) in by_wake.iter().enumerate() {
-            wake_order[i] = rank + 1;
-        }
-        let mut by_work: Vec<usize> = (0..recs.len()).filter(|&i| recs[i].work_ts > 0).collect();
-        by_work.sort_by_key(|&i| recs[i].work_ts);
-        let mut work_order = vec![0usize; recs.len()];
-        for (rank, &i) in by_work.iter().enumerate() {
-            work_order[i] = rank + 1;
-        }
-
-        let mut parked_n = 0usize;
-        let mut max_latency = 0u64;
-        for (i, r) in recs.iter().enumerate() {
-            if r.wake_parked {
-                parked_n += 1;
+        let mut first_max_latency = 0u64;
+        let mut full_max_latency = 0u64;
+        let mut first_info = String::from("-");
+        let mut full_info = String::from("-");
+        let full_dispatched = width.saturating_sub(1);
+        for (sec_order, sec) in secs.iter().enumerate() {
+            // Wake send order and first-work order within this section.
+            let mut by_wake: Vec<usize> =
+                (0..sec.slots.len()).filter(|&i| sec.slots[i].wake_ts > 0).collect();
+            by_wake.sort_by_key(|&i| sec.slots[i].wake_ts);
+            let mut wake_order = vec![0usize; sec.slots.len()];
+            for (rank, &i) in by_wake.iter().enumerate() {
+                wake_order[i] = rank + 1;
             }
-            let latency = if r.work_ts > r.wake_ts {
-                r.work_ts - r.wake_ts
-            } else {
-                0
-            };
-            max_latency = max_latency.max(latency);
-            let sender = if r.wake_sender == wake_log::LEADER {
-                "leader".to_string()
-            } else {
-                r.wake_sender.to_string()
-            };
-            let extra = format!(
-                "slot={};sender={sender};wake_cpu={};work_cpu={};parked={};wake_order={};work_order={};wake_ts_ns={};work_ts_ns={};latency_ns={};leader_cpu_before={leader_cpu_before};leader_cpu_after={leader_cpu_after};launch_us={us:.3};sec_dispatched={};sec_fanout={};sec_pin={};sec_publishes={}",
-                r.slot,
-                r.wake_cpu,
-                r.work_cpu,
-                u8::from(r.wake_parked),
-                wake_order[i],
-                work_order[i],
-                r.wake_ts,
-                r.work_ts,
-                latency,
-                meta.dispatched,
-                meta.fanout,
-                u8::from(meta.pin),
-                meta.publishes,
+            let mut by_work: Vec<usize> =
+                (0..sec.slots.len()).filter(|&i| sec.slots[i].work_ts > 0).collect();
+            by_work.sort_by_key(|&i| sec.slots[i].work_ts);
+            let mut work_order = vec![0usize; sec.slots.len()];
+            for (rank, &i) in by_work.iter().enumerate() {
+                work_order[i] = rank + 1;
+            }
+            let mut parked_n = 0usize;
+            let mut max_latency = 0u64;
+            for (i, r) in sec.slots.iter().enumerate() {
+                if r.wake_parked {
+                    parked_n += 1;
+                }
+                let latency = if r.work_ts > r.wake_ts {
+                    r.work_ts - r.wake_ts
+                } else {
+                    0
+                };
+                max_latency = max_latency.max(latency);
+                let sender = if r.wake_sender == wake_log::LEADER {
+                    "leader".to_string()
+                } else {
+                    r.wake_sender.to_string()
+                };
+                let extra = format!(
+                    "sec_order={sec_order};sec_seq={};slot={};sender={sender};wake_cpu={};work_cpu={};parked={};wake_order={};work_order={};wake_ts_ns={};work_ts_ns={};latency_ns={};leader_cpu_before={leader_cpu_before};leader_cpu_after={leader_cpu_after};launch_us={us:.3};sec_dispatched={};sec_fanout={};sec_pin={};sec_publishes={}",
+                    sec.seq,
+                    r.slot,
+                    r.wake_cpu,
+                    r.work_cpu,
+                    u8::from(r.wake_parked),
+                    wake_order[i],
+                    work_order[i],
+                    r.wake_ts,
+                    r.work_ts,
+                    latency,
+                    sec.dispatched,
+                    sec.fanout,
+                    u8::from(sec.pin),
+                    sec.publishes,
+                );
+                emit(
+                    ctx,
+                    "wake",
+                    "event",
+                    width,
+                    &variant,
+                    launches,
+                    Some(idx),
+                    latency as f64,
+                    "ns",
+                    None,
+                    None,
+                    None,
+                    None,
+                    Some(0),
+                    &extra,
+                );
+            }
+            let info = format!(
+                "sec_order={sec_order};seq={};dispatched={};fanout={};pin={};publishes={};slots={};parked={parked_n};max_latency_ns={max_latency}",
+                sec.seq,
+                sec.dispatched,
+                sec.fanout,
+                u8::from(sec.pin),
+                sec.publishes,
+                sec.slots.len(),
             );
-            emit(
-                ctx,
-                "wake",
-                "event",
-                width,
-                &variant,
-                launches,
-                Some(idx),
-                latency as f64,
-                "ns",
-                None,
-                None,
-                None,
-                None,
-                Some(0),
-                &extra,
-            );
+            if sec_order == 0 {
+                first_max_latency = max_latency;
+                first_info = info.clone();
+            }
+            if full_info == "-" && sec.dispatched == full_dispatched {
+                full_max_latency = max_latency;
+                full_info = info;
+            }
         }
         let extra = format!(
-            "leader_cpu_before={leader_cpu_before};leader_cpu_after={leader_cpu_after};sec_dispatched={};sec_fanout={};sec_pin={};sec_publishes={};slots={};parked={parked_n};max_latency_ns={max_latency}",
-            meta.dispatched,
-            meta.fanout,
-            u8::from(meta.pin),
-            meta.publishes,
-            recs.len(),
+            "leader_cpu_before={leader_cpu_before};leader_cpu_after={leader_cpu_after};sections={};first_max_latency_ns={first_max_latency};full_max_latency_ns={full_max_latency};first[{first_info}];full[{full_info}]",
+            secs.len(),
         );
         emit(
             ctx,
