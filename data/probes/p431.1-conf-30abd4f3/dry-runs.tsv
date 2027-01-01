@@ -1,0 +1,2 @@
+step	cell_id	dependency	status	message
+A-p431.1-conf-build	A-p431.1-conf-build	-	PASS	sbatch: Job 10828 to start at 2027-01-01T20:09:15 using 16 processors on nodes EVO-X2 in partition perf
