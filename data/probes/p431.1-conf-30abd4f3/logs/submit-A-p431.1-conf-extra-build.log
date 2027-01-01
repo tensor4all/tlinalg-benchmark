@@ -1,0 +1,5 @@
+$ sbatch --parsable -p perf -N 1 -n 1 -c 16 --exclusive --mem=29000M --nice=13000 --time=00:30:00 --chdir=~/work/p431.1-conf-30abd4f3 --job-name=A-p431.1-conf-extra-build --output=~/work/p431.1-conf-30abd4f3/logs/%j.out --error=~/work/p431.1-conf-30abd4f3/logs/%j.err --dependency=afterany:10830 ~/work/p431.1-conf-30abd4f3/scripts/build.sbatch build
+rc=0
+10837
+
+

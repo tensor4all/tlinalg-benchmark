@@ -1,0 +1,5 @@
+$ sbatch --parsable -p perf -N 1 -n 1 -c 16 --exclusive --mem=29000M --nice=11500 --time=00:15:00 --chdir=~/work/p431.1-conf-30abd4f3 --job-name=A-p431.1-conf-extra --output=~/work/p431.1-conf-30abd4f3/logs/%j.out --error=~/work/p431.1-conf-30abd4f3/logs/%j.err --dependency=afterok:10837,afterany:10830 ~/work/p431.1-conf-30abd4f3/scripts/cell.sbatch extra
+rc=0
+10838
+
+

@@ -249,6 +249,58 @@ Observations (numbers only, no verdict):
   (including `later`) is preceded by the configured gap, so the first/later
   field is the probe's launch index, not an un-gapped warm call.
 
+### Extra cell results (job 10838)
+
+QR gap 0 ms (same `first` = `index == 0`, `later` = `index >= 1`; 3 ABBA
+rounds plus one C reference run):
+
+| T | phase | n_A | A med (us) | A p5 | A p95 | n_B | B med (us) | B p5 | B p95 | B/A | C med (us) | C/A | rounds B/A |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 8 | first | 6 | 689.908 | 683.361 | 696.316 | 6 | 687.014 | 678.087 | 695.770 | 0.9958 | 678.469 | 0.9834 | r1:0.9947,r2:0.9893,r3:1.0036 |
+| 8 | later | 144 | 640.690 | 633.708 | 657.414 | 144 | 638.860 | 630.983 | 654.445 | 0.9971 | 636.590 | 0.9936 | r1:1.0008,r2:0.9921,r3:0.9974 |
+| 16 | first | 6 | 766.741 | 759.466 | 771.441 | 6 | 754.472 | 747.934 | 770.696 | 0.9840 | 771.096 | 1.0057 | r1:0.9850,r2:0.9840,r3:0.9943 |
+| 16 | later | 144 | 724.573 | 716.290 | 736.510 | 144 | 716.938 | 707.701 | 729.180 | 0.9895 | 722.757 | 0.9975 | r1:0.9859,r2:0.9930,r3:0.9828 |
+
+Broadcast kept and external cells at 8T (5 ABBA rounds; n_A = n_B = 10 run
+medians, n_C = 1; min–max is the spread across the 10 arm-run medians):
+
+| cell | variant | n/run | A med (ns) | A min–max (ns) | B med (ns) | B min–max (ns) | B/A | C med (ns) | C/A | rounds B/A |
+|---|---|---:|---:|---|---:|---|---:|---:|---:|---|
+| broadcast | kept | 200 | 4469.760 | 4106.920–8308.890 | 4643.577 | 4136.070–8398.735 | 1.0389 | 4567.710 | 1.0219 | r1:0.9764,r2:1.3383,r3:1.0337,r4:0.6038,r5:1.0219 |
+| external | external_only | 200 | 2414.075 | 2316.930–2703.515 | 3356.870 | 3173.100–3468.590 | 1.3905 | 2646.765 | 1.0964 | r1:1.3141,r2:1.3855,r3:1.3912,r4:1.4388,r5:1.2513 |
+| external | external_sleep_fork | 21 | 2295957.150 | 1318992.700–3510858.100 | 1053265.550 | 559717.500–1872286.400 | 0.4587 | 276917.300 | 0.1206 | r1:0.4968,r2:0.4471,r3:0.4526,r4:0.4559,r5:0.5270 |
+
+sched_setaffinity calls per operation (one strace pass per arm):
+
+| op | ops | A calls/op (total) | B calls/op (total) | C calls/op (total) | B/A |
+|---|---:|---:|---:|---:|---:|
+| broadcast_kept | 100 | 0.000 (0) | 0.000 (0) | 0.000 (0) | - |
+| external_only | 100 | 0.160 (16) | 12.000 (1200) | 0.160 (16) | 75.0000 |
+| external_sleep_fork | 33 | 2.485 (82) | 14.485 (478) | 2.485 (82) | 5.8293 |
+
+Extra-cell observations (numbers only, no verdict):
+
+- QR gap 0 ms (back-to-back launches): B/A is 0.9958/0.9971 at 8T and
+  0.9840/0.9895 at 16T on `first`/`later`; C/A is 0.9834–1.0057. No B
+  regression at gap 0.
+- `broadcast` `kept`: B/A 1.0389, with wide per-round spread (0.6038–1.3383)
+  and run spread A 4106.9–8308.9 ns, B 4136.1–8398.7 ns; C/A 1.0219. All
+  three arms make 0 sched_setaffinity calls for 100 ops.
+- `external_only`: B/A 1.3905 (A 2414.1 → B 3356.9 ns, C 2646.8 ns), stable
+  across rounds (1.2513–1.4388). Affinity calls: B 12.000 calls/op (1,200
+  calls over 100 ops) vs A/C 0.160 calls/op (16 calls over 100 ops), B/A
+  75×.
+- `external_sleep_fork`: this run gives B/A 0.4587 (A 2296.0 → B 1053.3 us,
+  C 276.9 us; rounds 0.4471–0.5270), with very wide spread (A 1319.0–3510.9
+  us, B 559.7–1872.3 us). The direction differs from the p431.1 rows probe
+  (A 556.3, B 844.8 us, B/A 1.5185), so this cell did not reproduce that
+  direction and remains noisy. Affinity calls: B 14.485 calls/op (478 calls
+  over 33 ops) vs A/C 2.485 calls/op (82 calls over 33 ops), the same totals
+  as the p431.1 `external` count-strace row. As stated above, the probe has
+  no stage timestamps, so the time cannot be split into the restore/pin
+  sched_setaffinity calls versus sleep/wake; only the call counts and the
+  total are available.
+
 ## Harvest
 
 Harvested on evo2 from `~/work/p431.1-conf-30abd4f3` with:
@@ -257,9 +309,12 @@ Harvested on evo2 from `~/work/p431.1-conf-30abd4f3` with:
 cd ~/work/p431.1-conf-30abd4f3 && python3 scripts/harvest.py
 ```
 
-For the QR cells this produced `rows.tsv` (2,028 raw launch rows),
-`summary.tsv`/`summary.md` (12 summary rows), `rounds.tsv` (36 round rows);
-host `EVO-X2`, nproc 16, median mhz 2959.0 (p5 2941.7, p95 2977.5, n 2028).
+For both cells this produced `rows.tsv` (2,776 raw launch rows),
+`summary.tsv`/`summary.md` (16 summary rows: the 12 QR gap 1/5/20 rows plus
+4 QR gap 0 rows), `rounds.tsv` (48 round rows), `summary-extra.tsv`/
+`summary-extra.md` (6 extra summary rows) and `rounds-extra.tsv` (15 round
+rows); host `EVO-X2`, nproc 16, median mhz 2959.9 (p5 2942.6, p95 2976.5,
+n 2776).
 `summary.tsv` has one row per `(cell, gap, first/later, threads)` with `n`,
 median, p5 and p95 for A, B and C plus `B_over_A`, `C_over_A` and per-round
 B/A ratios. The extended `harvest.py` also reads the extra cell
@@ -281,9 +336,13 @@ re-running the same harvest command reads it together with `qr256-gaps.tsv`.
 - `sync_and_submit.sh` — stage and submit from evo.
 - `probe/Cargo.toml.template`, `probe/main.rs` — probe crate template and
   source (p431.1-154 probe plus the two extra count operations).
-- `dry/`, `dry-runs.tsv`, `jobs.tsv`, `logs/` — dry-run, manifest with
-  states/start/end, and Slurm/cell/idle/power/submit logs (host absolute paths
-  replaced by `~/work/...`).
-- `rows.tsv`, `summary.tsv`, `summary.md`, `rounds.tsv`, `binaries.tsv` —
-  harvested rows, first/later summary, per-round rows, and built binary
-  revisions/sha256.
+- `dry/`, `dry-extra/`, `dry-runs.tsv`, `dry-runs-extra.tsv`, `jobs.tsv`,
+  `jobs-extra.tsv`, `logs/` — dry-run, manifest with states/start/end, and
+  Slurm/cell/idle/power/submit logs (host absolute paths replaced by
+  `~/work/...`).
+- `rows.tsv`, `summary.tsv`, `summary.md`, `rounds.tsv`,
+  `summary-extra.tsv`, `summary-extra.md`, `rounds-extra.tsv` — harvested
+  rows, first/later QR summary, per-round rows, and extra-cell timing/count
+  summary.
+- `binaries.tsv`, `binaries-extra.tsv` — built binary revisions/sha256 from
+  jobs 10829 and 10837 respectively.
