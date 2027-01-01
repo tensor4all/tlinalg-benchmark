@@ -85,6 +85,20 @@ run_case() {
     run_case_rounds "$label" "$ROUNDS" "$@"
 }
 
+# A/B only (no C reference), same ABBA shape.
+run_case_rounds_ab() {
+    local label=$1 rounds=$2
+    shift 2
+    local r
+    for r in $(seq 1 "$rounds"); do
+        idle_gate "$label-r$r"
+        run_arm_once a "r${r}s1a" "$@"
+        run_arm_once b "r${r}s2b" "$@"
+        run_arm_once b "r${r}s3b" "$@"
+        run_arm_once a "r${r}s4a" "$@"
+    done
+}
+
 case "$CELL" in
     qr256-gaps)
         run_case qr-w8-gap1 qr "$W_FULL" 1 "$LAUNCH_QR" full
@@ -122,6 +136,16 @@ case "$CELL" in
             python3 scripts/fsync.py "$OUT"
             echo "--- arm=$arm done end=$(date -Is) ---" | tee -a "$LOG"
         done
+        ;;
+    wake)
+        if [[ "$REH" == "1" ]]; then
+            run_case_rounds_ab wake-qr-w8-gap20 1 wake 8 20 2
+        else
+            run_case_rounds_ab wake-qr-w8-gap20 "$ROUNDS" wake 8 20 "$LAUNCH_QR"
+            run_case_rounds_ab wake-qr-w8-gap5 "$ROUNDS" wake 8 5 "$LAUNCH_QR"
+            run_case_rounds_ab wake-qr-w16-gap20 "$ROUNDS" wake 16 20 "$LAUNCH_QR"
+            run_case_rounds_ab wake-qr-w16-gap5 "$ROUNDS" wake 16 5 "$LAUNCH_QR"
+        fi
         ;;
     *)
         echo "ERROR: unknown cell $CELL" >&2

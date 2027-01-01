@@ -17,7 +17,7 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 use colmat::{Accum, Mat, Par};
-use threadteam::{Exec, Pool, Team};
+use threadteam::{wake_log, Exec, Pool, Team};
 
 struct Ctx {
     arm: String,
@@ -657,6 +657,144 @@ fn qr_cell(ctx: &Ctx, width: usize, gap_ms: u64, launches: usize, split8422: boo
 }
 
 // ---------------------------------------------------------------------------
+// Instrumented wake probe for the first section after a gap sleep.
+//
+// Same QR 256 work as qr_cell, but before each launch the probe arms the
+// threadteam wake_log hook.  The hook captures the first section published by
+// that launch: per-slot wake-send timestamp/CPU/sender and the member's first
+// work timestamp/CPU.  Rows use row="wake": kind="event" (one per slot) and
+// kind="launch" (one per launch).  The timing code of qr_cell is untouched.
+
+fn wake_cell(ctx: &Ctx, width: usize, gap_ms: u64, launches: usize) {
+    let _orig = affinity_mask();
+    let team = team(width);
+    let mats: Vec<Mat<f64>> = vec![Mat::from_fn(256, 256, |i, j| {
+        ((i * 7 + j * 13) % 19) as f64 * 0.25
+    })];
+    let gap = Duration::from_millis(gap_ms);
+    let variant = format!("n256_gap{gap_ms}");
+    // warm-up, same as qr_cell
+    {
+        let mut exec = team.exec(width);
+        exec.team(|t| {
+            let qr = mats[0].as_ref().qr(Par::Team(t));
+            black_box(&qr);
+        })
+        .unwrap();
+    }
+    for idx in 0..launches {
+        if gap_ms > 0 {
+            std::thread::sleep(gap);
+        }
+        let leader_cpu_before = cpu();
+        wake_log::arm();
+        let t = Instant::now();
+        let mut exec = team.exec(width);
+        exec.team(|t| {
+            let qr = mats[0].as_ref().qr(Par::Team(t));
+            black_box(&qr);
+        })
+        .unwrap();
+        let us = t.elapsed().as_nanos() as f64 / 1000.0;
+        let leader_cpu_after = cpu();
+        wake_log::disarm();
+        let (meta, recs) = wake_log::snapshot();
+
+        // Wake send order and first-work order, by timestamp.
+        let mut by_wake: Vec<usize> = (0..recs.len()).filter(|&i| recs[i].wake_ts > 0).collect();
+        by_wake.sort_by_key(|&i| recs[i].wake_ts);
+        let mut wake_order = vec![0usize; recs.len()];
+        for (rank, &i) in by_wake.iter().enumerate() {
+            wake_order[i] = rank + 1;
+        }
+        let mut by_work: Vec<usize> = (0..recs.len()).filter(|&i| recs[i].work_ts > 0).collect();
+        by_work.sort_by_key(|&i| recs[i].work_ts);
+        let mut work_order = vec![0usize; recs.len()];
+        for (rank, &i) in by_work.iter().enumerate() {
+            work_order[i] = rank + 1;
+        }
+
+        let mut parked_n = 0usize;
+        let mut max_latency = 0u64;
+        for (i, r) in recs.iter().enumerate() {
+            if r.wake_parked {
+                parked_n += 1;
+            }
+            let latency = if r.work_ts > r.wake_ts {
+                r.work_ts - r.wake_ts
+            } else {
+                0
+            };
+            max_latency = max_latency.max(latency);
+            let sender = if r.wake_sender == wake_log::LEADER {
+                "leader".to_string()
+            } else {
+                r.wake_sender.to_string()
+            };
+            let extra = format!(
+                "slot={};sender={sender};wake_cpu={};work_cpu={};parked={};wake_order={};work_order={};wake_ts_ns={};work_ts_ns={};latency_ns={};leader_cpu_before={leader_cpu_before};leader_cpu_after={leader_cpu_after};launch_us={us:.3};sec_dispatched={};sec_fanout={};sec_pin={};sec_publishes={}",
+                r.slot,
+                r.wake_cpu,
+                r.work_cpu,
+                u8::from(r.wake_parked),
+                wake_order[i],
+                work_order[i],
+                r.wake_ts,
+                r.work_ts,
+                latency,
+                meta.dispatched,
+                meta.fanout,
+                u8::from(meta.pin),
+                meta.publishes,
+            );
+            emit(
+                ctx,
+                "wake",
+                "event",
+                width,
+                &variant,
+                launches,
+                Some(idx),
+                latency as f64,
+                "ns",
+                None,
+                None,
+                None,
+                None,
+                Some(0),
+                &extra,
+            );
+        }
+        let extra = format!(
+            "leader_cpu_before={leader_cpu_before};leader_cpu_after={leader_cpu_after};sec_dispatched={};sec_fanout={};sec_pin={};sec_publishes={};slots={};parked={parked_n};max_latency_ns={max_latency}",
+            meta.dispatched,
+            meta.fanout,
+            u8::from(meta.pin),
+            meta.publishes,
+            recs.len(),
+        );
+        emit(
+            ctx,
+            "wake",
+            "launch",
+            width,
+            &variant,
+            launches,
+            Some(idx),
+            us,
+            "us",
+            None,
+            None,
+            None,
+            None,
+            Some(0),
+            &extra,
+        );
+    }
+    drop(team);
+}
+
+// ---------------------------------------------------------------------------
 // colmat GEMM / QR / SVD loop, fresh token and team scope per operation
 
 fn colmat_loop_cell(
@@ -1208,6 +1346,12 @@ fn main() {
             let launches = num(3, 25);
             let split8422 = sarg(4, "full") == "split8422";
             qr_cell(&ctx, width, gap, launches, split8422);
+        }
+        Some("wake") => {
+            let width = num(1, 8);
+            let gap = num(2, 20) as u64;
+            let launches = num(3, 25);
+            wake_cell(&ctx, width, gap, launches);
         }
         Some("colmat-loop") => {
             let threads = num(1, 8);
