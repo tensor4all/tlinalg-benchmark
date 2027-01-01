@@ -1,0 +1,7 @@
+$ sbatch --parsable -p perf -N 1 -n 1 -c 16 --exclusive --mem=29000M --nice=13000 --time=00:30:00 --chdir=~/work/p431.1-conf-30abd4f3 --job-name=A-p431.1-wake-build --output=~/work/p431.1-conf-30abd4f3/logs/%j.out --error=~/work/p431.1-conf-30abd4f3/logs/%j.err --test-only ~/work/p431.1-conf-30abd4f3/scripts/build.sbatch build
+rc=0
+--- stdout ---
+
+--- stderr ---
+sbatch: Job 10847 to start at 2027-01-01T21:59:19 using 16 processors on nodes EVO-X2 in partition perf
+

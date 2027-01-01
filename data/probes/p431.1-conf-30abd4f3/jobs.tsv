@@ -1,0 +1,5 @@
+step	cell_id	job_id	dependency	args	time_limit	nice	submitted_at	state	exit_code	started_at	ended_at
+A-p431.1-conf-build	A-p431.1-conf-build	10829	-	build	00:30:00	13000	2027-01-01T19:54:58	COMPLETED	0:0	2027-01-01T19:57:56+09:00	2027-01-01T20:00:35+09:00
+A-p431.1-conf-qr256-gaps	A-p431.1-conf-qr256-gaps	10830	afterok:10829	qr256-gaps	00:15:00	11500	2027-01-01T19:54:58	COMPLETED	0:0	2027-01-01T20:00:35+09:00	2027-01-01T20:02:11+09:00
+A-p431.1-conf-extra-build	A-p431.1-conf-extra-build	10837	afterany:10830	build	00:30:00	13000	2027-01-01T20:24:46	COMPLETED	0:0	2027-01-01T20:24:46+09:00	2027-01-01T20:27:26+09:00
+A-p431.1-conf-extra	A-p431.1-conf-extra	10838	afterok:10837,afterany:10830	extra	00:15:00	11500	2027-01-01T20:24:46	COMPLETED	0:0	2027-01-01T20:27:26+09:00	2027-01-01T20:29:16+09:00

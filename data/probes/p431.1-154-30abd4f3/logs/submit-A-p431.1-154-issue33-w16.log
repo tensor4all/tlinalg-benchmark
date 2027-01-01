@@ -1,0 +1,5 @@
+$ sbatch --parsable -p perf -N 1 -n 1 -c 16 --exclusive --mem=29000M --nice=11500 --time=00:15:00 --chdir=~/work/p431.1-154-30abd4f3 --job-name=A-p431.1-154-issue33-w16 --output=~/work/p431.1-154-30abd4f3/logs/%j.out --error=~/work/p431.1-154-30abd4f3/logs/%j.err --dependency=afterok:10792,afterany:10800 ~/work/p431.1-154-30abd4f3/scripts/cell.sbatch issue33-w16
+rc=0
+10801
+
+

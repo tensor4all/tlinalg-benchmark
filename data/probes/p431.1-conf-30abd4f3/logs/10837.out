@@ -1,0 +1,6 @@
+p431.1-conf build job=10837 host=EVO-X2 nproc=16 rustc=rustc 1.100.0 (0ef1bc386 2026-11-09) cargo=cargo 1.100.0 (3acc79c0c 2026-11-05)
+power check (build-before): ok online=0-15 boost=0 governors=['performance'] maxfreq_khz=3000000-3000000 ncpu=16
+built arm=a rev=7294fd08e38dab26550a93fb16a0b3babcc1497b sha256=457f69abc5e2b257cb961267fd521e995fc8699fa554201d2a13a902477095df
+built arm=b rev=30abd4f3c4cc482331fb029672fb7591d11e9d4e sha256=6f74f39d8c590947660418bfdda4892bff000cfb531c0c681c308c2a72e0e74c
+built arm=c rev=39c5970636c13d28d8250f6b2f3a9340935d3de1 sha256=25ba2604a91d8ab186a23335321bc1f1b26c4df8f67112c1375325d7490da7f5
+power check (build-after): ok online=0-15 boost=0 governors=['performance'] maxfreq_khz=3000000-3000000 ncpu=16

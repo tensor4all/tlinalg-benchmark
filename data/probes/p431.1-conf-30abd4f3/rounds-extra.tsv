@@ -1,0 +1,16 @@
+cell	row	kind	threads	variant	round	A	B	B_over_A	A_n	B_n
+extra	broadcast	summary	8	kept	1	4394.962	4291.190	0.9764	2	2
+extra	broadcast	summary	8	kept	2	6247.555	8361.013	1.3383	2	2
+extra	broadcast	summary	8	kept	3	4446.085	4595.833	1.0337	2	2
+extra	broadcast	summary	8	kept	4	7717.782	4659.705	0.6038	2	2
+extra	broadcast	summary	8	kept	5	4452.585	4549.880	1.0219	2	2
+extra	external	summary	8	external_only	1	2569.945	3377.095	1.3141	2	2
+extra	external	summary	8	external_only	2	2393.347	3315.923	1.3855	2	2
+extra	external	summary	8	external_only	3	2345.605	3263.097	1.3912	2	2
+extra	external	summary	8	external_only	4	2322.750	3342.017	1.4388	2	2
+extra	external	summary	8	external_only	5	2697.315	3375.148	1.2513	2	2
+extra	external	summary	8	external_sleep_fork	1	3217759.800	1598424.000	0.4968	2	2
+extra	external	summary	8	external_sleep_fork	2	2327872.700	1040893.950	0.4471	2	2
+extra	external	summary	8	external_sleep_fork	3	1914740.050	866688.900	0.4526	2	2
+extra	external	summary	8	external_sleep_fork	4	2201017.150	1003348.150	0.4559	2	2
+extra	external	summary	8	external_sleep_fork	5	1840600.350	970023.600	0.5270	2	2
