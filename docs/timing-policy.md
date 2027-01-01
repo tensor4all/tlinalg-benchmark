@@ -1,8 +1,10 @@
-# Timing policy, version 1
+# Timing policy, version 2
 
-Recorded in every `run.yaml` as `timing_policy`. A run carries the version in
-force when it was taken; do not compare ratios across versions, and do not use an
-earlier version's numbers to assess a later library revision.
+Recorded in every `run.yaml` as `timing_policy`; every manifest recorded under
+`data/results/` carries version 2. A run carries the version in force when it was
+taken; do not compare ratios across versions (a comparison needs both runs under
+the same policy), and do not use an earlier version's numbers to assess a later
+library revision.
 
 ## What is timed
 
