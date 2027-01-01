@@ -1111,6 +1111,20 @@ fn count_cell(threads: usize, what: &str, ops: usize) {
                 fork(team.exec(threads), threads);
             }
         }
+        "external_only" => {
+            let team = team(threads);
+            for _ in 0..ops {
+                team.exec(threads).external(|_| {});
+            }
+        }
+        "external_sleep_fork" => {
+            let team = team(threads);
+            for _ in 0..ops {
+                team.exec(threads)
+                    .external(|_| std::thread::sleep(Duration::from_micros(200)));
+                fork(team.exec(threads), threads);
+            }
+        }
         other => panic!("unknown count op {other}"),
     }
 }

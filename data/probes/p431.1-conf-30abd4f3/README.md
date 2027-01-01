@@ -20,8 +20,10 @@ evo2 build job verifies `src/*/REV` and rebuilds the three binaries.
 The probe crate is `tt154-probe` with colmat `=0.37.2`
 (`default-features = false`, `features = ["std", "threadteam"]`) and
 `[patch.crates-io] threadteam` pointed at the arm's source tree. Source is the
-existing `data/probes/p431.1-154-30abd4f3/probe/src/main.rs` (copied unchanged
-into the campaign folder as `probe/main.rs`).
+existing `data/probes/p431.1-154-30abd4f3/probe/src/main.rs` plus two
+sched_setaffinity count operations (`external_only`, `external_sleep_fork`)
+added for the extra cell below (`probe/main.rs`, copied into the three build
+crates). The timing code paths are unchanged from the p431.1 probe.
 
 ## First vs later: existing probe field, no new definition
 
@@ -40,6 +42,69 @@ each launch as a `raw` row with `index = 0..24`.
 `scripts/harvest.py` groups raw rows by `(gap, phase, threads)` with
 `phase = first` for `index == 0` and `phase = later` for `index >= 1`, and
 pools the three ABBA rounds plus the C reference run.
+
+## Extra cell `A-p431.1-conf-extra` (owner item 1)
+
+Added in the same campaign folder and run by one additional class-A cell job
+`A-p431.1-conf-extra` on evo2 after the QR gap confirmation (`afterany:10830`).
+Because the probe gained the `external_only` / `external_sleep_fork` count
+operations, a new build job `A-p431.1-conf-extra-build` (`afterany:10830`)
+rebuilds the three binaries from the same three revisions; the extra cell
+depends `afterok:<extra-build>,afterany:10830`. Nice = `10000 + 100 × minutes`
+(build 30 min → 13000, cell 15 min → 11500); total 45 min ≤ 60 min.
+
+Cells in `scripts/cell.sbatch extra` (all at 8T unless noted):
+
+- **QR gap 0 ms:** the same `qr` probe with `gap_ms = 0` at 8T and 16T (full),
+  3 ABBA rounds plus one C reference run, `LAUNCH_QR = 25`. The probe sleeps
+  `gap_ms` before every launch when `gap_ms > 0`, so gap 0 runs launches
+  back-to-back. `first` / `later` are the same fields as above: `first` =
+  `index == 0`, `later` = `index >= 1`.
+- **broadcast kept:** `broadcast 8 kept` (a kept `Exec` token from a plain
+  pool), 5 ABBA rounds (10 arm runs per arm) plus one C reference run, with
+  the probe's own 201 samples × 200 calls per run. (p431.1 had 3 ABBA rounds;
+  the extra cell uses 5 because the cell is cheap.)
+- **external_only:** `external 8 external_only`, 5 ABBA rounds plus C.
+- **external_sleep_fork:** `external 8 external_sleep_fork`
+  (`external(|_| sleep(200 µs))` followed by `fork`), 5 ABBA rounds plus C.
+- **count-strace:** `strace -f -c -e trace=sched_setaffinity` on `count 8` for
+  `broadcast_kept` (100 ops), `external_only` (100 ops) and
+  `external_sleep_fork` (33 ops), once per arm a/b/c; `scripts/strace_row.py`
+  records the call count and `harvest.py` reports calls/op.
+
+### Affinity-call split of `external_sleep_fork`
+
+The probe has **no stage timestamps** inside `external_sleep_fork`: it times
+one closure `team.exec(threads).external(|_| sleep(200 µs))` followed by
+`team.exec(threads).fork(...)` with `time_fn_k` and emits only the per-run
+summary statistics (median/p05/p95/min/max). Therefore this campaign reports
+(a) the total per-call time from the probe and (b) the `sched_setaffinity`
+call count per operation from `strace`. It **cannot** split the total (the
+845 µs row from p431.1) into the time spent inside the restore/pin
+`sched_setaffinity` calls versus the 200 µs sleep and wake/dispatch overhead;
+what could not be split is the syscall time against the sleep/wake time and
+the per-thread vs leader contributions. The count evidence is in
+`summary-extra.tsv` (calls/op); the p431.1 count-strace row for `external`
+was A 82 / B 478 calls over 33 ops (including team setup).
+
+Code-reading note (not a measurement) on whether the restore could wait until
+the next team section, from `src/threadteam-proto/src/{exec,pin,awake}.rs` vs
+`src/threadteam-main/src/{exec,pin,awake}.rs`:
+
+- In arm B (`30abd4f3`), `Exec::external` on a team token lends the reserved
+  members (`LendGuard`); each member's `SavedMask::lend` widens the member back
+  to its saved mask (one `sched_setaffinity` per member) so the foreign work
+  can use all CPUs, and at `LentEnd` `member_loop` calls `resume_member` →
+  `SavedMask::resume` immediately to pin the member back on its team CPU
+  before it waits for or runs a team section.
+- In arm A (`main`), the members also restore their own mask when lent, but
+  the member loop does not re-pin at `LentEnd`; the doc on `Exec::external`
+  says both re-pin at the next pin section, i.e. at the next root team scope.
+- Thus the pre-external widen (restore of the caller's/team's wide mask) is
+  needed before the external call; the post-external re-pin (restore to the
+  team's one-CPU placement) **could wait until the next team section** — arm A
+  already defers it that way, while arm B pays it eagerly at the end of every
+  `external` call.
 
 ## Host, cells and method
 
@@ -72,6 +137,18 @@ no idle gate and no power check. All six cases ran to the record file
 `~/work/p431.1-conf-30abd4f3/rehearsal/cells/qr256-gaps.tsv` (90 rows), and
 `harvest.py` produced 12 summary rows (6 cases × first/later), exercising both
 phases. Rehearsal numbers are not results.
+
+Extra cell rehearsal on evo (2027-01-01T20:24 JST, slot affinity CPUs 4-11,
+`nproc` 8, boost on): rebuilt the three binaries in slot scratch with the
+extra count operations (sha256 a `291d0fae…`, b `d46158f4…`, c `f3753e30…`) and
+ran `SLURM_SUBMIT_DIR=$PWD P431_REHEARSE=1 bash scripts/cell.sbatch extra` in
+`~/work/p431.1-conf-30abd4f3/rehearsal-extra/`. All cells (QR gap 0 at 4T/16T,
+broadcast kept, external_only, external_sleep_fork, count-strace for
+broadcast_kept / external_only / external_sleep_fork) ran to
+`rehearsal-extra/cells/extra.tsv` (54 rows); the extended `harvest.py`
+produced 16 QR summary rows (12 from the copied `qr256-gaps` rehearsal cell +
+4 gap-0 rows) and 6 extra summary rows (3 timing + 3 count), exercising the
+extra path. Rehearsal numbers are not results.
 
 ## Work folders and submit
 
@@ -107,6 +184,20 @@ The build job rebuilt all three arms on `EVO-X2` (sha256 a
 checks before/after both jobs passed (online 0-15, boost 0, governor
 `performance`, 16 CPUs). The cell ran all 6 cases with the idle gate passing
 on every attempt.
+
+### Extra job chain (submitted 2027-01-01T20:24 JST)
+
+| Job | Name | Dependency | Time limit | Nice | Submitted (JST) |
+|---:|---|---|---|---:|---|
+| 10837 | `A-p431.1-conf-extra-build` | `afterany:10830` | 00:30:00 | 13000 | 2027-01-01T20:24 |
+| 10838 | `A-p431.1-conf-extra` | `afterok:10837,afterany:10830` | 00:15:00 | 11500 | 2027-01-01T20:24 |
+
+Dry run (`scripts/submit_extra.py dry`, `sbatch --test-only` for both jobs):
+PASS (predicted jobs 10835/10836 to start 2027-01-01T20:24:43 on `EVO-X2`).
+The single `squeue -w EVO-X2` check right after submit showed 10837
+`RUNNING` on `EVO-X2` (0:02) and 10838 pending; 10837's log showed the power
+check `ok` (online 0-15, boost 0, governor `performance`) and cargo compiling
+the three arms. Expected end: build ~20:27 JST, extra cell ~20:30 JST.
 
 ## Results
 
@@ -153,22 +244,28 @@ Harvested on evo2 from `~/work/p431.1-conf-30abd4f3` with:
 cd ~/work/p431.1-conf-30abd4f3 && python3 scripts/harvest.py
 ```
 
-Produced `rows.tsv` (2,028 raw launch rows), `summary.tsv`/`summary.md`
-(12 summary rows), `rounds.tsv` (36 round rows); host `EVO-X2`, nproc 16,
-median mhz 2959.0 (p5 2941.7, p95 2977.5, n 2028). `summary.tsv` has one row
-per `(gap, first/later, threads)` with `n`, median, p5 and p95 for A, B and C
-plus `B_over_A`, `C_over_A` and per-round B/A ratios.
+For the QR cells this produced `rows.tsv` (2,028 raw launch rows),
+`summary.tsv`/`summary.md` (12 summary rows), `rounds.tsv` (36 round rows);
+host `EVO-X2`, nproc 16, median mhz 2959.0 (p5 2941.7, p95 2977.5, n 2028).
+`summary.tsv` has one row per `(cell, gap, first/later, threads)` with `n`,
+median, p5 and p95 for A, B and C plus `B_over_A`, `C_over_A` and per-round
+B/A ratios. The extended `harvest.py` also reads the extra cell
+(`cells/extra.tsv`) and writes `summary-extra.tsv`/`summary-extra.md` (run
+medians and spread min/max/p5/p95 across ABBA runs for broadcast kept,
+external_only and external_sleep_fork, plus sched_setaffinity calls/op) and
+`rounds-extra.tsv`; QR gap 0 rows appear in `summary.tsv` with cell `extra`.
 
 ## Files
 
 - `scripts/build.sbatch`, `scripts/cell.sbatch`, `scripts/submit.py` — evo2
   Slurm build + cell submission.
 - `scripts/harvest.py`, `scripts/idle.py`, `scripts/power.py`,
-  `scripts/fsync.py` — harvest/first-later summary, idle gate, power check,
-  fsync helper.
+  `scripts/fsync.py`, `scripts/strace_row.py` — harvest/first-later and extra
+  summary, idle gate, power check, fsync and strace count parser.
+- `scripts/submit_extra.py` — dry-run and submit the extra build + cell chain.
 - `sync_and_submit.sh` — stage and submit from evo.
 - `probe/Cargo.toml.template`, `probe/main.rs` — probe crate template and
-  source (identical to `p431.1-154-30abd4f3`).
+  source (p431.1-154 probe plus the two extra count operations).
 - `dry/`, `dry-runs.tsv`, `jobs.tsv`, `logs/` — dry-run, manifest with
   states/start/end, and Slurm/cell/idle/power/submit logs (host absolute paths
   replaced by `~/work/...`).
