@@ -392,8 +392,9 @@ re-running the same harvest command reads it together with `qr256-gaps.tsv`.
 - `sync_and_submit.sh` — stage and submit from evo.
 - `probe/Cargo.toml.template`, `probe/main.rs` — probe crate template and
   source (p431.1-154 probe plus the two extra count operations).
-- `dry/`, `dry-extra/`, `dry-runs.tsv`, `dry-runs-extra.tsv`, `jobs.tsv`,
-  `jobs-extra.tsv`, `logs/` — dry-run, manifest with states/start/end, and
+- `dry/`, `dry-extra/`, `dry-wake/`, `dry-runs.tsv`, `dry-runs-extra.tsv`,
+  `dry-runs-wake.tsv`, `jobs.tsv`, `jobs-extra.tsv`, `jobs-wake.tsv`, `logs/`
+  — dry-run, manifest with states/start/end, and
   Slurm/cell/idle/power/submit logs (host absolute paths replaced by
   `~/work/...`).
 - `rows.tsv`, `summary.tsv`, `summary.md`, `rounds.tsv`,
