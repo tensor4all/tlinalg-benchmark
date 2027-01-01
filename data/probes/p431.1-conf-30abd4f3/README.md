@@ -212,6 +212,59 @@ the outcome below is from their logs, since Slurm accounting is disabled):
   kept, external_only, external_sleep_fork, count-strace for all three
   operations) and `strace-extra-*.log`; the cell-after power check was `ok`.
 
+## Follow-up wake cell `A-p431.1-wake` (owner item 2)
+
+The owner's follow-up (core 20:27): the slow QR appears only after a 20 ms
+sleep (1.049 at 8T, 1.051 at 16T); after 1 and 5 ms the new version is equal
+or faster (0.98–0.995), and between 5 and 20 ms the workers stop sleeping /
+spinning (300000 polls). The follow-up instrumented probe captures the first
+section after that sleep: who wakes whom, on which CPU the leader sends the
+wake, and the wake-to-first-work latency.
+
+Instrumentation (`wake/instrument.py` + `wake/wake_log.rs`) is applied to all
+three threadteam source trees (main, proto, rel) and to the probe:
+
+- `wake_log.rs` is gated by one relaxed `ACTIVE` load; when no capture is
+  armed the publish/member paths do nothing. The probe arms a capture right
+  before the first QR launch after the configured gap (`gap_ms`) and disarms
+  after it. Up to `MAX_SECTIONS = 8` sections created while armed are kept,
+  keyed by a `wake_seq` assigned in `Section::new`.
+- `awake.rs` records, immediately before `Parker::wake`, the wake-send
+  timestamp, the sender CPU (`sched_getcpu`), the sender (leader or member
+  slot) and whether the target was parked; the member loop records its first
+  work timestamp/CPU in the section. The leader records its own CPU before
+  and after sending the wakes. The timing code path of the existing cells is
+  unchanged.
+- Probe mode `wake` (row `kind = wake`, `event` rows plus a `launch` summary)
+  emits per slot: `sec_order`, `slot`, `sender`, `wake_cpu`, `work_cpu`,
+  `parked`, `wake_order`, `work_order`, `wake_ts_ns`, `work_ts_ns`,
+  `latency_ns` (work − wake), `leader_cpu_before`, `leader_cpu_after`, and
+  `launch_us`. This is a separate cell kind; the existing QR timing rows are
+  unchanged.
+
+Cell `scripts/cell.sbatch wake`: arms A (main `7294fd08`) and B (`30abd4f3`)
+only (no C), ABBA rounds, QR 256 at 8T and 16T for gap 20 ms and gap 5 ms for
+contrast (production: `LAUNCH_QR = 25`, `ROUNDS = 3`).
+
+Rehearsal on evo (`shinaoka-EVO-X1Pro`, slot affinity CPUs 4-11, `nproc` 8,
+boost on; 2027-01-01T20:57 JST, binaries rebuilt with the wake instrumentation,
+sha256 a `bf609523…`, b `4bd03ec4…`): `P431_REHEARSE=1 bash scripts/cell.sbatch wake`
+ran to `~/work/p431.1-conf-30abd4f3/rehearsal-wake/cells/wake.tsv` (112 lines:
+4 arm runs × 28 event rows, covering 8T gap 20 ms, 2 launches per run);
+`latency_ns`, `wake_cpu`, `work_cpu`, `wake_order`, `leader_cpu_*` are all
+populated. Rehearsal numbers are not results.
+
+Submitted from `~/work/p431.1-conf-30abd4f3` on evo2 after
+dry-run PASS (`scripts/submit_wake.py dry`: job 10847 build, 10848 cell):
+
+| Job | Name | Dependency | Time limit | Nice | Submitted (JST) |
+|---:|---|---|---|---:|---|
+| 10849 | `A-p431.1-wake-build` | - | 00:30:00 | 13000 | 2027-01-01T20:57:35 |
+| 10850 | `A-p431.1-wake` | `afterok:10849` | 00:15:00 | 11500 | 2027-01-01T20:57:35 |
+
+The single `squeue` check after submit showed both jobs pending behind a
+running class-A job on `EVO-X2`.
+
 ## Results
 
 `summary.md` (medians; full p5–p95 and per-round ratios are in
@@ -333,6 +386,9 @@ re-running the same harvest command reads it together with `qr256-gaps.tsv`.
   `scripts/fsync.py`, `scripts/strace_row.py` — harvest/first-later and extra
   summary, idle gate, power check, fsync and strace count parser.
 - `scripts/submit_extra.py` — dry-run and submit the extra build + cell chain.
+- `scripts/submit_wake.py` — dry-run and submit the wake build + cell chain.
+- `wake/instrument.py`, `wake/wake_log.rs` — wake instrumentation applied to
+  the three threadteam trees and the probe (`wake` mode in `probe/main.rs`).
 - `sync_and_submit.sh` — stage and submit from evo.
 - `probe/Cargo.toml.template`, `probe/main.rs` — probe crate template and
   source (p431.1-154 probe plus the two extra count operations).
