@@ -265,6 +265,127 @@ dry-run PASS (`scripts/submit_wake.py dry`: job 10847 build, 10848 cell):
 The single `squeue` check after submit showed both jobs pending behind a
 running class-A job on `EVO-X2`.
 
+Both jobs ran and completed on `EVO-X2` (jobcomp: `COMPLETED`, exit `0:0`):
+
+| Job | Name | State | Exit | Start (JST) | End (JST) | Elapsed |
+|---:|---|---|---|---|---|---|
+| 10849 | `A-p431.1-wake-build` | `COMPLETED` | 0:0 | 2027-01-01T21:15:13 | 2027-01-01T21:17:51 | 00:02:38 |
+| 10850 | `A-p431.1-wake` | `COMPLETED` | 0:0 | 2027-01-01T21:17:51 | 2027-01-01T21:18:47 | 00:00:56 |
+
+The build job rebuilt all three arms with the wake instrumentation (sha256 a
+`7a68309ca54b2bf0086aec6863a940c83454d8f362721298e200001fc1d76e67`, b
+`26e774027ee10073a4d5a6d67241e99b1242ebbb4aab8d7baf54fb5330378f4c`, c
+`fbefee7114e3d9cf899c252e896e4ac04257d58132d37a24770014615da9bbd8`). Power
+checks `build-before`, `build-after`, `cell-wake-before` and `cell-wake-after`
+were all `ok` (`online=0-15`, `boost=0`, `governors=['performance']`,
+`maxfreq_khz=3000000-3000000`, `ncpu=16`), and the idle gate passed before
+every ABBA round. Job 10850 wrote `cells/wake.tsv` with 19,200 rows: 1,200
+`launch` rows (150 launches per arm × 4 groups) and 18,000 `event` rows. Host
+`EVO-X2`, `nproc=16`, median MHz 2960.3 (p5 2945.3, p95 2976.5, n=19,200).
+
+### Wake cell results (job 10850)
+
+`scripts/wake_summary.py` reads `cells/wake.tsv` and writes
+`summary-wake.tsv`/`summary-wake.md` (per arm × threads × gap, scopes `first`
+= `sec_order = 0` and `all` = all captured sections), `rounds-wake.tsv`
+(per-round medians) and `sections-wake.tsv` (per `sec_order` breakdown).
+`latency_ns = work_ts - wake_ts` (the probe clamps it to 0 when
+`work_ts <= wake_ts`). Each arm has 150 launches per group (25 launches × 2
+arm runs per round × 3 ABBA rounds); every launch captured 8 sections (the
+probe cap `MAX_SECTIONS = 8`).
+
+First section after the gap (`sec_order = 0`, the cold wake):
+
+| T | gap ms | arm | launches | sections | first slots | lat med ns | p5 | p95 | min | max | wake order med (min-max) | parked | work_cpu=wake_cpu | member sender | leader cpu before off0 launches | dispatched/fanout/pin/publishes | launch_us med (p5-p95) |
+|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|---|
+| 8 | 5 | A | 150 | 1200 | 1050 | 0.000 | 0.000 | 130.000 | 0.000 | 3600.000 | 4 (1-7) | 0.0000 | 0.0000 | 0.0000 | 0 | 7/0/1/1 | 698.303 (692.563-711.800) |
+| 8 | 5 | B | 150 | 1200 | 150 | 140.000 | 64.500 | 250.000 | 20.000 | 420.000 | 1 (1-1) | 0.0000 | 0.0000 | 0.0000 | 0 | 1/0/0/1 | 692.043 (653.492-706.567) |
+| 16 | 5 | A | 150 | 1200 | 2250 | 0.000 | 0.000 | 190.000 | 0.000 | 19410.000 | 8 (1-15) | 0.0000 | 0.0000 | 0.8000 | 0 | 15/3/1/4 | 781.380 (772.402-793.803) |
+| 16 | 5 | B | 150 | 1200 | 150 | 130.000 | 54.500 | 242.000 | 10.000 | 430.000 | 1 (1-1) | 0.0000 | 0.0000 | 0.0000 | 0 | 1/0/0/1 | 760.621 (754.231-768.073) |
+| 8 | 20 | A | 150 | 1200 | 1050 | 50883.500 | 33879.000 | 69513.500 | 6690.000 | 93317.000 | 4 (1-7) | 1.0000 | 0.0000 | 0.0000 | 2 | 7/0/1/1 | 1562.701 (1081.833-1669.372) |
+| 8 | 20 | B | 150 | 1200 | 150 | 56214.000 | 29958.000 | 75785.500 | 11719.000 | 79357.000 | 1 (1-1) | 1.0000 | 0.0000 | 0.0000 | 0 | 1/0/0/1 | 1649.098 (1142.938-1685.904) |
+| 16 | 20 | A | 150 | 1200 | 2250 | 69342.500 | 17988.550 | 560386.050 | 4660.000 | 7568862.000 | 8 (1-15) | 0.9987 | 0.0000 | 0.0000 | 1 | 15/0/1/1 | 2221.780 (1466.716-2667.624) |
+| 16 | 20 | B | 150 | 1200 | 150 | 57148.000 | 36143.500 | 78808.950 | 19340.000 | 108786.000 | 1 (1-1) | 1.0000 | 0.0000 | 0.0000 | 0 | 1/0/0/1 | 2338.867 (1489.983-2545.363) |
+
+B/A of the first-section wake-latency median and the three ABBA rounds
+(per-round medians in `rounds-wake.tsv`):
+
+| T | gap ms | A med ns | B med ns | B/A | rounds B/A | round medians A (r1/r2/r3) | round medians B (r1/r2/r3) |
+|---:|---:|---:|---:|---:|---|---|---|
+| 8 | 5 | 0.000 | 140.000 | - | r1:-,r2:-,r3:- | 0/0/0 | 160/130/140 |
+| 16 | 5 | 0.000 | 130.000 | - | r1:-,r2:-,r3:- | 0/0/0 | 110/125/160 |
+| 8 | 20 | 50883.500 | 56214.000 | 1.1048 | r1:1.1684,r2:1.0311,r3:1.1024 | 50848/51019/50778 | 59413/52608/55978 |
+| 16 | 20 | 69342.500 | 57148.000 | 0.8241 | r1:0.9710,r2:0.8349,r3:0.4523 | 68038/68308/124486.5 | 66063/57028.5/56303 |
+
+Observations and structure (numbers only, no verdict):
+
+- Gap 20 ms: the first section is parked in both arms (A 7/15 slots,
+  parked share 1.0000/0.9987; B 1 slot, parked 1.0000) and the median wake
+  latency is 50.9/69.3 us (A) vs 56.2/57.1 us (B) at 8T/16T. B/A is 1.1048 at
+  8T (rounds 1.0311–1.1684) and 0.8241 at 16T (rounds 0.4523–0.9710); the 16T
+  A round 3 median is 124.5 us because of a 7.57 ms outlier (A max
+  7,568,862 ns, p95 560,386 ns), while B max is 108,786 ns.
+- Gap 5 ms: the first section is not parked in either arm (parked 0.0000) and
+  A's clamped median is 0 ns; B's single-slot median is 140/130 ns (rounds
+  130–160 / 110–160 ns). The ratio is undefined because A's median is 0.
+- Wake order: in A's first section the rank spans 1–7 (8T) / 1–15 (16T) with
+  median 4 / 8; in B the first section has one slot (rank 1), and the later
+  captured section with 3 slots has ranks 1–3. Sender is the leader for every
+  captured event except A 16T gap 5 ms, where `fanout=3`, `publishes=4` and
+  0.8000 of the wake sends come from member heads (A 8T gap 5/20 ms and A 16T
+  gap 20 ms have `fanout=0`, `publishes=1`, leader sender only).
+- `work_cpu == wake_cpu` share is 0.0000 in every group/arm/scope.
+  `leader_cpu_before` is 0 in all launches except 2 launches of A 8T gap 20 ms
+  (values 1 and 5) and 1 launch of A 16T gap 20 ms (value 6);
+  `leader_cpu_after` is 0 in every launch.
+- All captured sections (`scope=all`): every launch has 8 sections, with 16
+  slots per launch for A 8T, 24 for A 16T and 10 for B at both widths. The
+  all-section medians at gap 20 ms are 130 ns (A 8T), 50,253 ns (A 16T),
+  130 ns (B both), because A's first section contributes 7/16 (8T) or 15/24
+  (16T) of the slots while B's first section contributes 1/10. B/A on the
+  all-section median is 1.0000 at 8T (rounds 0.9286–1.0833) and 0.0026 at 16T
+  (rounds 0.0026–0.0030); this mixes cold and already-awake sections.
+- B's `sec_order = 0` section has `dispatched=1`, `pin=0`; its
+  `sec_order = 1` section also wakes one parked slot at gap 20 ms (median
+  41,338.5 ns at 8T, 48,853.5 ns at 16T) and `sec_order = 3` has 3 slots per
+  launch with one parked slot in every launch (parked share 0.3333, max
+  56,908 ns at 8T / 50,358 ns at 16T). No captured B section has
+  `dispatched == width - 1`, so the probe's `full[...]` field is `-` for B.
+
+Limits — what this instrumentation cannot see:
+
+- `latency_ns` is clamped to 0 when the member's first-work timestamp is not
+  after the wake-send timestamp; at gap 5 ms members are spinning rather than
+  parked, so the 0 ns A median is a clamp, not a wake-up cost, and B/A is
+  undefined there.
+- The capture records only sections created while armed, at most
+  `MAX_SECTIONS = 8` per launch, and only the first wake-send and first-work
+  timestamps per `(section, slot)`; it cannot see sections after the eighth,
+  repeated wakes to the same slot, or the member work after its first work.
+- The first captured section has a different shape in the two arms: A's
+  `sec_order = 0` wakes 7 (8T) / 15 (16T) slots at once, while B's
+  `sec_order = 0` has `dispatched=1` (one slot) and B has no captured section
+  with `dispatched == width - 1`. B's first-section latency is therefore a
+  single-slot wake and is not a like-for-like full-team wake against A; the
+  instrumentation cannot tell whether B's full-team wake occurs outside the
+  8-section window or is not represented by a `dispatched = width - 1`
+  section.
+- Timestamps bracket `Parker::wake` (send) and the member's first work only:
+  the probe cannot see the futex syscall/return, kernel runqueue wait,
+  interrupt/preemption, cache/IPI cost, or the wake-send-to-wake-complete
+  interval. `wake_cpu` is `sched_getcpu` at the sender and `work_cpu` at the
+  member's first work; they were never equal, so CPU migration/handoff cannot
+  be separated from scheduler latency.
+- `leader_cpu_before/after` are taken around the whole QR launch, not around
+  each wake send; `launch_us` is the whole QR launch wall time, not the
+  wake-to-first-work latency. The probe arms the capture immediately before
+  the first QR launch after the gap; each arm run has 25 launches and only
+  the wake cell's first section per launch is represented by `sec_order=0`.
+- The wake cell has no C reference arm (A/B only), and the armed hooks add a
+  relaxed `ACTIVE` load on the normal path plus atomic stores and
+  `sched_getcpu` calls on captured wakes; that instrumentation overhead is not
+  measured separately.
+
 ## Results
 
 `summary.md` (medians; full p5–p95 and per-round ratios are in
@@ -387,6 +508,8 @@ re-running the same harvest command reads it together with `qr256-gaps.tsv`.
   summary, idle gate, power check, fsync and strace count parser.
 - `scripts/submit_extra.py` — dry-run and submit the extra build + cell chain.
 - `scripts/submit_wake.py` — dry-run and submit the wake build + cell chain.
+- `scripts/wake_summary.py` — reader for `cells/wake.tsv` (per arm × threads ×
+  gap wake summary, round spread and per-section breakdown).
 - `wake/instrument.py`, `wake/wake_log.rs` — wake instrumentation applied to
   the three threadteam trees and the probe (`wake` mode in `probe/main.rs`).
 - `sync_and_submit.sh` — stage and submit from evo.
@@ -401,5 +524,10 @@ re-running the same harvest command reads it together with `qr256-gaps.tsv`.
   `summary-extra.tsv`, `summary-extra.md`, `rounds-extra.tsv` — harvested
   rows, first/later QR summary, per-round rows, and extra-cell timing/count
   summary.
-- `binaries.tsv`, `binaries-extra.tsv` — built binary revisions/sha256 from
-  jobs 10829 and 10837 respectively.
+- `summary-wake.tsv`, `summary-wake.md`, `rounds-wake.tsv`,
+  `sections-wake.tsv` — wake-cell summary (per arm × threads × gap, scopes
+  `first`/`all`), per-round spread and per-`sec_order` breakdown. The raw
+  `cells/wake.tsv` (19,200 rows) stays on evo2; `cells/wake_summary.tsv` is
+  the script's copy of `summary-wake.tsv` in the work folder.
+- `binaries.tsv`, `binaries-extra.tsv`, `binaries-wake.tsv` — built binary
+  revisions/sha256 from jobs 10829, 10837 and 10849 respectively.
