@@ -118,8 +118,13 @@ also what the perf work on `tlinalg-rs#16`-`#25` follows:
 3. **At least two complete sets** (`--aa 2`) for anything that will be claimed as a performance
    change, because the timing policy's measured noise floor makes a single set insufficient for the
    pooled rows and only marginal for the rest.
-4. `scripts/compare_runs.py <before-run-dir> <after-run-dir>`, which reports per-cell ratios, the
-   per-family medians and the A/A spread, and says plainly when it is a scan rather than a paired
-   comparison.
+4. `scripts/compare_runs.py <before-run-dir> <after-run-dir>`, a wrapper around the toolkit's
+   `campaign_toolkit.compare_runs`. With the toolkit pinned here (`requirements.txt`, campaign-toolkit
+   `6ec2184`, before campaign-toolkit#219) it still refuses timing-policy v2 runs and points at the v2
+   reports and raw process distributions. A pin that includes campaign-toolkit#219 compares two v2
+   runs by taking each cell's median of process medians from the raw chronological `samples_ms` (the
+   statistic the v2 report uses, not the legacy minimum), keeps operation variants distinct, reports
+   the timing policy in the header, still prints the per-cell/per-family tables and A/A spread, says
+   plainly when it is a scan rather than a paired comparison, and refuses a mixed v1/v2 pair.
 5. Both runs are recorded as pages even when one is a regression: a page that only shows the
    improvement is a page that hides the rest of the grid.
