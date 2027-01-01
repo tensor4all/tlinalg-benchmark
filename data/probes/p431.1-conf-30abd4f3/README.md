@@ -199,6 +199,19 @@ The single `squeue -w EVO-X2` check right after submit showed 10837
 check `ok` (online 0-15, boost 0, governor `performance`) and cargo compiling
 the three arms. Expected end: build ~20:27 JST, extra cell ~20:30 JST.
 
+Both extra jobs ran to completion on `EVO-X2` (the squeue was checked once;
+the outcome below is from their logs, since Slurm accounting is disabled):
+
+- 10837 `A-p431.1-conf-extra-build`: finished ~20:27 JST, built all three
+  arms (sha256 a `457f69abc5e2b257cb961267fd521e995fc8699fa554201d2a13a902477095df`,
+  b `6f74f39d8c590947660418bfdda4892bff000cfb531c0c681c308c2a72e0e74c`, c
+  `25ba2604a91d8ab186a23335321bc1f1b26c4df8f67112c1375325d7490da7f5`); the
+  build-before and build-after power checks were `ok`.
+- 10838 `A-p431.1-conf-extra`: finished 2027-01-01T20:29:16 JST, wrote
+  `cells/extra.tsv` with all extra cells (QR gap 0 at 8T/16T, broadcast
+  kept, external_only, external_sleep_fork, count-strace for all three
+  operations) and `strace-extra-*.log`; the cell-after power check was `ok`.
+
 ## Results
 
 `summary.md` (medians; full p5–p95 and per-round ratios are in
@@ -254,6 +267,8 @@ B/A ratios. The extended `harvest.py` also reads the extra cell
 medians and spread min/max/p5/p95 across ABBA runs for broadcast kept,
 external_only and external_sleep_fork, plus sched_setaffinity calls/op) and
 `rounds-extra.tsv`; QR gap 0 rows appear in `summary.tsv` with cell `extra`.
+The extra cell's `cells/extra.tsv` (recorded by job 10838) is on evo2;
+re-running the same harvest command reads it together with `qr256-gaps.tsv`.
 
 ## Files
 
