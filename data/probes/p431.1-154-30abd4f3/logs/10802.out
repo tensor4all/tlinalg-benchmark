@@ -1,0 +1,11 @@
+=== p431.1 cell=count-strace job=10802 rehearse=0 host=EVO-X2 nproc=16 rounds=3 start=2027-01-01T18:47:20+09:00 ===
+pid 3045494's current affinity list: 0-15
+power check (cell-count-strace-before): ok online=0-15 boost=0 governors=['performance'] maxfreq_khz=3000000-3000000 ncpu=16
+--- arm=a sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba count-strace start=2027-01-01T18:47:23+09:00 ---
+--- arm=a done end=2027-01-01T18:47:25+09:00 ---
+--- arm=b sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 count-strace start=2027-01-01T18:47:28+09:00 ---
+--- arm=b done end=2027-01-01T18:47:29+09:00 ---
+--- arm=c sha256=4fdd7d821dc4752c434d3a11836718cabeeae78c9b0e3f0804b785012bcfd66d count-strace start=2027-01-01T18:47:32+09:00 ---
+--- arm=c done end=2027-01-01T18:47:34+09:00 ---
+power check (cell-count-strace-after): ok online=0-15 boost=0 governors=['performance'] maxfreq_khz=3000000-3000000 ncpu=16
+=== p431.1 cell=count-strace done end=2027-01-01T18:47:34+09:00 ===

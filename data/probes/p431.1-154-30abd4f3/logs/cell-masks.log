@@ -1,0 +1,120 @@
+=== p431.1 cell=masks job=10799 rehearse=0 host=EVO-X2 nproc=16 rounds=3 start=2027-01-01T18:45:23+09:00 ===
+pid 3042549's current affinity list: 0-15
+power check (cell-masks-before): ok online=0-15 boost=0 governors=['performance'] maxfreq_khz=3000000-3000000 ncpu=16
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.023
+cpu4 busy=0.000
+cpu5 busy=0.007
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.017
+cpu15 busy=0.020
+idle gate: window=3.0s max_busy=0.05 worst=0.023 ok
+--- arm=a tag= sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=masks 8 start=2027-01-01T18:45:26+09:00 ---
+--- arm=a tag= done end=2027-01-01T18:45:26+09:00 ---
+--- arm=b tag= sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=masks 8 start=2027-01-01T18:45:26+09:00 ---
+--- arm=b tag= done end=2027-01-01T18:45:26+09:00 ---
+--- arm=c tag= sha256=4fdd7d821dc4752c434d3a11836718cabeeae78c9b0e3f0804b785012bcfd66d cmd=masks 8 start=2027-01-01T18:45:26+09:00 ---
+--- arm=c tag= done end=2027-01-01T18:45:26+09:00 ---
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.007
+cpu15 busy=0.000
+idle gate: window=3.0s max_busy=0.05 worst=0.007 ok
+--- arm=a tag= sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=masks 16 start=2027-01-01T18:45:29+09:00 ---
+--- arm=a tag= done end=2027-01-01T18:45:29+09:00 ---
+--- arm=b tag= sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=masks 16 start=2027-01-01T18:45:29+09:00 ---
+--- arm=b tag= done end=2027-01-01T18:45:29+09:00 ---
+--- arm=c tag= sha256=4fdd7d821dc4752c434d3a11836718cabeeae78c9b0e3f0804b785012bcfd66d cmd=masks 16 start=2027-01-01T18:45:29+09:00 ---
+--- arm=c tag= done end=2027-01-01T18:45:29+09:00 ---
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.007
+cpu15 busy=0.007
+idle gate: window=3.0s max_busy=0.05 worst=0.007 ok
+--- arm=a tag= sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=masks 16 4,4,4,4 start=2027-01-01T18:45:32+09:00 ---
+--- arm=a tag= done end=2027-01-01T18:45:32+09:00 ---
+--- arm=b tag= sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=masks 16 4,4,4,4 start=2027-01-01T18:45:32+09:00 ---
+--- arm=b tag= done end=2027-01-01T18:45:32+09:00 ---
+--- arm=c tag= sha256=4fdd7d821dc4752c434d3a11836718cabeeae78c9b0e3f0804b785012bcfd66d cmd=masks 16 4,4,4,4 start=2027-01-01T18:45:32+09:00 ---
+--- arm=c tag= done end=2027-01-01T18:45:32+09:00 ---
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.000
+cpu15 busy=0.007
+idle gate: window=3.0s max_busy=0.05 worst=0.007 ok
+--- arm=a tag= sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=masks 16 8,8 start=2027-01-01T18:45:35+09:00 ---
+--- arm=a tag= done end=2027-01-01T18:45:35+09:00 ---
+--- arm=b tag= sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=masks 16 8,8 start=2027-01-01T18:45:35+09:00 ---
+--- arm=b tag= done end=2027-01-01T18:45:35+09:00 ---
+--- arm=c tag= sha256=4fdd7d821dc4752c434d3a11836718cabeeae78c9b0e3f0804b785012bcfd66d cmd=masks 16 8,8 start=2027-01-01T18:45:35+09:00 ---
+--- arm=c tag= done end=2027-01-01T18:45:35+09:00 ---
+cpu0 busy=0.000
+cpu1 busy=0.000
+cpu2 busy=0.000
+cpu3 busy=0.000
+cpu4 busy=0.000
+cpu5 busy=0.000
+cpu6 busy=0.000
+cpu7 busy=0.000
+cpu8 busy=0.000
+cpu9 busy=0.000
+cpu10 busy=0.000
+cpu11 busy=0.000
+cpu12 busy=0.000
+cpu13 busy=0.000
+cpu14 busy=0.007
+cpu15 busy=0.003
+idle gate: window=3.0s max_busy=0.05 worst=0.007 ok
+--- arm=a tag= sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=masks 16 8,4,2,2 start=2027-01-01T18:45:38+09:00 ---
+--- arm=a tag= done end=2027-01-01T18:45:38+09:00 ---
+--- arm=b tag= sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=masks 16 8,4,2,2 start=2027-01-01T18:45:38+09:00 ---
+--- arm=b tag= done end=2027-01-01T18:45:38+09:00 ---
+--- arm=c tag= sha256=4fdd7d821dc4752c434d3a11836718cabeeae78c9b0e3f0804b785012bcfd66d cmd=masks 16 8,4,2,2 start=2027-01-01T18:45:38+09:00 ---
+--- arm=c tag= done end=2027-01-01T18:45:38+09:00 ---
+power check (cell-masks-after): ok online=0-15 boost=0 governors=['performance'] maxfreq_khz=3000000-3000000 ncpu=16
+=== p431.1 cell=masks done end=2027-01-01T18:45:38+09:00 ===

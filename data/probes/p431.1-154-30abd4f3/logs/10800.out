@@ -1,0 +1,57 @@
+=== p431.1 cell=colmat-loop job=10800 rehearse=0 host=EVO-X2 nproc=16 rounds=3 start=2027-01-01T18:45:39+09:00 ===
+pid 3043061's current affinity list: 0-15
+power check (cell-colmat-loop-before): ok online=0-15 boost=0 governors=['performance'] maxfreq_khz=3000000-3000000 ncpu=16
+--- arm=a tag=r1s1a sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=colmat-loop 8 15 256 256 128 start=2027-01-01T18:45:42+09:00 ---
+--- arm=a tag=r1s1a done end=2027-01-01T18:45:42+09:00 ---
+--- arm=b tag=r1s2b sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=colmat-loop 8 15 256 256 128 start=2027-01-01T18:45:42+09:00 ---
+--- arm=b tag=r1s2b done end=2027-01-01T18:45:42+09:00 ---
+--- arm=b tag=r1s3b sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=colmat-loop 8 15 256 256 128 start=2027-01-01T18:45:42+09:00 ---
+--- arm=b tag=r1s3b done end=2027-01-01T18:45:42+09:00 ---
+--- arm=a tag=r1s4a sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=colmat-loop 8 15 256 256 128 start=2027-01-01T18:45:42+09:00 ---
+--- arm=a tag=r1s4a done end=2027-01-01T18:45:42+09:00 ---
+--- arm=a tag=r2s1a sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=colmat-loop 8 15 256 256 128 start=2027-01-01T18:45:45+09:00 ---
+--- arm=a tag=r2s1a done end=2027-01-01T18:45:45+09:00 ---
+--- arm=b tag=r2s2b sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=colmat-loop 8 15 256 256 128 start=2027-01-01T18:45:45+09:00 ---
+--- arm=b tag=r2s2b done end=2027-01-01T18:45:45+09:00 ---
+--- arm=b tag=r2s3b sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=colmat-loop 8 15 256 256 128 start=2027-01-01T18:45:45+09:00 ---
+--- arm=b tag=r2s3b done end=2027-01-01T18:45:45+09:00 ---
+--- arm=a tag=r2s4a sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=colmat-loop 8 15 256 256 128 start=2027-01-01T18:45:45+09:00 ---
+--- arm=a tag=r2s4a done end=2027-01-01T18:45:45+09:00 ---
+--- arm=a tag=r3s1a sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=colmat-loop 8 15 256 256 128 start=2027-01-01T18:45:48+09:00 ---
+--- arm=a tag=r3s1a done end=2027-01-01T18:45:48+09:00 ---
+--- arm=b tag=r3s2b sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=colmat-loop 8 15 256 256 128 start=2027-01-01T18:45:48+09:00 ---
+--- arm=b tag=r3s2b done end=2027-01-01T18:45:48+09:00 ---
+--- arm=b tag=r3s3b sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=colmat-loop 8 15 256 256 128 start=2027-01-01T18:45:48+09:00 ---
+--- arm=b tag=r3s3b done end=2027-01-01T18:45:48+09:00 ---
+--- arm=a tag=r3s4a sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=colmat-loop 8 15 256 256 128 start=2027-01-01T18:45:48+09:00 ---
+--- arm=a tag=r3s4a done end=2027-01-01T18:45:48+09:00 ---
+--- arm=c tag=refc sha256=4fdd7d821dc4752c434d3a11836718cabeeae78c9b0e3f0804b785012bcfd66d cmd=colmat-loop 8 15 256 256 128 start=2027-01-01T18:45:51+09:00 ---
+--- arm=c tag=refc done end=2027-01-01T18:45:51+09:00 ---
+--- arm=a tag=r1s1a sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=colmat-loop 16 15 256 256 128 start=2027-01-01T18:45:54+09:00 ---
+--- arm=a tag=r1s1a done end=2027-01-01T18:45:55+09:00 ---
+--- arm=b tag=r1s2b sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=colmat-loop 16 15 256 256 128 start=2027-01-01T18:45:55+09:00 ---
+--- arm=b tag=r1s2b done end=2027-01-01T18:45:55+09:00 ---
+--- arm=b tag=r1s3b sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=colmat-loop 16 15 256 256 128 start=2027-01-01T18:45:55+09:00 ---
+--- arm=b tag=r1s3b done end=2027-01-01T18:45:55+09:00 ---
+--- arm=a tag=r1s4a sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=colmat-loop 16 15 256 256 128 start=2027-01-01T18:45:55+09:00 ---
+--- arm=a tag=r1s4a done end=2027-01-01T18:45:55+09:00 ---
+--- arm=a tag=r2s1a sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=colmat-loop 16 15 256 256 128 start=2027-01-01T18:45:58+09:00 ---
+--- arm=a tag=r2s1a done end=2027-01-01T18:45:58+09:00 ---
+--- arm=b tag=r2s2b sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=colmat-loop 16 15 256 256 128 start=2027-01-01T18:45:58+09:00 ---
+--- arm=b tag=r2s2b done end=2027-01-01T18:45:58+09:00 ---
+--- arm=b tag=r2s3b sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=colmat-loop 16 15 256 256 128 start=2027-01-01T18:45:58+09:00 ---
+--- arm=b tag=r2s3b done end=2027-01-01T18:45:58+09:00 ---
+--- arm=a tag=r2s4a sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=colmat-loop 16 15 256 256 128 start=2027-01-01T18:45:58+09:00 ---
+--- arm=a tag=r2s4a done end=2027-01-01T18:45:58+09:00 ---
+--- arm=a tag=r3s1a sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=colmat-loop 16 15 256 256 128 start=2027-01-01T18:46:01+09:00 ---
+--- arm=a tag=r3s1a done end=2027-01-01T18:46:01+09:00 ---
+--- arm=b tag=r3s2b sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=colmat-loop 16 15 256 256 128 start=2027-01-01T18:46:01+09:00 ---
+--- arm=b tag=r3s2b done end=2027-01-01T18:46:01+09:00 ---
+--- arm=b tag=r3s3b sha256=ff1de118c4c67da0a22393d8f382d74d098119ad51e0084e45e6065a8656ff73 cmd=colmat-loop 16 15 256 256 128 start=2027-01-01T18:46:01+09:00 ---
+--- arm=b tag=r3s3b done end=2027-01-01T18:46:01+09:00 ---
+--- arm=a tag=r3s4a sha256=f765d2b2c5fcc1287e43a8584cb09b1861aee3965a8436830dbc39085cdf38ba cmd=colmat-loop 16 15 256 256 128 start=2027-01-01T18:46:01+09:00 ---
+--- arm=a tag=r3s4a done end=2027-01-01T18:46:01+09:00 ---
+--- arm=c tag=refc sha256=4fdd7d821dc4752c434d3a11836718cabeeae78c9b0e3f0804b785012bcfd66d cmd=colmat-loop 16 15 256 256 128 start=2027-01-01T18:46:04+09:00 ---
+--- arm=c tag=refc done end=2027-01-01T18:46:04+09:00 ---
+power check (cell-colmat-loop-after): ok online=0-15 boost=0 governors=['performance'] maxfreq_khz=3000000-3000000 ncpu=16
+=== p431.1 cell=colmat-loop done end=2027-01-01T18:46:04+09:00 ===
