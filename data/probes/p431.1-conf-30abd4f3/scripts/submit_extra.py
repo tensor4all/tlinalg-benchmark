@@ -15,8 +15,41 @@ cell 15 min -> 11500).
 import datetime
 import os
 import pathlib
+import socket
 import subprocess
 import sys
+
+def _host_options(argv):
+    import argparse
+    ap = argparse.ArgumentParser(add_help=False)
+    ap.add_argument("--host", default="evo2")
+    ap.add_argument("--workdir", default=None)
+    ap.add_argument("--expected-hostname", default=None)
+    return ap.parse_known_args(argv)
+
+
+def configure(argv):
+    global W, LOGS, SCRIPT, BUILD, JOBS_SPEC
+    opts, rest = _host_options(argv)
+    if opts.expected_hostname:
+        observed = socket.gethostname()
+        if observed != opts.expected_hostname:
+            sys.exit(
+                f"hostname mismatch for host {opts.host!r}: "
+                f"expected {opts.expected_hostname!r}, observed {observed!r}"
+            )
+    if opts.workdir:
+        W = pathlib.Path(opts.workdir)
+        LOGS = W / "logs"
+        SCRIPT = W / "scripts" / "cell.sbatch"
+        BUILD = W / "scripts" / "build.sbatch"
+        JOBS_SPEC = [
+            (name, SCRIPT if script.name == "cell.sbatch" else BUILD,
+             args, tlimit, nice, deps)
+            for name, script, args, tlimit, nice, deps in JOBS_SPEC
+        ]
+    return rest
+
 
 W = pathlib.Path.cwd()
 SCRIPT = W / "scripts" / "cell.sbatch"
@@ -26,7 +59,8 @@ DRY = W / "dry-extra"
 JOBS = W / "jobs-extra.tsv"
 DRY_TSV = W / "dry-runs-extra.tsv"
 
-EXISTING = sys.argv[2] if len(sys.argv) > 2 else os.environ.get("P431_EXISTING_JOB", "10830")
+_OPTS, _REST = _host_options(sys.argv[1:])
+EXISTING = _REST[1] if len(_REST) > 1 else os.environ.get("P431_EXISTING_JOB", "10830")
 
 # (name, script, args, time_limit, nice, deps)
 JOBS_SPEC = [
@@ -118,7 +152,8 @@ def submit():
 
 
 if __name__ == "__main__":
-    mode = sys.argv[1] if len(sys.argv) > 1 else ""
+    args = configure(sys.argv[1:])
+    mode = args[0] if args else ""
     if mode == "dry":
         dry_run()
     elif mode == "submit":

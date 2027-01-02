@@ -2,8 +2,41 @@
 """Dry-run (one sbatch --test-only) and submit the p431.1 evo2 chain."""
 import datetime
 import pathlib
+import socket
 import subprocess
 import sys
+
+def _host_options(argv):
+    import argparse
+    ap = argparse.ArgumentParser(add_help=False)
+    ap.add_argument("--host", default="evo2")
+    ap.add_argument("--workdir", default=None)
+    ap.add_argument("--expected-hostname", default=None)
+    return ap.parse_known_args(argv)
+
+
+def configure(argv):
+    global W, LOGS, SCRIPT, BUILD, JOBS_SPEC
+    opts, rest = _host_options(argv)
+    if opts.expected_hostname:
+        observed = socket.gethostname()
+        if observed != opts.expected_hostname:
+            sys.exit(
+                f"hostname mismatch for host {opts.host!r}: "
+                f"expected {opts.expected_hostname!r}, observed {observed!r}"
+            )
+    if opts.workdir:
+        W = pathlib.Path(opts.workdir)
+        LOGS = W / "logs"
+        SCRIPT = W / "scripts" / "cell.sbatch"
+        BUILD = W / "scripts" / "build.sbatch"
+        JOBS_SPEC = [
+            (name, SCRIPT if script.name == "cell.sbatch" else BUILD,
+             args, tlimit, nice, deps)
+            for name, script, args, tlimit, nice, deps in JOBS_SPEC
+        ]
+    return rest
+
 
 W = pathlib.Path.cwd()
 SCRIPT = W / "scripts" / "cell.sbatch"
@@ -112,7 +145,8 @@ def submit():
 
 
 if __name__ == "__main__":
-    mode = sys.argv[1] if len(sys.argv) > 1 else ""
+    args = configure(sys.argv[1:])
+    mode = args[0] if args else ""
     if mode == "dry":
         dry_run()
     elif mode == "submit":

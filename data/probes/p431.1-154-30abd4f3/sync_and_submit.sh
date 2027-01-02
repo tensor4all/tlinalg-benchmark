@@ -1,17 +1,54 @@
 #!/usr/bin/env bash
 # Run on evo when the evo2 queue is clear. Copies the clean prepared folder to
-# evo2:~/work/p431.1-154-30abd4f3/ and runs dry-run (one sbatch --test-only)
+# <host>:~/work/p431.1-154-30abd4f3/ and runs dry-run (one sbatch --test-only)
 # then submit.
+#
+# The host defaults to evo2; --host <name> selects an entry from the toolkit's
+# bench host table, which supplies the SSH route, work root and hostname.
 set -euo pipefail
+HOST="${HOST:-evo2}"
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --host) HOST="${2:?--host requires a name}"; shift 2 ;;
+        --host=*) HOST="${1#*=}"; shift ;;
+        *) echo "usage: $0 [--host <name>]" >&2; exit 2 ;;
+    esac
+done
+CAMPAIGN='p431.1-154-30abd4f3'
+host_field() {
+    python3 - "$HOST" "$1" "$CAMPAIGN" <<'PY'
+import sys
+from campaign_toolkit import hosts
+host = hosts.resolve_host(sys.argv[1])
+field = sys.argv[2]
+if field == "ssh_route":
+    print(hosts.ssh_route(host))
+elif field == "work_dir":
+    print(hosts.work_dir(host, sys.argv[3]))
+else:
+    print(getattr(host, field))
+PY
+}
+ROUTE=$(host_field ssh_route)
+WORK_DIR=$(host_field work_dir p431.1-154-30abd4f3)
+EXPECTED_HOSTNAME=$(host_field hostname)
 WORK="${WORK:-$HOME/work/p431.1-154-30abd4f3}"
-REMOTE="${REMOTE:-evo2}"
-RDIR='work/p431.1-154-30abd4f3'
-ssh -o BatchMode=yes -o ConnectTimeout=10 "$REMOTE" "mkdir -p \"\$HOME/$RDIR\""
+if [[ "$WORK_DIR" == '$HOME/'* ]]; then
+    RDIR="${WORK_DIR#\$HOME/}"
+    REMOTE_DIR="\"\$HOME/$RDIR\""
+else
+    REMOTE_DIR="\"$WORK_DIR\""
+fi
+OBSERVED=$(ssh -o BatchMode=yes -o ConnectTimeout=10 "$ROUTE" hostname)
+python3 -m campaign_toolkit.hosts --host "$HOST" --check-hostname "$OBSERVED"
+ssh -o BatchMode=yes -o ConnectTimeout=10 "$ROUTE" "mkdir -p $REMOTE_DIR"
 tar -C "$WORK" -cf - \
     --exclude='./rehearsal' --exclude='./target*' --exclude='./bin' \
     --exclude='./cells' --exclude='./logs' --exclude='./dry' \
     --exclude='./jobs.tsv' --exclude='./dry-runs.tsv' \
     --exclude='./rows.tsv' --exclude='./summary.tsv' --exclude='./summary.md' \
     --exclude='./rounds.tsv' . \
-    | ssh -o BatchMode=yes -o ConnectTimeout=10 "$REMOTE" "tar -xf - -C \"\$HOME/$RDIR\""
-ssh -o BatchMode=yes -o ConnectTimeout=10 "$REMOTE" "cd \"\$HOME/$RDIR\" && python3 scripts/submit.py dry && python3 scripts/submit.py submit"
+    | ssh -o BatchMode=yes -o ConnectTimeout=10 "$ROUTE" "tar -xf - -C $REMOTE_DIR"
+ssh -o BatchMode=yes -o ConnectTimeout=10 "$ROUTE" "cd $REMOTE_DIR && \
+    python3 scripts/submit.py --host '$HOST' --workdir $REMOTE_DIR --expected-hostname '$EXPECTED_HOSTNAME' dry && \
+    python3 scripts/submit.py --host '$HOST' --workdir $REMOTE_DIR --expected-hostname '$EXPECTED_HOSTNAME' submit"
