@@ -77,12 +77,21 @@ Omit `-f tlinalg_ref=…` to use `pins/tlinalg-rs.rev` from `main`.
 
 ## Tooling
 
-The seven `scripts/*.py` entry points are thin shims over
+The `scripts/*.py` entry points are thin shims over
 [`campaign-toolkit`](https://github.com/tensor4all/campaign-toolkit), the shared
 package the campaigns now have in common. `requirements.txt` pins it by git
 revision; `benchmarks/campaign.yaml` is this campaign's descriptor, naming the
 measured project, the vendor arms and every other value the toolkit needs. The
 `schemas/` copies are gone: the toolkit supplies them.
+
+## Bench hosts
+
+`scripts/submit.py` (`campaign-submit`) takes `--host <name>` from the toolkit's
+`campaign_toolkit/hosts.yaml` table (default `evo2`), which supplies the SSH route
+and the `~/work/<campaign>` work root; `--ssh-route` overrides the route. Weekly
+runs stay on `evo2`, and a before/after comparison whose two runs were recorded on
+different hosts is refused. To add a host, follow "Add a bench host" in the
+toolkit README; no host address or key belongs in this repository.
 
 For local development, install the toolkit from a checkout instead of from git:
 
